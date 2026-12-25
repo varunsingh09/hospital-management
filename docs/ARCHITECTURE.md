@@ -6,13 +6,15 @@ flowchart LR
     P[Admin panel<br/>React, Ant Design] --> B[Backend<br/>NestJS]
     B --> M[(MongoDB<br/>replica set)]
     B --> R[(Redis<br/>limits)]
+    B --> Z[Razorpay, Cashfree]
+    B --> N[SMS, email, WhatsApp]
   end
-  W[Public website] -.-> B
-  A[Patient app] -.-> B
-  S[Staff app] -.-> B
+  W[Public website<br/>React on the server] --> B
+  A[Patient app<br/>React Native] --> B
+  S[Staff app<br/>React Native] --> B
+  A -. in the browser .- W
   B -.-> F[(S3 documents)]
-  B -.-> Z[Razorpay, Cashfree]
-  B -.-> N[SMS, email, WhatsApp, push]
+  B --> U[Firebase push]
 ```
 
 Dotted parts come in later steps. The backend is one program with modules, not many small services: a bill touches beds, laboratory and pharmacy, and one transaction keeps them right.
@@ -21,11 +23,15 @@ Dotted parts come in later steps. The backend is one program with modules, not m
 
 | | |
 |---|---|
-| `backend/src/common` | Permissions, login check, limits, input rules, encryption, server log, Swagger |
+| `backend/data/india-places.json.gz` | States, cities and PIN codes of India, from the India Post directory (taken from the npm package `india-pincode` 2.5.9, MIT). The server fills the collection `places` from it |
+| `backend/src/common` | Permissions, login check, limits, input rules, encryption, server log (`log.ts`, `bodies.ts`, `queries.ts`), colour and logo, places, Swagger |
 | `backend/src/models` | All collections with rules and indexes |
 | `backend/src/modules` | One file per area |
 | `admin/src` | Panel. React Query holds server data, Redux Toolkit the login state and filters |
-| `scripts` | Setup and start |
+| `admin/src/theme.tsx`, `styles.css` | Look of the panel. Every shade is mixed from the one colour in the settings, for light and dark |
+| `website/src` | Public website; `website/app` is the built patient app |
+| `mobile/src` | Both apps: `patient`, `staff`, and what they share, such as calendar, select box and colour |
+| `scripts` | Setup, start, look into the database (`db.mjs`), move the data into an installed MongoDB (`install-mongodb.sh`, `move-db.mjs`) |
 | `e2e` | Browser tests |
 
 ## Main parts of the data
@@ -82,6 +88,33 @@ sequenceDiagram
   end
 ```
 
+```mermaid
+sequenceDiagram
+  participant A as Patient app
+  participant B as Backend
+  participant G as Razorpay or Cashfree
+  A->>B: Pay this invoice
+  B->>G: Order over what is due
+  B-->>A: Order
+  A->>G: Payment
+  par the app reports
+    A->>B: Signature
+  and the gateway reports
+    G->>B: Signed webhook
+  end
+  B->>B: Checks signature and amount, books it once
+  B-->>A: Receipt
+```
+
+## Money
+
+- Amounts are whole paise and are worked out only by the backend. A request never holds a price.
+- Every charge names its source (visit, test, bed day, batch sold), and the database refuses a second charge from the same source.
+- An invoice is a copy. A later change of prices does not alter it. Corrections are credit notes; numbers have no gaps.
+- A payment has a key. Repeating it, or a second report of the gateway, does not book it twice. If the bill was paid at the desk in the meantime, the online money becomes an advance.
+- Refunds, purchases, expenses and leave are decided by somebody else than the person who asked.
+- An open bill never stops a discharge.
+
 ## Security
 
 | | |
@@ -90,11 +123,11 @@ sequenceDiagram
 | Two-step login | Each code once; recovery codes stored as hashes; required for administrators in production |
 | Login tokens | 15 minutes; the refresh token changes at each use, and a copied old one ends the login |
 | Rights | Checked by the backend at every request; a test tries every role on every request |
-| Stored data | ABHA numbers and two-step secrets encrypted with AES-256-GCM; the disk by Atlas |
+| Stored data | ABHA numbers and two-step secrets encrypted with AES-256-GCM; the disk by Atlas. A MongoDB on your own computer does not encrypt its files |
 | Input | Unknown fields refused; searches treated as plain text; database operators refused |
 | Limits | Per login and per address |
 | Audit log | Every change, and every opening of a patient record; can only be added to |
-| Server log | One line per request with a number, for finding problems; no patient data. [How it works](INSTALL.md#server-log) |
+| Server log | One line per request with a number, what it brought and got back; deleted after 3 days. No secrets; no patient data with `LOG_BODIES=safe`, and production refuses `full`. [How it works](INSTALL.md#server-log) |
 | Settings | Production refuses test values |
 
 Live updates: the backend tells open panels over Socket.IO only *that* a list changed; each panel then asks the API with its own rights. With several servers, panels at another server see the change after at most 30 seconds.
@@ -103,4 +136,6 @@ Known limits: the refresh token is kept in the browser tab's session storage, so
 
 ## Tests
 
-Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as owner, receptionist and doctors.
+Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock and bills. Backend: 98 tests, website: 8, browser: 14.
+
+Moving the data into an installed MongoDB was tried with 15,523 records; the installation from the MongoDB packages was not tried.

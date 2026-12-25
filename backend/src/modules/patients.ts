@@ -40,6 +40,7 @@ class Search extends PageQuery {
 }
 class StatusChange { @OneOf(['ACTIVE', 'INACTIVE', 'DECEASED']) status: string; @Str({ max: 300 }) reason: string; }
 class CareTeam { @Strs({ description: 'Ids of doctors and nurses' }) userIds: string[]; }
+class OwnConsent { @OneOf(['INSURANCE_SHARING', 'HEALTH_MESSAGES', 'RESEARCH']) purpose: string; @Bool() given: boolean; }
 class NewConsent { @OneOf(['TREATMENT', 'APP_ACCESS', 'INSURANCE_SHARING', 'HEALTH_MESSAGES', 'RESEARCH']) purpose: string; @Bool() given: boolean; @OneOf(['SIGNED_FORM', 'VERBAL_WITNESSED']) method: string; @Str({ max: 100, description: 'Patient or guardian' }) givenBy: string; }
 class Allergy { @Str({ max: 100 }) substance: string; @Str({ optional: true, max: 200 }) reaction?: string; @OneOf(['MILD', 'MODERATE', 'SEVERE']) severity: string; }
 class Condition { @Str({ max: 150 }) name: string; @Str({ optional: true, max: 20 }) since?: string; }
@@ -182,6 +183,13 @@ export class PatientsController {
 /** What the patient app uses. A login sees only profiles that belong to it. */
 @ApiTags('Patient app') @ApiBearerAuth() @PatientOnly() @Controller('my/patients')
 export class MyPatientsController {
+  private async own(me: Caller, id: string) { const p: any = await Patients.findOne({ _id: id, accountId: me.id, status: 'ACTIVE' }).lean(); if (!p) throw new NotFoundException('Patient not found'); return p; }
+  @Get(':id/consents') @ApiOperation({ summary: 'What I agreed to: the newest decision for each purpose' })
+  async consents(@Me() me: Caller, @IdParam() id: string) { await this.own(me, id); const m = new Map<string, any>(); for (const c of await Consents.find({ patientId: id }).sort({ createdAt: -1, _id: -1 }).lean() as any[]) if (!m.has(c.purpose)) m.set(c.purpose, c); return [...m.values()].map((c) => ({ purpose: c.purpose, given: c.given, at: c.createdAt, noticeVersion: c.noticeVersion })); }
+  @Post(':id/consents') @ApiOperation({ summary: 'Agree, or take it back. Consent to treatment is changed at the hospital' })
+  async decide(@Me() me: Caller, @IdParam() id: string, @Body() b: OwnConsent) { const p = await this.own(me, id); const h: any = await HospitalSettings.findById('hospital').lean(); await Consents.create({ purpose: b.purpose, given: b.given, patientId: id, noticeVersion: h.consentNoticeVersion, method: 'APP', givenBy: p.relation === 'Self' ? p.name : `Login of ${p.name}`.slice(0, 100) }); await audit(me, 'patient.consent', { patientId: id, data: { purpose: b.purpose, given: b.given } }); return this.consents(me, id); }
+  @Get(':id/access') @ApiOperation({ summary: 'Who opened the medical part of this record in the last year' })
+  async access(@Me() me: Caller, @IdParam() id: string) { await this.own(me, id); const rows: any[] = await AuditLogs.find({ patientId: id, action: /^medical\./, actorId: { $ne: me.id }, createdAt: { $gt: new Date(Date.now() - 365 * 86_400_000) } }).sort({ createdAt: -1 }).limit(100).lean(); const u = new Map(((await Users.find({ _id: { $in: rows.map((r) => r.actorId) } }, 'name role').lean()) as any[]).map((x) => [String(x._id), x])); return rows.map((r) => ({ name: u.get(String(r.actorId))?.name ?? '', role: u.get(String(r.actorId))?.role ?? r.actorRole, emergency: r.action === 'medical.emergency_access', at: r.createdAt })); }
   @Get() @ApiOperation({ summary: 'My profile and those of my family' })
   async mine(@Me() me: Caller) { return (await Patients.find({ accountId: me.id, status: 'ACTIVE' }).sort({ createdAt: 1 }).lean()).map((p: any) => { const { registeredBy, careTeam, source, statusReason, ...rest } = show(p); return rest; }); }
   @Post() @ApiOperation({ summary: 'Register myself or a family member' })

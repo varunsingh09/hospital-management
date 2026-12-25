@@ -7,6 +7,10 @@
     "quickstart": "npm run setup && npm start",
     "setup": "node scripts/setup.mjs",
     "start": "node --env-file=.env scripts/start.mjs",
-    "test": "npm --prefix backend test"
+    "db": "node --env-file=.env scripts/db.mjs",
+    "mongodb": "bash scripts/install-mongodb.sh",
+    "test": "npm --prefix backend test && npm --prefix website test",
+    "patient-app": "npm --prefix mobile run patient --",
+    "staff-app": "npm --prefix mobile run staff --"
   }
 }

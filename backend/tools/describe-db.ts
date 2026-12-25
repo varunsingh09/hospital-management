@@ -13,9 +13,9 @@ for (const m of all) {
 }
 await writeFile('../docs/DATABASE.md', `# Database\n\nMongoDB, ${all.length} collections. This file is written from the models in \`backend/src/models\` by \`npm --prefix backend run describe-db\`.\n
 - **Money** is a whole number of paise. **Times** are UTC; days are counted in Indian time.
-- **Nothing is deleted.** Records get a status. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
+- **Nothing is deleted.** Records get a status. Exceptions: expired logins, old messages, and \`places\`, which is read again from its file after an update. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
 - **Rules that must always hold are unique indexes**, so they hold when two people act at the same moment: one booking per doctor and time, one patient per bed, one charge per source.
-- **Changes to several collections run in a transaction**: UHID, patient, consent and audit entry together. That is why MongoDB must be a replica set; Atlas always is.
+- **Changes to several collections run in a transaction**: UHID, patient, consent and audit entry together. That is why MongoDB must be a replica set; Atlas always is, and \`npm run mongodb\` sets up an installed one.
 - **\`__v\`** is the version. A change names the version it has seen and is refused if somebody was faster.
-- The collections of modules that are not built yet exist with their rules and indexes. They can still change when those modules are built.\n\n## Relations\n\n\`\`\`mermaid\nerDiagram\n${[...links].join('\n')}\n\`\`\`\n${body}`);
+- **\`places\`** holds states, cities and PIN codes of India for the lists in address forms. An entry without \`source\` was added by the hospital and survives updates.\n\n## Relations\n\n\`\`\`mermaid\nerDiagram\n${[...links].join('\n')}\n\`\`\`\n${body}`);
 console.log(`${all.length} collections, ${links.size} relations`); process.exit(0);

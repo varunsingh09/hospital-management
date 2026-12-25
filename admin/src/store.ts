@@ -2,7 +2,7 @@
 import { configureStore, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 
-export interface PatientFilter { q: string; gender?: string; status?: string; from?: string; to?: string; page: number }
+interface PatientFilter { q: string; gender?: string; status?: string; from?: string; to?: string; page: number }
 const session = createSlice({ name: 'session', initialState: { inside: sessionStorage.getItem('refresh') !== null }, reducers: { entered: (s) => { s.inside = true; }, left: (s) => { s.inside = false; } } });
 const empty: PatientFilter = { q: '', page: 0 };
 const patients = createSlice({ name: 'patients', initialState: empty, reducers: { filter: (s, a: PayloadAction<Partial<PatientFilter>>) => ({ ...s, page: 0, ...a.payload }), clear: () => empty }, extraReducers: (b) => b.addCase(session.actions.left, () => empty) });

@@ -2,7 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, App, Button, Form, Modal, QRCode, Space, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import dayjs from 'dayjs';
-import { createContext, ReactNode, useContext, useId, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { createContext, isValidElement, ReactNode, useContext, useId, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from './api';
 
 export interface Me { id: string; role: string; name: string; email: string; permissions: string[]; mfa: boolean; mfaRequired: boolean }
@@ -19,10 +21,11 @@ export const need = (message: string) => [{ required: true, message }];
 const COLORS: Record<string, string> = { ACTIVE: 'green', INACTIVE: 'default', DECEASED: 'default', SUSPENDED: 'red', EMERGENCY: 'red' };
 export const Status = ({ value }: { value: string }) => <Tag color={COLORS[value] ?? 'blue'}>{words(value)}</Tag>;
 
-export const Page = ({ title, actions, children }: { title: ReactNode; actions?: ReactNode; children: ReactNode }) => <><header className="page-head"><Typography.Title level={2}>{title}</Typography.Title><Space wrap>{actions}</Space></header>{children}</>;
+/** A title that is a link leads back to the list; the page then has its own heading further down. */
+export const Page = ({ title, actions, children }: { title: ReactNode; actions?: ReactNode; children: ReactNode }) => { const back = isValidElement(title) && title.type === Link; return <><header className={`page-head${back ? ' back' : ''}`}>{back ? <p><ArrowLeft size={18} aria-hidden />{title}</p> : <Typography.Title level={1}>{title}</Typography.Title>}<Space wrap>{actions}</Space></header>{children}</>; };
 export const Problem = ({ error, retry }: { error: Error; retry: () => void }) => <Alert type="error" showIcon title={error.message} action={<Button size="small" onClick={retry}>Try again</Button>} />;
 
-export const SIZE = 25;
+const SIZE = 25;
 /** A list with the total from the server; loading, empty and error included. */
 export function List({ path, params = '', columns, empty, onRow, page, setPage }: { path: string; params?: string; columns: ColumnsType<any>; empty: string; onRow?: (row: any) => void; page: number; setPage: (p: number) => void }) {
   const q = useQuery({ queryKey: [path, params, page], placeholderData: (old) => old, queryFn: () => api<{ items: any[]; total: number }>('GET', `${path}?limit=${SIZE}&offset=${page * SIZE}${params}`) });
@@ -50,9 +53,9 @@ export function Wristband({ p, allergies }: { p: any; allergies?: { substance: s
   const severe = allergies?.filter((a) => a.severity === 'SEVERE') ?? [];
   return <section className={`wristband${p.status !== 'ACTIVE' ? ' off' : ''}`} aria-label={`Patient ${p.name}, ${p.uhid}`}>
     <div className="clasp" aria-hidden><i /><i /><i /></div>
-    <QRCode value={p.uhid} size={84} bordered={false} errorLevel="M" bgColor="#ffffff" />
+    <span className="qr"><QRCode value={p.uhid} size={84} bordered={false} errorLevel="M" color="#10181c" bgColor="#ffffff" /></span>
     <div className="who"><h2>{p.name}</h2><p>{words(p.gender)}, {age(p.dateOfBirth)}{p.dobEstimated && ' (age estimated)'}{p.status !== 'ACTIVE' && `, ${words(p.status).toLowerCase()}`}</p></div>
-    <dl><dt>UHID</dt><dd>{p.uhid}</dd><dt>Mobile</dt><dd>{mobile(p.mobile)}</dd></dl>
+    <dl><dt>UHID</dt><dd>{p.uhid}</dd>{p.mobile && <><dt>Mobile</dt><dd>{mobile(p.mobile)}</dd></>}</dl>
     {severe.length > 0 && <div className="allergy" role="alert"><b>Severe allergy</b>{severe.map((a) => a.substance).join(', ')}</div>}
   </section>;
 }

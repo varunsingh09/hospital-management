@@ -22,8 +22,8 @@ export const Roles = collection('roles', { _id: { type: String, enum: ROLES }, n
 /** One login on one device. The refresh token itself is never stored. */
 export const Sessions = collection('sessions', {
   userId: ref('users'), refreshHash: { type: String, required: true }, previousHash: String, device: { type: String, maxlength: 200 }, ip: String,
-  lastUsedAt: Date, expiresAt: { type: Date, required: true }, revokedAt: Date,
-}, [[{ userId: 1, revokedAt: 1 }], [{ expiresAt: 1 }, { expireAfterSeconds: 0 }]]);
+  lastUsedAt: Date, expiresAt: { type: Date, required: true }, revokedAt: Date, pushToken: { type: String, maxlength: 400 }, // of the app on this phone; ends with the login
+}, [[{ userId: 1, revokedAt: 1 }], [{ pushToken: 1 }, { sparse: true }], [{ expiresAt: 1 }, { expireAfterSeconds: 0 }]]);
 export const LoginCodes = collection('login_codes', { mobile: { type: String, required: true }, codeHash: { type: String, required: true }, attempts: { type: Number, default: 0 }, usedAt: Date, expiresAt: { type: Date, required: true } },
   [[{ mobile: 1, createdAt: -1 }], [{ expiresAt: 1 }, { expireAfterSeconds: 3600 }]]);
 
@@ -73,5 +73,7 @@ export const Employees = collection('employees', {
 }, [[{ employeeNumber: 1 }, { unique: true }], [{ userId: 1 }, { unique: true, partialFilterExpression: { userId: { $type: 'objectId' } } }], [{ departmentId: 1, leftOn: 1 }]]);
 export const Attendance = collection('attendance', { employeeId: ref('employees'), day: { type: String, required: true, match: /^\d{4}-\d\d-\d\d$/ }, shift: oneOf(['MORNING', 'EVENING', 'NIGHT', 'GENERAL']), inAt: Date, outAt: Date, status: oneOf(['PRESENT', 'ABSENT', 'HALF_DAY', 'LEAVE', 'HOLIDAY']), markedBy: ref('users', false) },
   [[{ employeeId: 1, day: 1 }, { unique: true }], [{ day: 1, status: 1 }]]);
+/** The plan of the coming days; attendance says what really happened. */
+export const Duties = collection('duties', { employeeId: ref('employees'), day: { type: String, required: true, match: /^\d{4}-\d\d-\d\d$/ }, shift: oneOf(['MORNING', 'EVENING', 'NIGHT', 'GENERAL', 'OFF']), plannedBy: ref('users') }, [[{ employeeId: 1, day: 1 }, { unique: true }], [{ day: 1 }]]);
 export const Leaves = collection('leaves', { employeeId: ref('employees'), kind: oneOf(['CASUAL', 'SICK', 'EARNED', 'MATERNITY', 'UNPAID']), from: { type: Date, required: true }, to: { type: Date, required: true }, reason: { type: String, maxlength: 500 }, status: oneOf(['REQUESTED', 'APPROVED', 'REJECTED', 'CANCELLED'], 'REQUESTED'), decidedBy: ref('users', false), decidedAt: Date },
   [[{ employeeId: 1, from: -1 }], [{ status: 1, from: 1 }]]);

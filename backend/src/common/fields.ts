@@ -2,7 +2,7 @@
 import { applyDecorators } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsISO8601, IsNumber, IsOptional, IsString, IsUUID, Matches, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, IsArray, IsBoolean, IsIn, IsInt, IsISO8601, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength, ValidateNested } from 'class-validator';
 
 type Opt = { optional?: boolean; example?: unknown; description?: string };
 const field = (o: Opt, api: object, ...rules: PropertyDecorator[]) =>
@@ -15,7 +15,6 @@ export const Int = (o: Opt & { min?: number; max?: number } = {}) =>
 export const Num = (o: Opt & { min: number; max: number }) =>
   field(o, { type: Number, minimum: o.min, maximum: o.max }, Type(() => Number), IsNumber(), Min(o.min), Max(o.max));
 export const Bool = (o: Opt = {}) => field(o, { type: Boolean }, IsBoolean());
-export const Uuid = (o: Opt = {}) => field(o, { type: String, format: 'uuid' }, IsUUID());
 export const When = (o: Opt = {}) => field(o, { type: String, format: 'date-time' }, IsISO8601({ strict: true }));
 export const OneOf = (values: readonly string[], o: Opt = {}) => field(o, { enum: values }, IsIn(values));
 export const Strs = (o: Opt = {}) => field(o, { type: [String] }, IsArray(), ArrayMaxSize(30), IsString({ each: true }), MaxLength(500, { each: true }));

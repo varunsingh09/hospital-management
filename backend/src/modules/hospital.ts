@@ -1,12 +1,14 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Put, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { BadRequestException, Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Put, Query, Res } from '@nestjs/common';
+import { ApiBearerAuth, ApiExcludeEndpoint, ApiOperation, ApiTags } from '@nestjs/swagger';
+import type { Response } from 'express';
+import { BRAND, contrastWithWhite, readLogo } from '../common/brand.js';
 import { hashPassword } from '../common/crypto.js';
 import { Nested, OneOf, PageQuery, Str, Strs, When } from '../common/fields.js';
 import { audit, Caller, Can, IdParam, Me, Public, startsWith } from '../common/http.js';
 import { LEVELS, logDays, readLog } from '../common/log.js';
 import { config } from '../config.js';
 import { PERMISSIONS } from '../common/permissions.js';
-import { Admissions, Appointments, AuditLogs, Departments, Doctors, Encounters, Holidays, HospitalSettings, out, Patients, Permissions, Roles, ROLES, Users } from '../models/index.js';
+import { Admissions, Appointments, AuditLogs, Beds, BrandFiles, Departments, Doctors, Encounters, Holidays, HospitalSettings, out, Patients, Permissions, Roles, ROLES, Users, Wards } from '../models/index.js';
 import { endLogins } from './auth.js';
 import { freeSlots } from './appointments.js';
 import { bedCounts, checkHours, OpenHours, today } from './facility.js';
@@ -19,7 +21,9 @@ class NewStaff { @Str({ min: 2, max: 100 }) name: string; @Str({ pattern: MAIL }
 class StaffChange { @Str({ optional: true, min: 2, max: 100 }) name?: string; @OneOf(STAFF, { optional: true }) role?: string; @OneOf(['ACTIVE', 'SUSPENDED'], { optional: true }) status?: string; @Str({ optional: true, pattern: /^\+91[6-9][0-9]{9}$/ }) mobile?: string; @Str({ optional: true, pattern: ID }) departmentId?: string; }
 class NewPassword { @Str({ min: 12, max: 200 }) password: string; }
 class RoleChange { @Strs() permissions: string[]; }
+class Logo { @Str({ min: 0, max: 165_000, pattern: /^$|^data:image\/(png|jpeg);base64,/, description: 'data:image/png;base64,...' }) image: string; }
 class SettingsChange {
+  @Str({ optional: true, min: 0, pattern: /^$|^#[0-9a-f]{6}$/, example: '#0f6b66', description: 'Colour of the hospital. Empty: the original one' }) brandColor?: string;
   @Str({ max: 120 }) name: string; @Str({ optional: true, min: 0, max: 200 }) legalName?: string; @Str({ optional: true, min: 0, max: 500 }) address?: string; @Str({ optional: true, min: 0, max: 20 }) phone?: string; @Str({ optional: true, min: 0, max: 20 }) emergencyPhone?: string; @Str({ optional: true, min: 0, max: 100 }) email?: string;
   @Str({ optional: true, min: 0, pattern: /^$|^\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/ }) gstin?: string; @Str({ optional: true, min: 0, max: 60 }) registrationNumber?: string; @Str({ pattern: /^[A-Z]{2,5}$/, description: 'For new UHIDs; existing ones stay' }) uhidPrefix: string; @Str({ max: 40, description: 'Change it whenever the text of the privacy notice changes' }) consentNoticeVersion: string;
   @Str({ optional: true, min: 0, max: 200, pattern: /^$|^https?:\/\/\S+$/ }) website?: string; @Str({ optional: true, min: 0, max: 2000 }) about?: string; @Strs({ optional: true, description: 'Such as Ambulance, Parking, Blood bank' }) facilities?: string[]; @Nested(() => OpenHours, true) hours?: OpenHours[];
@@ -27,16 +31,21 @@ class SettingsChange {
 class Period { @When({ optional: true }) from?: string; @When({ optional: true }) to?: string; }
 class LogSearch extends PageQuery { @Str({ optional: true, description: 'Start of the action, such as patient.' }) action?: string; @When({ optional: true }) from?: string; @When({ optional: true }) to?: string; }
 
-class ServerLogSearch extends PageQuery { @Str({ optional: true, pattern: /^\d{4}-\d{2}-\d{2}$/, description: 'Indian date; default: the newest' }) day?: string; @OneOf(LEVELS, { optional: true, description: 'This level and more serious ones' }) level: (typeof LEVELS)[number] = 'info'; @Str({ optional: true, max: 100, description: 'Any text, such as a request number' }) q?: string; }
+class ServerLogSearch extends PageQuery { @Str({ optional: true, pattern: /^\d{4}-\d{2}-\d{2}$/, description: 'Indian date; default: the newest' }) day?: string; @OneOf(LEVELS, { optional: true, description: 'This level and more serious ones' }) level: (typeof LEVELS)[number] = 'info'; @Str({ optional: true, max: 100, description: 'Any text, such as a request number' }) q?: string; @Str({ optional: true, max: 30, pattern: /^-?[A-Za-z]+$/, description: 'Part, such as Request or Database; -Database: all others' }) area?: string; }
 
-@ApiTags('Hospital') @Controller()
+/** Colour and logo, as everybody may see them. */
+async function look() { const h: any = await HospitalSettings.findById('hospital', 'brandColor logoAt').lean(); return { brandColor: h.brandColor || BRAND, logo: h.logoAt ? `/api/v1/hospital/logo?v=${h.logoAt.getTime()}` : null, logoAt: undefined }; }
+@ApiTags('Hospital')@Controller()
 export class HospitalController {
   @Public() @Get('health') @ApiOperation({ summary: 'Up, with a working database' }) async health() { await HospitalSettings.findById('hospital', '_id').lean(); return { status: 'ok' }; }
   @Public() @Get('hospital') @ApiOperation({ summary: 'Name, contact, opening hours, facilities and the next holidays, for website and apps' })
-  async hospital() { return { ...out(await HospitalSettings.findById('hospital', '-_id name address phone emergencyPhone email website about facilities hours').lean()), holidays: out(await Holidays.find({ day: { $gte: today() } }, '-_id day name').sort({ day: 1 }).limit(10).lean()) }; }
+  async hospital() { return { ...out(await HospitalSettings.findById('hospital', '-_id name address phone emergencyPhone email website about facilities hours brandColor logoAt').lean()), ...(await look()), holidays: out(await Holidays.find({ day: { $gte: today() } }, '-_id day name').sort({ day: 1 }).limit(10).lean()) }; }
+  @Public() @Get('hospital/logo') @ApiExcludeEndpoint() async logo(@Res() res: Response) { const l: any = await BrandFiles.findById('logo').lean(); if (!l) throw new NotFoundException('No logo'); res.set({ 'content-type': l.mime, 'cache-control': 'public, max-age=86400', 'content-security-policy': "default-src 'none'", 'cross-origin-resource-policy': 'cross-origin' }).send(Buffer.from(l.data.buffer ?? l.data)); }
+  @ApiBearerAuth() @Can('settings.manage') @Put('settings/logo') @HttpCode(204) @ApiOperation({ summary: 'Logo for panel, website, apps and printed papers. PNG or JPEG, at most 120 KB. Empty: no logo' })
+  async setLogo(@Me() me: Caller, @Body() b: Logo) { if (!b.image) { await BrandFiles.deleteOne({ _id: 'logo' }); await HospitalSettings.updateOne({ _id: 'hospital' }, { $unset: { logoAt: 1 } }); } else { const l = readLogo(b.image); if (!l) throw new BadRequestException('Send a PNG or JPEG picture of at most 120 KB'); await BrandFiles.findByIdAndUpdate('logo', l, { upsert: true }); await HospitalSettings.updateOne({ _id: 'hospital' }, { logoAt: new Date() }); } await audit(me, 'settings.logo', { data: { removed: !b.image } }); }
   @ApiBearerAuth() @Can('settings.manage') @Get('settings') @ApiOperation({ summary: 'Hospital settings' }) async settings() { return out(await HospitalSettings.findById('hospital').lean()); }
   @ApiBearerAuth() @Can('settings.manage') @Put('settings') @ApiOperation({ summary: 'Change hospital settings' })
-  async setSettings(@Me() me: Caller, @Body() b: SettingsChange) { checkHours(b.hours); const s = await HospitalSettings.findByIdAndUpdate('hospital', b, { returnDocument: 'after' }).lean(); await audit(me, 'settings.change', { data: b }); return out(s); }
+  async setSettings(@Me() me: Caller, @Body() b: SettingsChange) { checkHours(b.hours); if (b.brandColor && contrastWithWhite(b.brandColor) < 4.5) throw new BadRequestException('White text on this colour is hard to read. Please choose a darker one'); const s = await HospitalSettings.findByIdAndUpdate('hospital', b, { returnDocument: 'after' }).lean(); await audit(me, 'settings.change', { data: b }); return out(s); }
 
   @ApiBearerAuth() @Can('logs.read') @Get('server-logs') @ApiOperation({ summary: 'Log of this server, newest first' })
   async serverLogs(@Query() q: ServerLogSearch) { const days = logDays(); return { on: !!config.log.dir && config.log.level !== 'off', days, ...(await readLog(q.day ?? days[0] ?? '', q)) }; }
@@ -53,8 +62,9 @@ export class HospitalController {
       Users.countDocuments({ role: { $ne: 'PATIENT' }, status: 'ACTIVE' }), Departments.countDocuments({ active: true }), bedCounts(),
       Appointments.aggregate([{ $match: { startsAt: { $gte: today0, $lt: new Date(today0.getTime() + 86_400_000) } } }, { $group: { _id: '$status', n: { $sum: 1 } } }]), Admissions.countDocuments({ open: true }), Encounters.countDocuments({ kind: 'EMERGENCY', status: 'OPEN' }), Doctors.find({ active: true }).lean() as any,
     ]);
+    const length = to.getTime() - from.getTime(); const earlier = { $gte: new Date(from.getTime() - length - 1), $lt: from }; const [beforePatients, beforeOpd, hours, wards, bedList]: any[] = await Promise.all([Patients.countDocuments({ createdAt: earlier }), Encounters.countDocuments({ kind: 'OPD', status: { $ne: 'CANCELLED' }, startedAt: earlier }), Appointments.aggregate([{ $match: { startsAt: { $gte: today0, $lt: new Date(today0.getTime() + 86_400_000) }, status: { $ne: 'CANCELLED' } } }, { $group: { _id: { $hour: { date: '$startsAt', timezone: 'Asia/Kolkata' } }, n: { $sum: 1 }, done: { $sum: { $cond: [{ $eq: ['$status', 'COMPLETED'] }, 1, 0] } } } }, { $sort: { _id: 1 } }]), Wards.find({ active: true }, 'name').sort({ name: 1 }).lean(), Beds.find({ status: { $ne: 'RETIRED' } }, 'wardId status').lean()]);
     const opd = await Encounters.countDocuments({ kind: 'OPD', status: { $ne: 'CANCELLED' }, startedAt: range.createdAt }); const free = await Promise.all(doctors.map((d: any) => freeSlots(d, today(), new Date(0)))); const visit = (...s: string[]) => visits.filter((v: any) => s.includes(v._id)).reduce((a: number, v: any) => a + v.n, 0);
-    return { from, to, patients: { total, newToday, inPeriod }, days: days.map((d) => ({ day: d._id, patients: d.patients })), genders: genders.map((g) => ({ gender: g._id, patients: g.patients })), sources: sources.map((g) => ({ source: g._id, patients: g.patients })), staff, departments, beds, appointments: { today: visit('BOOKED', 'CHECKED_IN', 'IN_CONSULTATION', 'COMPLETED', 'NO_SHOW'), waiting: visit('CHECKED_IN'), done: visit('COMPLETED'), missed: visit('NO_SHOW'), cancelled: visit('CANCELLED') }, opd, inpatients, emergency, doctors: { total: doctors.length, today: free.filter((f) => f.length).length } };
+    return { from, to, before: { patients: beforePatients, opd: beforeOpd }, hours: hours.map((h: any) => ({ hour: h._id, appointments: h.n, done: h.done })), wards: wards.map((w: any) => { const l = bedList.filter((b: any) => String(b.wardId) === String(w._id)); return { name: w.name, total: l.length, occupied: l.filter((b: any) => b.status === 'OCCUPIED').length }; }).filter((w: any) => w.total), patients: { total, newToday, inPeriod }, days: days.map((d) => ({ day: d._id, patients: d.patients })), genders: genders.map((g) => ({ gender: g._id, patients: g.patients })), sources: sources.map((g) => ({ source: g._id, patients: g.patients })), staff, departments, beds, appointments: { today: visit('BOOKED', 'CHECKED_IN', 'IN_CONSULTATION', 'COMPLETED', 'NO_SHOW'), waiting: visit('CHECKED_IN'), done: visit('COMPLETED'), missed: visit('NO_SHOW'), cancelled: visit('CANCELLED') }, opd, inpatients, emergency, doctors: { total: doctors.length, today: free.filter((f) => f.length).length } };
   }
 }
 

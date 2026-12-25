@@ -1,6 +1,6 @@
 /**
  * The log of the server: console, and one file per day. For running the system, not for proof: who opened which patient record is in audit_logs.
- * Never in it: request bodies, search texts, passwords, tokens, login codes. Mobile numbers, emails and long numbers in error texts are masked.
+ * What requests brought and got back is added as LOG_BODIES says (see bodies.ts). Never in it: passwords, tokens, login codes. Mobile numbers, emails and long numbers in error texts are masked.
  */
 import type { LoggerService } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
@@ -10,11 +10,16 @@ import { createWriteStream, mkdirSync, readdirSync, unlinkSync, WriteStream } fr
 import { open } from 'node:fs/promises';
 import { join } from 'node:path';
 import { config } from '../config.js';
+import { forLog, logsBodies } from './bodies.js';
 
 export const LEVELS = ['debug', 'info', 'warn', 'error'] as const;
 export type Level = (typeof LEVELS)[number];
 /** What belongs to the request being handled; every line written meanwhile carries it. */
 const current = new AsyncLocalStorage<{ requestId: string; userId?: string; role?: string }>();
+/** Requests whose own work is not worth a line, such as reading this log. */
+const quiet = new WeakSet<object>(); export const isQuiet = () => { const s = current.getStore(); return !!s && quiet.has(s); };
+/** Keeps the request for something that ends later: a function that runs in it, and whether there is one. */
+export const inside = (): [(f: () => void) => void, boolean] => { const s = current.getStore(); return [(f) => (s ? current.run(s, f) : f()), !!s]; };
 export const requestId = () => current.getStore()?.requestId;
 export function setUser(userId: string, role: string) { const s = current.getStore(); if (s) { s.userId = userId; s.role = role; } }
 
@@ -31,6 +36,9 @@ const FILE = /^server-(\d{4}-\d{2}-\d{2})\.log$/;
 let file: { day: string; stream: WriteStream } | null = null; let fileBroken = false;
 const problem = (e: Error) => { if (!fileBroken) { fileBroken = true; process.stderr.write(`The log file cannot be written (${e.message}); logging goes on in the console\n`); } };
 export const logDays = () => { try { return readdirSync(config.log.dir!).map((f) => FILE.exec(f)?.[1]).filter((d): d is string => !!d).sort().reverse(); } catch { return []; } };
+/** Deletes the days before the last LOG_KEEP_DAYS days, today included. At the start, at midnight, and every hour. */
+export function cleanLogs() { const oldest = dayOf(Date.now() - (config.log.keepDays - 1) * 86_400_000); for (const d of logDays()) if (d < oldest) try { unlinkSync(join(config.log.dir!, `server-${d}.log`)); } catch { /* next time */ } }
+if (config.log.dir) setInterval(cleanLogs, 3_600_000).unref();
 function toFile(line: string) {
   if (!config.log.dir) return;
   const day = dayOf(Date.now());
@@ -38,9 +46,7 @@ function toFile(line: string) {
     file?.stream.end(); fileBroken = false;
     try { mkdirSync(config.log.dir, { recursive: true, mode: 0o700 }); } catch (e: any) { problem(e); }
     const stream = createWriteStream(join(config.log.dir, `server-${day}.log`), { flags: 'a', mode: 0o600 }).on('error', problem); // a full disk must not stop the hospital
-    file = { day, stream };
-    const oldest = dayOf(Date.now() - (config.log.keepDays - 1) * 86_400_000);
-    for (const d of logDays()) if (d < oldest) try { unlinkSync(join(config.log.dir, `server-${d}.log`)); } catch { /* next time */ }
+    file = { day, stream }; cleanLogs();
   }
   if (!fileBroken) file!.stream.write(line);
 }
@@ -78,31 +84,40 @@ export function requestLog(req: Request, res: Response, next: NextFunction) {
   const given = req.headers['x-request-id']; const id = typeof given === 'string' && /^[\w-]{8,64}$/.test(given) ? given : randomUUID(); const from = performance.now();
   res.setHeader('X-Request-Id', id);
   const store: { requestId: string; userId?: string; role?: string } = { requestId: id };
+  if (/^\/api\/v1\/(health|server-logs)\b/.test(req.originalUrl)) quiet.add(store);
   current.run(store, () => {
-    let written = false;
+    let written = false; const bodies = logsBodies(req.originalUrl.split('?')[0]); let answer: unknown;
+    if (bodies) { const json = res.json; res.json = function (x: unknown) { answer = x; return json.call(this, x); }; }
     const done = (finished: boolean) => {
       if (written) return; written = true;
       const ms = Math.round(performance.now() - from); const status = finished ? res.statusCode : 499; const path = cleanPath(req.originalUrl); const slow = ms >= config.log.slowMs;
       const level: Level = status >= 500 ? 'error' : slow || [401, 403, 423, 429, 499].includes(status) ? 'warn' : path.endsWith('/health') ? 'debug' : 'info';
-      current.run(store, () => write(level, 'Request', `${req.method} ${path} ${status} ${ms} ms${slow ? ' slow' : ''}${finished ? '' : ' (caller went away)'}`, { method: req.method, path, status, ms, ip: req.ip }));
+      current.run(store, () => write(level, 'Request', `${req.method} ${path} ${status} ${ms} ms${slow ? ' slow' : ''}${finished ? '' : ' (caller went away)'}`, { method: req.method, path, status, ms, ip: req.ip, ...(bodies ? both(path, status) : {}) }));
+    };
+    const both = (path: string, status: number) => {
+      try {
+        const type = String(res.getHeader('content-type') ?? '').split(';')[0]; const size = res.getHeader('content-length');
+        const response = answer === undefined ? (type && status !== 204 ? `[${type}${size ? `, ${size} bytes` : ''}]` : undefined) : config.log.bodies === 'safe' && status >= 400 ? { message: path.includes('/pharmacy/') ? '[hidden]' : mask(String((answer as any)?.message ?? '')) } : forLog(answer, path); // "fits a recorded allergy" names the medicine
+        return { query: forLog(req.query, path), request: forLog(req.body, path), response };
+      } catch { return { response: '[could not be logged]' }; } // the log never breaks a request
     };
     res.on('finish', () => done(true)); res.on('close', () => done(false));
     next();
   });
 }
 
-/** Newest first, for the panel. Reads at most the last 8 MB of the day. */
-export async function readLog(day: string, o: { level: Level; q?: string; limit: number; offset: number }) {
+/** Newest first, for the panel. Reads at most the last 20 MB of the day. */
+export async function readLog(day: string, o: { level: Level; q?: string; area?: string; limit: number; offset: number }) {
   if (!logDays().includes(day)) return { items: [], total: 0 };
   const f = await open(join(config.log.dir!, `server-${day}.log`));
   try {
-    const { size } = await f.stat(); const length = Math.min(size, 8_000_000); const { buffer } = await f.read(Buffer.alloc(length), 0, length, size - length);
+    const { size } = await f.stat(); const length = Math.min(size, 20_000_000); const { buffer } = await f.read(Buffer.alloc(length), 0, length, size - length);
     const lines = buffer.toString('utf8').split('\n'); if (length < size) lines.shift();
     const min = LEVELS.indexOf(o.level); const q = o.q?.toLowerCase(); const found: any[] = [];
     for (const line of lines.reverse()) {
       if (!line || (q && !line.toLowerCase().includes(q))) continue;
       let x: any; try { x = JSON.parse(line); } catch { continue; }
-      if (LEVELS.indexOf(x.level) >= min) found.push(x);
+      if (LEVELS.indexOf(x.level) >= min && (!o.area || (o.area.startsWith('-') ? x.area !== o.area.slice(1) : x.area === o.area))) found.push(x);
     }
     return { items: found.slice(o.offset, o.offset + o.limit).map((x, i) => ({ id: `${o.offset + i}`, ...x })), total: found.length };
   } finally { await f.close(); }

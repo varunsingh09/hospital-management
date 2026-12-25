@@ -3,6 +3,7 @@ import { Alert, Button, Form, Input, QRCode, Typography } from 'antd';
 import { useState } from 'react';
 import { api, keep } from '../api';
 import { entered, useSend } from '../store';
+import { Mark } from '../theme';
 import { Wristband } from '../ui';
 
 const SAMPLE = { name: 'Asha Rao', uhid: 'SDH26-000001', gender: 'FEMALE', dateOfBirth: '1988-04-12', mobile: '+919800010001', status: 'ACTIVE' };
@@ -18,8 +19,8 @@ export function Login() {
       client.clear(); keep(r); if (r.recoveryCodes) setCodes(r.recoveryCodes); else send(entered());
     } catch (e: any) { setError(e.message); if (e.message.includes('password again')) setStep(null); } finally { setBusy(false); }
   };
-  return <main className="login"><div className="form">
-    <Typography.Title level={1} style={{ fontSize: 30, marginTop: 0 }}>{hospital.data?.name ?? 'Hospital'}</Typography.Title>
+  return <main className="login"><div className="form"><div className="card"><Mark size={52} />
+    <Typography.Title level={1}>{hospital.data?.name ?? 'Hospital'}</Typography.Title><p className="quiet">{step ? 'Second step' : codes ? 'Almost done' : 'Log in to the administration'}</p>
     {error && <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} />}
     {codes ? <><p>Two-step login is on. Keep these recovery codes in a safe place. Each works once if you lose your phone. They are not shown again.</p><div className="codes">{codes.map((c) => <div key={c}>{c}</div>)}</div><Button type="primary" size="large" style={{ marginTop: 20 }} onClick={() => send(entered())}>I have saved the codes</Button></>
       : step ? <Form key="step" layout="vertical" size="large" requiredMark={false} onFinish={(v) => go('/auth/staff/mfa', { mfaToken: step.mfaToken, code: v.code.trim() })}>
@@ -30,7 +31,7 @@ export function Login() {
           <Form.Item name="email" label="Email" rules={[{ required: true, message: 'Enter your email' }]}><Input autoFocus autoComplete="username" /></Form.Item>
           <Form.Item name="password" label="Password" rules={[{ required: true, message: 'Enter your password' }]}><Input.Password autoComplete="current-password" /></Form.Item>
           <Button type="primary" htmlType="submit" block loading={busy}>Log in</Button></Form>}
-  </div><div className="art" aria-hidden><Wristband p={SAMPLE} /></div></main>;
+  </div></div><div className="art" aria-hidden><svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice"><path className="r1" d="M-60 640C160 420 300 820 520 590S760 210 900 300" /><path className="r2" d="M-60 250C140 90 330 420 520 250S720 20 900 90" /></svg><Wristband p={SAMPLE} /></div></main>;
 }
 export function Security({ mfa }: { mfa: boolean }) {
   const client = useQueryClient(); const [setup, setSetup] = useState<any>(null); const [codes, setCodes] = useState<string[] | null>(null); const [error, setError] = useState('');

@@ -8,31 +8,41 @@ import { AuthGuard, ErrorFilter, RateGuard } from './common/http.js';
 import { documentation } from './common/docs.js';
 import { startLive, stopLive } from './common/live.js';
 import { requestLog, ServerLog } from './common/log.js';
+import { logQueries } from './common/queries.js';
+import { loadPlaces } from './common/places.js';
+import { PlacesController } from './modules/places.js';
 import { DEFAULT_ROLES, PERMISSIONS } from './common/permissions.js';
 import { config } from './config.js';
 import { HospitalSettings, Permissions, Roles } from './models/index.js';
 import { AuthController, AuthService, MeController, SmsSender } from './modules/auth.js';
 import { AppointmentsController, DoctorsController, MyAppointmentsController, QueueController } from './modules/appointments.js';
+import { BillingController, MyBillingController, PaymentWebhooks } from './modules/billing.js';
 import { FacilityController } from './modules/facility.js';
 import { HospitalController, StaffController } from './modules/hospital.js';
+import { LaboratoryController, MyResultsController } from './modules/laboratory.js';
+import { AccountsController, HrController, InsuranceController, MyFeedbackController, OperationsController } from './modules/office.js';
+import { PharmacyController } from './modules/pharmacy.js';
+import { WebsiteController } from './modules/website.js';
 import { MessagesController, NotificationsController, WhatsAppWebhook } from './modules/notifications.js';
 import { AdmissionsController, EmergencyController, EncountersController, MyRecordsController } from './modules/treatment.js';
 import { MyPatientsController, PatientsController } from './modules/patients.js';
 
 @Module({
   imports: [JwtModule.register({ global: true, secret: config.jwtSecret, verifyOptions: { algorithms: ['HS256'] } })],
-  controllers: [HospitalController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, MessagesController, WhatsAppWebhook, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, StaffController],
+  controllers: [HospitalController, PlacesController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, LaboratoryController, PharmacyController, BillingController, InsuranceController, OperationsController, HrController, AccountsController, MessagesController, WhatsAppWebhook, PaymentWebhooks, WebsiteController, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, MyResultsController, MyBillingController, MyFeedbackController, StaffController],
   providers: [{ provide: APP_FILTER, useClass: ErrorFilter }, { provide: APP_GUARD, useClass: RateGuard }, { provide: APP_GUARD, useClass: AuthGuard }, AuthService, SmsSender],
 })
 class AppModule { async onModuleDestroy() { await stopLive(); await mongoose.disconnect(); } }
 
 /** Connects, creates missing collections and indexes, and fills in roles and settings that are missing. Safe to repeat. */
 export async function connect() {
-  await mongoose.connect(config.mongoUrl, { serverSelectionTimeoutMS: 10_000, autoIndex: false, autoCreate: false });
+  await mongoose.connect(config.mongoUrl, { serverSelectionTimeoutMS: 10_000, autoIndex: false, autoCreate: false, monitorCommands: config.log.queries !== 'off' && config.log.level !== 'off' });
+  logQueries(mongoose.connection.getClient());
   const hello = await mongoose.connection.db!.command({ hello: 1 });
   if (!hello.setName && hello.msg !== 'isdbgrid') throw new Error('MongoDB must run as a replica set, because admissions, bills and stock need transactions. See docs/INSTALL.md');
   const existing = new Set((await mongoose.connection.db!.listCollections({}, { nameOnly: true }).toArray()).map((c) => c.name));
   for (const m of Object.values(mongoose.models)) { if (!existing.has(m.collection.name)) await m.createCollection(); await m.createIndexes(); }
+  await loadPlaces();
   const known = new Set((await Permissions.find({}, '_id').lean()).map((p: any) => p._id));
   for (const [code, [module, description]] of Object.entries(PERMISSIONS)) await Permissions.updateOne({ _id: code }, { module, description }, { upsert: true });
   for (const [code, r] of Object.entries(DEFAULT_ROLES)) await Roles.updateOne({ _id: code }, { $setOnInsert: { name: r.name, permissions: code === 'SUPER_ADMIN' ? undefined : r.permissions, system: true }, ...(code === 'SUPER_ADMIN' ? { $set: { permissions: r.permissions } } : {}) }, { upsert: true, omitUndefined: true } as any);

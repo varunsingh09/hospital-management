@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, Headers, HttpCode, HttpException, Injectable, Ip, Logger, NotFoundException, Post, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Headers, HttpCode, HttpException, Injectable, Ip, Logger, NotFoundException, Post, Put, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { randomBytes, randomInt } from 'node:crypto';
@@ -127,11 +127,14 @@ export class AuthController {
   @ApiBearerAuth() @Post('logout') @HttpCode(204) @ApiOperation({ summary: 'End this login' }) async logout(@Me() me: Caller) { await Sessions.updateOne({ _id: me.sessionId }, { revokedAt: new Date() }); }
 }
 
+class PushToken { @Str({ min: 0, max: 400, pattern: /^[\w:.-]*$/, description: 'Empty: no more push messages' }) token: string; }
 @ApiTags('My login') @ApiBearerAuth() @Controller('me')
 export class MeController {
   constructor(private readonly auth: AuthService) {}
   @Get() @ApiOperation({ summary: 'Who I am and what I may do' })
   async me(@Me() me: Caller) { const u: any = await Users.findById(me.id).lean(); return { id: me.id, role: me.role, name: me.name, email: u.email ?? null, mobile: u.mobile ?? null, permissions: me.permissions, mfa: me.mfa, mfaRequired: config.mfaRoles.includes(me.role) }; }
+  @Put('push') @HttpCode(204) @ApiOperation({ summary: 'The app on this phone gives its Firebase token, to receive push messages until the login ends' })
+  async push(@Me() me: Caller, @Body() b: PushToken) { if (b.token) await Sessions.updateMany({ pushToken: b.token, _id: { $ne: me.sessionId } }, { $unset: { pushToken: 1 } }); await Sessions.updateOne({ _id: me.sessionId }, b.token ? { pushToken: b.token } : { $unset: { pushToken: 1 } }); }
   @Get('sessions') @ApiOperation({ summary: 'Where I am logged in' })
   async sessions(@Me() me: Caller) { return (await Sessions.find({ userId: me.id, revokedAt: null, expiresAt: { $gt: new Date() } }, 'device ip lastUsedAt createdAt').sort({ lastUsedAt: -1 }).lean()).map((s: any) => ({ ...out(s), current: String(s._id) === me.sessionId })); }
   @Delete('sessions/:id') @HttpCode(204) @ApiOperation({ summary: 'End one of my logins' })

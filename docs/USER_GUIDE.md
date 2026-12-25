@@ -13,7 +13,17 @@ For everybody who works with the admin panel. All people in the pictures are inv
 - [The visit](#the-visit)
 - [Emergency](#emergency)
 - [Inpatients](#inpatients)
+- [Operations](#operations)
+- [Laboratory and radiology](#laboratory-and-radiology)
+- [Pharmacy](#pharmacy)
+- [Bills and payments](#bills-and-payments)
+- [Insurance](#insurance)
+- [Accounts and reports](#accounts-and-reports)
+- [Employees](#employees)
 - [Administration](#administration)
+- [Website](#website)
+- [Patient app](#patient-app)
+- [Staff app](#staff-app)
 - [Your own login](#your-own-login)
 - [Messages and what to do](#messages-and-what-to-do)
 
@@ -23,29 +33,54 @@ For everybody who works with the admin panel. All people in the pictures are inv
 
 | | |
 |---|---|
-| 1 | Name of the hospital |
-| 2 | Menu. It shows only what your role may use |
-| 3 | Your name and role, "My login" and "Log out" |
-| 4 | Name of the page |
-| 5 | Buttons and choices for this page, such as the period or "Register patient" |
-| 6 | Content. In lists, select a row to open it |
+| 1 | Logo and name of the hospital. Leads to the start page |
+| 2 | Menu in groups. Select a group to open or close it. It shows only what your role may use |
+| 3 | Your name and role. Select your name for "My login"; the button beside it logs you out |
+| 4 | Search, on every page. The button to the left of it makes the menu narrow or wide |
+| 5 | Light or dark, and the bell with your notifications |
+| 6 | The most frequent actions |
+| 7 | Content. In lists, select a row to open it |
 
 On a phone or a narrow window the menu is hidden; open it with the button at the top left.
+
+### Dates
+
+Every date field in the panel, on the website and in the apps opens a calendar. You can also type the date, such as 12/04/1988. Select the month or the year at the top of the calendar to jump further.
+
+### Search
+
+![Search](images/search.png)
+
+Press Ctrl and K (on a Mac Cmd and K), or select the search field. Type the name, UHID or mobile number of a patient, or the name of a page, such as "holidays". Enter opens the marked line, the arrow keys choose another one.
+
+### Light and dark
+
+![Dark](images/dark.png)
+
+Select the sun or moon at the top right: light, dark, or the same as your computer. The choice is kept in this browser.
+
+### The start page
+
+Everybody begins here after logging in. What you see depends on your role: a doctor sees the own queue, inpatients and open tests; the pharmacy sees the waiting prescriptions; owners and administrators see the figures of the hospital (see [Figures on the start page](#figures-on-the-start-page)).
+
+![Start page of a doctor](images/doctor-start.png)
 
 ## What each role sees
 
 | Role | Menu |
 |---|---|
 | Super admin | Everything |
-| Hospital admin | Dashboard, Patients, Appointments, Emergency, Inpatients, Wards and beds, Doctors, Departments, Services and prices, Staff, Messages, Hospital settings, Audit log |
-| Doctor, nurse | Patients with the medical part, Appointments, Emergency, Inpatients, Wards and beds |
-| Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Inpatients, Wards and beds |
-| Pharmacist, lab technician | Patients, personal details only |
-| Billing executive | Patients, personal details only; Appointments, Inpatients, Wards and beds |
-| Accountant | Dashboard |
-| HR manager | Staff |
+| Hospital admin | Everything except the medical part, entering results, dispensing, Roles and permissions, and Server log |
+| Doctor | Patients with the medical part, Appointments, Emergency, Inpatients, Operations, Wards and beds, Laboratory, Pharmacy (stock) |
+| Nurse | The same; a nurse ticks the checklist of an operation but does not plan it |
+| Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Inpatients, Operations, Wards and beds, Bills and payments |
+| Pharmacist | Patients, personal details only; Pharmacy with stock, purchases and vendors |
+| Lab technician | Patients, personal details only; Laboratory |
+| Billing executive | Patients, personal details only; Appointments, Inpatients, Operations, Wards and beds, Bills and payments, Insurance |
+| Accountant | Figures on the start page, Bills and payments, Accounts and reports. Approves refunds and purchases |
+| HR manager | Staff, Employees |
 
-This is the state after installation; the super admin can change it. More pages for these roles follow with the next modules. Patients do not use this panel: they get their own app.
+This is the state after installation; the super admin can change it. Everybody can ask for leave under "My login". Patients do not use this panel: they get their own app.
 
 ## Where do I find it?
 
@@ -64,12 +99,26 @@ This is the state after installation; the super admin can change it. More pages 
 | Write a note or a prescription | Open the visit from Appointments, Inpatients or Emergency |
 | Admit, move or discharge a patient | Inpatients |
 | Receive an emergency patient | Emergency |
-| Change consulting hours or enter leave | Doctors |
+| Plan an operation | Operations |
+| Order a test | Open the visit, "Order tests" |
+| Enter or release a result | Laboratory, open the order |
+| Give the medicines of a prescription | Pharmacy, Prescriptions, "Dispense" |
+| See what is running low or expires | Pharmacy, Medicines and stock |
+| Order medicines, or enter what has arrived | Pharmacy, Purchases |
+| Take a payment or an advance | Bills and payments, choose the patient |
+| Make an invoice, or print it | Bills and payments, choose the patient |
+| Give a discount | Bills and payments, open charge, "Discount" (accountant, administrator) |
+| Pay money back | Bills and payments, payment, "Refund"; somebody else approves it under Refunds |
+| See income and expenses, download reports | Accounts and reports |
+| Mark attendance, plan duties, decide about leave | Employees |
+| Change a text on the website | Website |
+| Ask for leave | My login |
+| Change consulting hours or enter leave of a doctor | Doctors |
 | Show the tokens in the waiting room | Open `/waiting-room` on that screen |
-| Add a staff member | Staff, "Add staff member" |
-| Help after a forgotten password | Staff, "New password" beside the person |
-| Help after a lost phone | Staff, "Reset two-step login" beside the person |
-| Stop somebody's access at once | Staff, "Suspend" beside the person |
+| Add a staff member | Staff logins, "Add staff member" |
+| Help after a forgotten password | Staff logins, "New password" beside the person |
+| Help after a lost phone | Staff logins, "Reset two-step login" beside the person |
+| Stop somebody's access at once | Staff logins, "Suspend" beside the person |
 | Change what a role may do | Roles and permissions |
 | Change hospital name, phone or UHID prefix | Hospital settings |
 | Change a department: head, team, rooms, hours | Departments, open the department |
@@ -79,7 +128,11 @@ This is the state after installation; the super admin can change it. More pages 
 | Tell staff or patients something | Messages, Announcement |
 | Change the text of an SMS, email or WhatsApp message | Messages, Automatic messages |
 | See whether a message was sent | Messages, Sent |
-| See what is new for me | The bell at the top left |
+| See what is new for me | The bell at the top right |
+| Find a patient or a page quickly | Ctrl and K |
+| Change to dark | The sun at the top right |
+| Change the colour or the logo | Hospital settings, "Colour and logo" |
+| Answer a common question on the website | Website, "Questions and answers" |
 | See who changed something | Audit log |
 | Find out why something failed | Server log |
 | Change my password | My login, bottom left |
@@ -111,10 +164,13 @@ Type part of the name, the UHID or the mobile number. Gender, status and registr
 ![Register](images/register.png)
 
 1. Select "Register patient".
-2. Enter name, gender and mobile number.
+2. Enter the name and the mobile number, and select the gender.
 3. Enter the date of birth, or choose "Only the age" if it is not known.
-4. Tick the consent after the patient or guardian has read the privacy notice. In an emergency, choose "Emergency" as arrival; the consent can follow later.
-5. Select "Register". The UHID is given automatically.
+4. For the address, select the state, then the city or town, then the PIN code. Each list depends on the one before, so another state empties city and PIN code. Type a few letters to search. Older names work too, such as Bangalore for Bengaluru, and a PIN code can be found by the name of its post office. If a small town is missing, choose the nearest one and write the town into the address line.
+5. Tick the consent after the patient or guardian has read the privacy notice. In an emergency, choose "Emergency" as arrival; the consent can follow later.
+6. Select "Register". The UHID is given automatically.
+
+![State, city and PIN code](images/address.png)
 
 ![A similar patient exists](images/duplicate.png)
 
@@ -182,21 +238,112 @@ A signed note cannot be deleted. "Correct" saves a new version with the reason, 
 - **Admit patient:** only free beds are offered.
 - **Move:** the old bed is marked for cleaning.
 - **Nurses of the ward** can open the records of its patients during the stay. Their department must be the one of the ward.
-- **Discharge:** a doctor must have signed the discharge summary.
+- **Discharge:** a doctor must have signed the discharge summary. The panel then shows what is still to be paid; an open bill does not stop the discharge.
+
+## Operations
+
+![Operations](images/operations.png)
+
+"Plan operation" refuses a time at which the theatre, the surgeon or the patient is taken. The operation can begin when the first six points of the safety checklist are ticked, and end when the instruments are counted. The operation note is written in the stay ("Add note").
+
+## Laboratory and radiology
+
+![Work list](images/laboratory.png)
+
+1. **Doctor:** in the visit, "Order tests". The charge is added by itself.
+2. **Laboratory:** open the order, "Sample taken", and write the order number on the tube. X-ray and ultrasound need no sample. "Sample not usable" tells the doctor.
+3. **Laboratory:** "Enter result". The panel marks low, high and critical values.
+4. **Doctor:** check, then "Release to the patient". Only now the patient can read it, and gets a message without any result in it. "Report as PDF" prints it.
+
+![An order](images/lab-order.png)
+
+A critical value is reported to the doctor at once and stays at the top of the page until somebody of the care team selects "I have read it". A released result can only be corrected with a reason; it then has to be released again.
+
+**Tests and prices:** the administrator sets tests, prices and limits. The limits that come with the installation are examples. Your laboratory must set its own before use.
+
+## Pharmacy
+
+![Prescriptions](images/pharmacy.png)
+
+**Prescriptions:** "Dispense" suggests the medicine and the number. The batch that expires first is taken, and the charge is added by itself. A line can be left empty or given in part. Recorded allergies are checked once more. "Sell without prescription" works only for medicines that do not need one.
+
+![Dispense](images/dispense.png)
+
+**Medicines and stock:** the list shows what is running low and what expires within 90 days. Select a row for batches and movements; "Change stock" records expired, damaged or returned packs, and corrections after counting.
+
+![Stock](images/stock.png)
+
+**Purchases:** "New order" goes to an accountant or administrator for approval. When the goods come, "Goods arrived" takes batch, expiry date and printed price, and puts them into stock.
+
+![Purchases](images/purchases.png)
+
+## Bills and payments
+
+![Invoices](images/billing.png)
+
+Choose the patient at the top right, or an invoice from the list:
+
+![Account of a patient](images/account.png)
+
+1. **Open charges** come by themselves: consultations at check-in, each night in a bed, tests, medicines. "Add charge" adds a service from the price list.
+2. **Issue invoice** takes all open charges, or only those you tick. An issued invoice never changes.
+3. **Take payment** for an invoice. "PDF" prints it. Never enter a card number, only the number on the slip.
+4. **Take advance** before an operation or a stay, for example. The next invoice uses it by itself.
+5. **Refund** asks for money back. Somebody with the right to approve decides under "Refunds"; online payments then go back by themselves, cash is handed out.
+
+![Refunds](images/refunds.png)
+
+An invoice on which nothing was paid can be cancelled; its number stays in the books.
+
+## Insurance
+
+![Claims](images/insurance.png)
+
+"New claim", then "Next step" each time something happens: pre-authorisation, submission, question, approval, settlement. "Settled" books the money of the insurer on the invoice; what is left stays with the patient. Papers are sent to the insurer outside this system.
+
+## Accounts and reports
+
+![Figures](images/accounts.png)
+
+Choose the period at the top right. Below the charts are the figures for each department and doctor, and reports for Excel. Income counts payments received, not invoices written.
+
+**Expenses:** entered by the accountant, approved by an administrator. Only approved ones count.
+
+![Expenses](images/expenses.png)
+
+## Employees
+
+![Employees](images/employees.png)
+
+Employees are all people who work here; Staff are the logins. Connect the two under "Edit", so that the person can ask for leave.
+
+**Attendance:** choose the day, mark each person or "Mark the rest present", then save. The columns at the right count the month.
+
+![Attendance](images/attendance.png)
+
+**Duty plan:** choose the shift of each person for the coming days. Everybody sees the own plan in the staff app.
+
+**Leave:** approve or reject requests. For a doctor, also enter the days under Doctors, "Leave": this closes the appointment times.
 
 ## Administration
 
-### Dashboard
+### Figures on the start page
 
-![Dashboard](images/dashboard.png)
+![Start page of the owner](images/dashboard.png)
 
-Choose the period at the top right.
+The upper part is about today: appointments by the hour, emergency, beds, income. "Needs attention" leads to open tests, medicines that run low, refunds to decide and new feedback. Below, "How the hospital is doing" compares a period of your choice with the same number of days before it.
+
+### Feedback
+
+![Feedback](images/feedback.png)
+
+Patients give it in the app. The answer you write is shown to them.
 
 ### Doctors
 
 ![Doctors](images/doctors.png)
 
-A doctor needs a login first (Staff), then a profile here. "Hours" sets the weekly consulting times, "Leave" closes days; the panel then lists the appointments that have to be moved.
+A doctor needs a login first (Staff logins), then a profile here. "Hours" sets the weekly consulting times, "Leave" closes days; the panel then lists the appointments that have to be moved.
 
 ### Departments
 
@@ -239,7 +386,7 @@ No message may name an illness, a treatment or a result.
 
 The bell shows what is new for you, for example that you were added to a care team.
 
-### Staff
+### Staff logins
 
 ![Staff](images/staff.png)
 
@@ -257,6 +404,10 @@ Choose a role, tick what it may do and select "Save changes". It works at once. 
 
 General details, opening hours, holidays, and what the website will say about the hospital. A new UHID prefix is used for new patients only. Change the version of the privacy notice whenever its text changes.
 
+**Colour and logo:** choose one of eight colours or your own. The panel shows it at once, but only to you; "Save colour" changes it for everybody: panel, website, both apps, and printed bills and reports. Colours on which white text would be hard to read are refused. The logo is a PNG or JPEG file. The website shows the new look after about a minute, the apps when they are opened the next time. The icon of the apps on the phone is part of the build and stays.
+
+![Colour and logo](images/colour.png)
+
 ### Audit log
 
 ![Audit log](images/audit.png)
@@ -267,7 +418,60 @@ Who did what, and when. It can only be added to. Use the filter for emergency ac
 
 ![Server log](images/server-log.png)
 
-For finding technical problems. Choose the day and "Warnings and errors". If somebody reports an error with a request number, enter the number in the search field: all lines of that request appear. The log holds no names, mobile numbers or medical details.
+![Queries to the database](images/queries.png)
+
+For finding technical problems. Choose the day and "Warnings and errors". If somebody reports an error with a request number, enter the number in the search field: all lines of that request appear. "Request and response" under a line shows what was sent and what came back; passwords and codes are hidden. Queries to the database are left out at first; choose "Database queries" or "All parts". It shows what was asked of the database, and how long it took. Whether names and medical values are shown depends on the setting `LOG_BODIES`. Days older than the set number (normally 3) are deleted by themselves.
+
+## Website
+
+![Website](images/website-full.png)
+
+Under "Website" you write the texts: pages, services, facilities, health packages, careers, news for the start page, and questions with answers. The start page shows, from top to bottom: search and the next free times, emergency number and hours, news, departments, how a visit works, doctors, health packages, the patient app, facilities, questions and answers, address and opening hours. A part without content is left out. "Hide" takes a text off the website without deleting it. A change appears after about a minute.
+
+Doctors, free times, departments, opening hours, phone and address come from their own pages in the panel. A doctor who is "not shown" does not appear.
+
+![A doctor on the website](images/website-doctor.png)
+
+On "Doctors" and on the page of a doctor, the calendar in the field "Day" leads to any day of the next 90.
+
+Selecting a free time leads to the patient login, and after the login the time is still chosen.
+
+## Patient app
+
+It works on the phone and, under "Patient login", in the browser.
+
+| ![Login](images/app-login.png) | ![Start](images/app-home.png) | ![Bill](images/app-bill.png) |
+|---|---|---|
+| Mobile number, then a code. No password | Next visit, bills, notifications | See and pay a bill, download it |
+
+| ![Booking](images/app-book.png) | ![Calendar](images/app-calendar.png) |
+|---|---|
+| Choose day and time; taken ones are crossed out | Every day that can be booked |
+
+| ![Records](images/app-records.png) | ![Report](images/app-report.png) | ![Privacy](images/app-privacy.png) |
+|---|---|---|
+| Reports, prescriptions, visits, summary | Values outside the normal range are named | Consent, and who opened the record |
+
+- **Calendar:** "Open calendar" shows all days that can be booked, up to 90 days ahead. The date of birth can be typed, or chosen with the calendar button: year, month, day.
+- **First login:** mobile number, code, then register (name, gender from the list, date of birth) or connect the record with the patient number (UHID).
+- **Family:** "Add a person" under Profile. A tap on the wristband changes the person.
+- **Cancel a visit:** until 2 hours before.
+
+## Staff app
+
+For doctors and nurses on their way through the house. The login is the same as in the panel.
+
+| ![Today](images/staff-today.png) | ![Visit](images/staff-visit.png) | ![Prescription](images/staff-prescribe.png) |
+|---|---|---|
+| Queue and critical results | Notes, tests, vitals | The allergy check works as in the panel |
+
+| ![Wards](images/staff-wards.png) | ![Me](images/staff-me.png) |
+|---|---|
+| Inpatients by bed | Duty plan, leave, notifications |
+
+The days of a leave can be typed or chosen from the calendar. When you finish a visit, "On a date" opens the calendar for the follow-up.
+
+"Scan a wristband" opens the right patient. The printed or shown QR code holds only the patient number.
 
 ## Your own login
 
@@ -287,5 +491,8 @@ Change your password, set up two-step login, and end logins on other devices. Al
 | This login has ended | Log in again. Your password or role may have been changed |
 | Your role does not allow this | Ask the super admin |
 | Somebody else changed this patient in the meantime | Reload the page, look at the change, and enter yours again |
+| This is more than what is still to be paid | Somebody else took a payment in the meantime. Reload the page |
+| Only ... in stock | Give less, or enter the goods that have arrived |
+| Somebody else has to decide about your own request | Ask a colleague with the same right |
 | Something went wrong on our side. Request number: ... | Give the number to your administrator |
 | The server cannot be reached | Check the network; then ask your administrator |

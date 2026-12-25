@@ -1,26 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, Button, Checkbox, DatePicker, Empty, Form, Input, Popconfirm, Select, Skeleton, Space, Table, Tag, Typography } from 'antd';
-import dayjs, { Dayjs } from 'dayjs';
+import { Alert, Button, Checkbox, Form, Input, Popconfirm, Select, Skeleton, Space, Table, Tag, Typography } from 'antd';
+import dayjs from 'dayjs';
 import { useEffect, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { FormButton, List, need, Page, Problem, Status, useAction, useMe, when, words } from '../ui';
 import { Security } from './login';
-
-export function Dashboard() {
-  const [r, setR] = useState<[Dayjs, Dayjs]>([dayjs().subtract(29, 'day').startOf('day'), dayjs().endOf('day')]); const params = `from=${encodeURIComponent(r[0].toISOString())}&to=${encodeURIComponent(r[1].toISOString())}`;
-  const q = useQuery({ queryKey: ['dashboard', params], placeholderData: (o: any) => o, refetchInterval: 60_000, queryFn: () => api('GET', `/dashboard?${params}`) });
-  if (q.isError && !q.data) return <Problem error={q.error} retry={() => q.refetch()} />; if (!q.data) return <Skeleton active />;
-  const d = q.data; const days = Array.from({ length: r[1].diff(r[0], 'day') + 1 }, (_, i) => { const k = r[0].add(i, 'day'); return { name: k.format('D MMM'), patients: d.days.find((x: any) => x.day === k.format('YYYY-MM-DD'))?.patients ?? 0 }; });
-  const split = (title: string, rows: { name: string; n: number }[]) => <section className="block"><h3>{title}</h3>{rows.length ? <Table size="small" rowKey="name" pagination={false} showHeader={false} dataSource={rows} columns={[{ dataIndex: 'name' }, { dataIndex: 'n', align: 'right' }]} /> : <p>No registrations in this period</p>}</section>;
-  return <Page title="Dashboard" actions={<DatePicker.RangePicker format="DD/MM/YYYY" value={r} allowClear={false} onChange={(v) => v?.[0] && v[1] && setR([v[0].startOf('day'), v[1].endOf('day')])} presets={[{ label: 'Today', value: [dayjs(), dayjs()] }, { label: 'Last 7 days', value: [dayjs().subtract(6, 'day'), dayjs()] }, { label: 'Last 30 days', value: [dayjs().subtract(29, 'day'), dayjs()] }]} />}>
-    <h3 className="group">Today</h3><dl className="figures">{[['Appointments', d.appointments.today, '/appointments'], ['Waiting now', d.appointments.waiting, '/appointments'], ['Emergency', d.emergency, '/emergency'], ['Inpatients', d.inpatients, '/admissions'], ['Free beds', `${d.beds.available} of ${d.beds.total}`, '/wards'], ['Doctors consulting', `${d.doctors.today} of ${d.doctors.total}`, '/doctors']].map(([k, v, to]) => <div key={k}><dt><Link to={String(to)}>{k}</Link></dt><dd>{v}</dd></div>)}</dl>
-    <h3 className="group">In this period</h3><dl className="figures">{[['New patients', d.patients.inPeriod], ['Outpatient visits', d.opd], ['All patients', d.patients.total], ['Active staff', d.staff]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.toLocaleString('en-IN')}</dd></div>)}</dl>
-    <section className="block" style={{ borderTop: 0 }}><h3>New patients per day</h3>{d.patients.inPeriod ? <ResponsiveContainer width="100%" height={260}><BarChart data={days} margin={{ left: -20, right: 8 }}><CartesianGrid vertical={false} stroke="#dde5ee" /><XAxis dataKey="name" tickLine={false} minTickGap={24} /><YAxis allowDecimals={false} axisLine={false} tickLine={false} /><Tooltip cursor={{ fill: '#f3f7fb' }} /><Bar dataKey="patients" name="New patients" fill="#0b5cad" radius={[3, 3, 0, 0]} /></BarChart></ResponsiveContainer> : <Empty description="No registrations in this period" />}</section>
-    <div className="two">{split('By gender', d.genders.map((g: any) => ({ name: words(g.gender), n: g.patients })))}{split('By arrival', d.sources.map((g: any) => ({ name: words(g.source), n: g.patients })))}</div>
-    <p style={{ color: 'var(--soft)' }}>Laboratory, pharmacy and revenue appear here when those modules are built.</p></Page>;
-}
+import { MyLeave } from './office';
 
 const ROLES = ['SUPER_ADMIN', 'HOSPITAL_ADMIN', 'DOCTOR', 'RECEPTIONIST', 'NURSE', 'PHARMACIST', 'LAB_TECHNICIAN', 'BILLING_EXECUTIVE', 'ACCOUNTANT', 'HR_MANAGER'].map((value) => ({ value, label: words(value) }));
 export function Staff() {
@@ -54,20 +39,21 @@ export function AuditPage() {
 }
 const LEVEL: Record<string, string> = { error: 'red', warn: 'gold', info: 'blue', debug: 'default' };
 export function ServerLogPage() {
-  const [page, setPage] = useState(0); const [day, setDay] = useState<string>(); const [level, setLevel] = useState('info'); const [q, setQ] = useState('');
+  const [page, setPage] = useState(0); const [day, setDay] = useState<string>(); const [level, setLevel] = useState('info'); const [part, setPart] = useState('-Database'); const [q, setQ] = useState('');
   const info = useQuery({ queryKey: ['/server-logs', 'days'], queryFn: () => api<{ on: boolean; days: string[] }>('GET', '/server-logs?limit=1'), refetchInterval: 60_000 }); const client = useQueryClient();
   if (info.isError) return <Problem error={info.error} retry={() => info.refetch()} />;
   return <Page title="Server log" actions={<Button onClick={() => { setPage(0); void client.invalidateQueries({ queryKey: ['/server-logs'] }); }}>Refresh</Button>}>
     {info.data && !info.data.on && <Alert type="info" showIcon style={{ marginBottom: 16 }} title="Log files are off" description="Set LOG_DIR in .env and start the server again to read the log here." />}
     <div className="filters"><Select aria-label="Day" value={day ?? info.data?.days[0]} placeholder="Day" onChange={(v) => { setPage(0); setDay(v); }} options={info.data?.days.map((value) => ({ value, label: dayjs(value).format('D MMM YYYY') }))} style={{ width: 160 }} />
       <Select aria-label="Level" value={level} onChange={(v) => { setPage(0); setLevel(v); }} options={[{ value: 'error', label: 'Errors' }, { value: 'warn', label: 'Warnings and errors' }, { value: 'info', label: 'Everything' }]} style={{ width: 200 }} />
+      <Select aria-label="Part" value={part} onChange={(v) => { setPage(0); setPart(v); }} options={[{ value: '-Database', label: 'Without queries' }, { value: 'Database', label: 'Database queries' }, { value: '', label: 'All parts' }]} style={{ width: 180 }} />
       <Input.Search allowClear placeholder="Text or request number" onSearch={(v) => { setPage(0); setQ(v.trim()); }} style={{ width: 300 }} /></div>
-    <List path="/server-logs" params={`&level=${level}${day ? `&day=${day}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`} page={page} setPage={setPage} empty="Nothing recorded" columns={[{ title: 'Time', dataIndex: 'time', render: (v) => dayjs(v).format('HH:mm:ss') }, { title: 'Level', dataIndex: 'level', render: (v) => <Tag color={LEVEL[v]}>{({ error: 'Error', warn: 'Warning', info: 'Info', debug: 'Debug' } as Record<string, string>)[v]}</Tag> }, { title: 'Part', dataIndex: 'area' },
-      { title: 'What', dataIndex: 'message', width: 460, render: (v, l) => <span style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{v}{l.stack && <details><summary>Details</summary><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{l.stack}</pre></details>}</span> }, { title: 'Role', dataIndex: 'role', render: (v) => v && words(v) }, { title: 'Request number', dataIndex: 'requestId', render: (v) => v && <Typography.Text copyable={{ text: v }}>{v.slice(0, 8)}</Typography.Text> }]} /></Page>;
+    <List path="/server-logs" params={`&level=${level}${part ? `&area=${part}` : ''}${day ? `&day=${day}` : ''}${q ? `&q=${encodeURIComponent(q)}` : ''}`} page={page} setPage={setPage} empty="Nothing recorded" columns={[{ title: 'Time', dataIndex: 'time', render: (v) => dayjs(v).format('HH:mm:ss') }, { title: 'Level', dataIndex: 'level', render: (v) => <Tag color={LEVEL[v]}>{({ error: 'Error', warn: 'Warning', info: 'Info', debug: 'Debug' } as Record<string, string>)[v]}</Tag> }, { title: 'Part', dataIndex: 'area' },
+      { title: 'What', dataIndex: 'message', width: 460, render: (v, l) => <span style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{v}{(l.request !== undefined || l.response !== undefined || l.query !== undefined) && <details><summary>Request and response</summary>{([['Search', l.query], ['Request', l.request], ['Response', l.response]] as const).map(([t, x]) => x !== undefined && <div key={t}><b>{t}</b><pre className="json">{typeof x === 'string' ? x : JSON.stringify(x, null, 2)}</pre></div>)}</details>}{l.mongo !== undefined && <details><summary>Query</summary><pre className="json">{typeof l.mongo === 'string' ? l.mongo : JSON.stringify(l.mongo, null, 2)}</pre></details>}{l.stack && <details><summary>Details</summary><pre style={{ whiteSpace: 'pre-wrap', fontSize: 12 }}>{l.stack}</pre></details>}</span> }, { title: 'Role', dataIndex: 'role', render: (v) => v && words(v) }, { title: 'Request number', dataIndex: 'requestId', render: (v) => v && <Typography.Text copyable={{ text: v }}>{v.slice(0, 8)}</Typography.Text> }]} /></Page>;
 }
 export function MyLogin() {
   const me = useMe(); const action = useAction(); const q = useQuery({ queryKey: ['sessions'], queryFn: () => api<any[]>('GET', '/me/sessions') });
   return <Page title="My login" actions={<FormButton label="Change password" title="Change my password" done="Password changed. Your other logins have ended." path="/me/password" convert={(v) => ({ current: v.current, next: v.next })}><Form.Item name="current" label="Present password" rules={need('Enter your present password')}><Input.Password autoComplete="current-password" /></Form.Item><Form.Item name="next" label="New password" rules={[{ required: true, min: 12, message: 'At least 12 characters' }]}><Input.Password autoComplete="new-password" /></Form.Item><Form.Item name="again" label="New password again" dependencies={['next']} rules={[({ getFieldValue }) => ({ validator: async (_, v) => { if (v !== getFieldValue('next')) throw new Error('The two passwords are different'); } })]}><Input.Password autoComplete="new-password" /></Form.Item></FormButton>}>
-    <p>{me.name}, {words(me.role).toLowerCase()}, {me.email}</p><Security mfa={me.mfa} />
+    <p>{me.name}, {words(me.role).toLowerCase()}, {me.email}</p><Security mfa={me.mfa} /><MyLeave />
     <section className="block"><h3>Where I am logged in</h3><Table rowKey="id" size="small" pagination={false} loading={q.isPending} dataSource={q.data} scroll={{ x: 'max-content' }} columns={[{ title: 'Device', dataIndex: 'device', render: (v) => <span style={{ whiteSpace: 'normal' }}>{v?.slice(0, 90) || 'Unknown'}</span> }, { title: 'Address', dataIndex: 'ip' }, { title: 'Last used', dataIndex: 'lastUsedAt', render: when }, { title: '', render: (_, s) => s.current ? <Tag color="green">This one</Tag> : <Button size="small" onClick={() => action.mutate({ method: 'DELETE', path: `/me/sessions/${s.id}`, done: 'Login ended' })}>End</Button> }]} /></section></Page>;
 }

@@ -1,4 +1,4 @@
-/** Starts MongoDB (if MONGODB_URL=local), backend and admin panel. Ctrl+C stops all of them. */
+/** Starts MongoDB (if MONGODB_URL=local), backend, admin panel and website. Ctrl+C stops all of them. */
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { startLocalMongo } from './mongo.mjs';
@@ -21,10 +21,12 @@ start('backend', 'backend', ['dist/src/main.js']);
 while (!stopping && !(await up())) await new Promise((d) => setTimeout(d, 300));
 if (!stopping) {
   start('admin', 'admin', ['node_modules/vite/bin/vite.js']);
+  const web = spawn(process.execPath, ['node_modules/typescript/bin/tsc'], { cwd: `${root}website`, stdio: 'inherit' }); if (await new Promise((d) => web.on('exit', d))) await stop(1); start('website', 'website', ['dist/server.js']);
   console.log(`
   Admin panel  http://localhost:${env.ADMIN_PORT || 5180}     ${env.ADMIN_EMAIL}, or doctor@test.local, reception@test.local ...; passwords in .env
+  Website      http://localhost:${env.WEBSITE_PORT || 5190}     with the patient app under "Patient login"; login code ${env.TEST_LOGIN_CODE || 'comes by SMS'}
   API docs     http://localhost:${port}/${env.SWAGGER_PATH || 'docs'}${env.SWAGGER_ENABLED === 'false' ? ' (off)' : ''}
-  Log files    ${env.LOG_DIR || 'off, LOG_DIR is empty'}
+  Log files    ${env.LOG_DIR ? `${env.LOG_DIR}, kept for ${env.LOG_KEEP_DAYS || 3} days, requests and answers: ${env.LOG_BODIES || 'safe'}` : 'off, LOG_DIR is empty'}
   Ctrl+C stops everything.
 `);
 }

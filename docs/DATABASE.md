@@ -1,13 +1,13 @@
 # Database
 
-MongoDB, 46 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
+MongoDB, 49 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
 
 - **Money** is a whole number of paise. **Times** are UTC; days are counted in Indian time.
-- **Nothing is deleted.** Records get a status. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
+- **Nothing is deleted.** Records get a status. Exceptions: expired logins, old messages, and `places`, which is read again from its file after an update. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
 - **Rules that must always hold are unique indexes**, so they hold when two people act at the same moment: one booking per doctor and time, one patient per bed, one charge per source.
-- **Changes to several collections run in a transaction**: UHID, patient, consent and audit entry together. That is why MongoDB must be a replica set; Atlas always is.
+- **Changes to several collections run in a transaction**: UHID, patient, consent and audit entry together. That is why MongoDB must be a replica set; Atlas always is, and `npm run mongodb` sets up an installed one.
 - **`__v`** is the version. A change names the version it has seen and is refused if somebody was faster.
-- The collections of modules that are not built yet exist with their rules and indexes. They can still change when those modules are built.
+- **`places`** holds states, cities and PIN codes of India for the lists in address forms. An entry without `source` was added by the hospital and survives updates.
 
 ## Relations
 
@@ -44,6 +44,8 @@ erDiagram
   documents ||--o{ doctors : ""
   patients ||--o{ documents : ""
   users ||--o{ documents : ""
+  employees ||--o{ duties : ""
+  users ||--o{ duties : ""
   users ||--o{ employees : ""
   departments ||--o{ employees : ""
   patients ||--o{ encounters : ""
@@ -248,6 +250,14 @@ Indexes:
 - `{"wardId":1,"number":1}`, unique
 - `{"status":1,"wardId":1}`
 
+## brand_files
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  | logo |
+| mime | string | yes | image/png, image/jpeg |
+| data | buffer | yes |  |
+
 ## clinical_records
 
 | Field | Type | Required | Values |
@@ -363,6 +373,21 @@ Indexes:
 
 - `{"patientId":1,"kind":1,"createdAt":-1}`
 - `{"storageKey":1}`, unique
+
+## duties
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| employeeId | id of employees | yes |  |
+| day | string | yes |  |
+| shift | string | yes | MORNING, EVENING, NIGHT, GENERAL, OFF |
+| plannedBy | id of users | yes |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"employeeId":1,"day":1}`, unique
+- `{"day":1}`
 
 ## employees
 
@@ -481,6 +506,8 @@ Indexes:
 | registrationNumber | string |  |  |
 | uhidPrefix | string | yes |  |
 | consentNoticeVersion | string | yes |  |
+| brandColor | string |  |  |
+| logoAt | date |  |  |
 | website | string |  |  |
 | about | string |  |  |
 | facilities | list of string |  |  |
@@ -534,8 +561,10 @@ Indexes:
 | admissionId | id of admissions |  |  |
 | invoiceId | id of invoices |  |  |
 | addedBy | id of users | yes |  |
+| serviceDay | string |  |  |
 | cancelledAt | date |  |  |
 | cancelReason | string |  |  |
+| discountReason | string |  |  |
 | _id | id |  |  |
 
 Indexes:
@@ -566,7 +595,9 @@ Indexes:
 | roundOffPaise | number | yes |  |
 | totalPaise | number | yes |  |
 | paidPaise | number | yes |  |
-| insurancePaise | number | yes |  |
+| depositPaise | number | yes |  |
+| refundedPaise | number | yes |  |
+| reason | string |  |  |
 | _id | id |  |  |
 
 Indexes:
@@ -613,6 +644,9 @@ Indexes:
 | enteredBy | id of users | yes |  |
 | releasedBy | id of users |  |  |
 | releasedAt | date |  |  |
+| critical | boolean |  |  |
+| acknowledgedBy | id of users |  |  |
+| acknowledgedAt | date |  |  |
 | changeReason | string |  |  |
 | _id | id |  |  |
 
@@ -620,6 +654,7 @@ Indexes:
 
 - `{"orderId":1,"testId":1,"version":-1}`, unique
 - `{"patientId":1,"releasedAt":-1}`
+- `{"critical":1,"createdAt":-1}`, only where `{"critical":true}`
 
 ## lab_tests
 
@@ -735,7 +770,7 @@ Indexes:
 | Field | Type | Required | Values |
 |---|---|---|---|
 | event | string | yes |  |
-| channel | string | yes | IN_APP, EMAIL, SMS, WHATSAPP |
+| channel | string | yes | IN_APP, EMAIL, SMS, WHATSAPP, PUSH |
 | userId | id of users |  |  |
 | patientId | id of patients |  |  |
 | referenceId | id |  |  |
@@ -840,6 +875,8 @@ Indexes:
 | receivedBy | id of users |  |  |
 | paidAt | date |  |  |
 | failureReason | string |  |  |
+| refundedPaise | number | yes |  |
+| checkout | mixed |  |  |
 | _id | id |  |  |
 
 Indexes:
@@ -859,6 +896,23 @@ Indexes:
 | _id | string |  |  |
 | module | string | yes |  |
 | description | string | yes |  |
+
+## places
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| state | string | yes |  |
+| city | string | yes |  |
+| also | list of string |  |  |
+| pincodes | list of documentarrayelement |  |  |
+| source | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"state":1,"city":1}`, unique
+- `{"pincodes.code":1}`
+- `{"source":1}`
 
 ## prescriptions
 
@@ -968,11 +1022,13 @@ Indexes:
 | lastUsedAt | date |  |  |
 | expiresAt | date | yes |  |
 | revokedAt | date |  |  |
+| pushToken | string |  |  |
 | _id | id |  |  |
 
 Indexes:
 
 - `{"userId":1,"revokedAt":1}`
+- `{"pushToken":1}`
 - `{"expiresAt":1}`, deletes expired entries
 
 ## stock_batches
@@ -1095,7 +1151,7 @@ Indexes:
 
 | Field | Type | Required | Values |
 |---|---|---|---|
-| kind | string | yes | PAGE, SERVICE, FACILITY, PACKAGE, CAREER, ANNOUNCEMENT |
+| kind | string | yes | PAGE, SERVICE, FACILITY, PACKAGE, CAREER, ANNOUNCEMENT, FAQ |
 | slug | string | yes |  |
 | title | string | yes |  |
 | summary | string |  |  |

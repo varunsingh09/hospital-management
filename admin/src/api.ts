@@ -23,4 +23,6 @@ export async function api<T = any>(method: string, path: string, body?: unknown)
   if (!r.ok) throw new ApiError(r.status, Array.isArray(data?.message) ? data.message.join('. ') : `${data?.message ?? `The request failed (${r.status})`}${data?.requestId ? `. Request number: ${data.requestId.slice(0, 8)}` : ''}`, data);
   return data;
 }
+/** Fetches a file with the login and hands it to the browser. */
+export async function download(path: string, name: string) { await api('GET', '/me'); const r = await send('GET', path); if (!r.ok) throw new ApiError(r.status, 'The file could not be made. Try again.'); const url = URL.createObjectURL(await r.blob()); const a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10_000); }
 export async function logOut() { await api('POST', '/auth/logout').catch(() => undefined); keep(null); store.dispatch(left()); }

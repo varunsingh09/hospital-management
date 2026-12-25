@@ -10,6 +10,7 @@ import { changed } from '../common/live.js';
 import { dateText, isDay, start, today } from '../common/time.js';
 import { Admissions, Appointments, BedStays, Beds, ClinicalRecords, Departments, Doctors, Encounters, GENDERS, MedicalSummaries, numbered, out, Patients, Prescriptions, tx, Users, Wards } from '../models/index.js';
 import { mustWrite, openMedical, patientOr404 } from './access.js';
+import { account, chargeBeds } from './billing.js';
 import { notify, patientTarget } from './notifications.js';
 import { register } from './patients.js';
 
@@ -108,8 +109,6 @@ async function admissionView(list: any[]) {
   const [beds, wards]: any[] = await Promise.all([Beds.find({ _id: { $in: stays.map((x: any) => x.bedId) } }, 'number').lean(), Wards.find({ _id: { $in: stays.map((x: any) => x.wardId) } }, 'name').lean()]); const bed = new Map(beds.map((b: any) => [String(b._id), b.number])); const ward = new Map(wards.map((w: any) => [String(w._id), w.name])); const p = new Map(patients.map((x: any) => [String(x._id), out(x)]));
   return list.map((a) => { const mine = stays.filter((x: any) => String(x.admissionId) === String(a._id)).map((x: any) => ({ bed: bed.get(String(x.bedId)), ward: ward.get(String(x.wardId)), from: x.from, to: x.to ?? null })); return { ...out(a), patient: p.get(String(a.patientId)), doctor: n.get(String(a.doctorId)) ?? '', stays: mine, bed: mine.find((x: any) => !x.to) ?? null }; });
 }
-/** Other modules can object to a discharge, for example because of an open bill. */
-export const dischargeChecks: ((admission: any) => Promise<string | null>)[] = [];
 
 @ApiTags('Admissions') @ApiBearerAuth() @Controller('admissions')
 export class AdmissionsController {
@@ -139,11 +138,11 @@ export class AdmissionsController {
       await BedStays.create([{ admissionId: id, bedId: bed._id, wardId: ward._id, from: now, dailyRatePaise: ward.dailyRatePaise, movedBy: me.id }], { session: s }); await audit(me, 'admission.move', { patientId: a.patientId, targetId: id, data: { bed: bed.number, ward: ward.name, reason: b.reason } }, s); }); changed('admissions'); return (await admissionView([await this.get(id)]))[0];
   }
   @Can('admissions.write') @Post(':id/plan-discharge') @HttpCode(204) @ApiOperation({ summary: 'Tell everybody that the discharge is being prepared' }) async plan(@Me() me: Caller, @IdParam() id: string) { const a: any = await Admissions.findOneAndUpdate({ _id: id, status: 'ADMITTED' }, { status: 'DISCHARGE_PLANNED' }).lean(); if (!a) throw new ConflictException('The discharge is planned already'); await audit(me, 'admission.plan_discharge', { patientId: a.patientId, targetId: id }); changed('admissions'); }
-  @Can('admissions.write') @Post(':id/discharge') @HttpCode(204) @ApiOperation({ summary: 'Discharge. Needs a signed discharge summary and a settled bill' })
+  @Can('admissions.write') @Post(':id/discharge') @HttpCode(200) @ApiOperation({ summary: 'Discharge. Needs a signed discharge summary. Answers with what is still to be paid; an open bill does not stop it' })
   async discharge(@Me() me: Caller, @IdParam() id: string, @Body() b: Discharge) {
-    const a = await this.get(id); if (!a.open) throw new ConflictException('This patient is discharged already'); if (!(await ClinicalRecords.exists({ encounterId: a.encounterId, kind: 'DISCHARGE_SUMMARY' }))) throw new BadRequestException('A doctor has to sign the discharge summary first'); for (const check of dischargeChecks) { const no = await check(a); if (no) throw new ConflictException(no); }
+    const a = await this.get(id); if (!a.open) throw new ConflictException('This patient is discharged already'); if (!(await ClinicalRecords.exists({ encounterId: a.encounterId, kind: 'DISCHARGE_SUMMARY' }))) throw new BadRequestException('A doctor has to sign the discharge summary first'); // an open bill never keeps a patient in the hospital
     await tx(async (s) => { const now = new Date(); if (!(await Admissions.updateOne({ _id: id, open: true }, { status: 'DISCHARGED', open: false, dischargedAt: now, dischargeKind: b.kind }, { session: s })).modifiedCount) throw new ConflictException('This patient is discharged already'); const stay: any = await BedStays.findOneAndUpdate({ admissionId: id, open: true }, { open: false, to: now }, { session: s }).lean(); await Beds.updateOne({ _id: stay.bedId }, { status: 'CLEANING', $unset: { currentAdmissionId: 1 } }, { session: s }); await Encounters.updateOne({ _id: a.encounterId }, { status: 'CLOSED', endedAt: now, outcome: b.kind === 'DECEASED' ? 'DECEASED' : b.kind === 'REFERRED' ? 'REFERRED' : 'DISCHARGED' }, { session: s });
-      if (b.kind === 'DECEASED') await Patients.updateOne({ _id: a.patientId }, { status: 'DECEASED', statusReason: `Admission ${a.number}` }, { session: s }); else await notify('DISCHARGED', [patientTarget(await Patients.findById(a.patientId).session(s).lean())], { number: a.number }, { session: s }); await audit(me, 'admission.discharge', { patientId: a.patientId, targetId: id, data: b }, s); }); changed('admissions');
+      if (b.kind === 'DECEASED') await Patients.updateOne({ _id: a.patientId }, { status: 'DECEASED', statusReason: `Admission ${a.number}` }, { session: s }); else await notify('DISCHARGED', [patientTarget(await Patients.findById(a.patientId).session(s).lean())], { number: a.number }, { session: s }); await audit(me, 'admission.discharge', { patientId: a.patientId, targetId: id, data: b }, s); }); await chargeBeds(await this.get(id), me.id); changed('admissions'); changed('billing'); return { balancePaise: (await account(String(a.patientId), me.id)).balancePaise };
   }
 }
 

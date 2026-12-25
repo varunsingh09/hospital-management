@@ -8,6 +8,7 @@ import { changed } from '../common/live.js';
 import { dateText, dayOf, isDay, plusDays, start, timeText, today, weekday } from '../common/time.js';
 import { Appointments, Departments, Doctors, Encounters, Holidays, nextNumber, numbered, out, Patients, tx, Users } from '../models/index.js';
 import { patientOr404 } from './access.js';
+import { charge, uncharge } from './billing.js';
 import { checkHours } from './facility.js';
 import { notify, patientTarget, recall } from './notifications.js';
 
@@ -31,7 +32,7 @@ class Cancel { @Str({ min: 3, max: 300 }) reason: string; }
 class OwnAppointment { @Str({ pattern: ID }) patientId: string; @Str({ pattern: ID }) doctorId: string; @Str() startsAt: string; @Str({ optional: true, min: 0, max: 500 }) reason?: string; }
 
 const open = { active: true }; const names = async (ids: unknown[]) => new Map((await Users.find({ _id: { $in: ids } }, 'name').lean()).map((u: any) => [String(u._id), u.name]));
-export async function doctorView(list: any[], all = false) {
+async function doctorView(list: any[], all = false) {
   const [n, d] = await Promise.all([names(list.map((x) => x.userId)), Departments.find({ _id: { $in: list.map((x) => x.departmentId) } }, 'name').lean()]); const dept = new Map(d.map((x: any) => [String(x._id), x.name]));
   return list.map((x) => { const { leaves, userId, active, listed, registrationNumber, createdAt, updatedAt, ...rest } = out(x); return { ...rest, name: n.get(String(userId)) ?? '', department: dept.get(String(x.departmentId)) ?? '', registrationNumber, ...(all ? { userId, active, listed, leaves } : {}) }; });
 }
@@ -49,7 +50,7 @@ async function slotAt(doctor: any, startsAt: string) { const at = new Date(start
 const taken = (e: any) => { throw e?.code === 11000 ? new ConflictException('This time was just taken. Please choose another one') : e; };
 async function remind(a: any, p: any, s: ClientSession) { const at = new Date(a.startsAt.getTime() - 86_400_000); if (at > new Date()) await notify('APPOINTMENT_REMINDER', [patientTarget(p)], await moment(a, s), { session: s, sendAfter: at, referenceId: a._id, link: '/appointments' }); }
 /** Books a slot. Two people may ask for the same one at the same moment: the unique index lets one of them win. */
-export async function book(me: Caller, p: any, doctor: any, x: { startsAt: string; kind: string; reason?: string; source: string }) {
+async function book(me: Caller, p: any, doctor: any, x: { startsAt: string; kind: string; reason?: string; source: string }) {
   if (p.status !== 'ACTIVE') throw new BadRequestException('This patient record is not active'); const at = await slotAt(doctor, x.startsAt); const day = dayOf(at);
   if (await Appointments.exists({ patientId: p._id, doctorId: doctor._id, open: true, startsAt: { $gte: start(day), $lt: start(plusDays(day, 1)) } })) throw new ConflictException('This patient has an appointment with this doctor on that day already');
   const a = await tx(async (s) => {
@@ -60,7 +61,7 @@ export async function book(me: Caller, p: any, doctor: any, x: { startsAt: strin
 async function cancel(me: Caller, a: any, reason: string, status = 'CANCELLED') {
   await tx(async (s) => {
     if (!(await Appointments.updateOne({ _id: a._id, status: { $in: ['BOOKED', 'CHECKED_IN'] } }, { status, open: false, cancelReason: reason }, { session: s })).modifiedCount) throw new ConflictException('This appointment can no longer be cancelled');
-    if (a.encounterId) await Encounters.updateOne({ _id: a.encounterId }, { status: 'CANCELLED', endedAt: new Date() }, { session: s }); await recall(a._id, s); await audit(me, 'appointment.cancel', { patientId: a.patientId, targetId: a._id, data: { reason, status } }, s);
+    if (a.encounterId) { await Encounters.updateOne({ _id: a.encounterId }, { status: 'CANCELLED', endedAt: new Date() }, { session: s }); await uncharge('CONSULTATION', a._id, 'Appointment cancelled', s); } await recall(a._id, s); await audit(me, 'appointment.cancel', { patientId: a.patientId, targetId: a._id, data: { reason, status } }, s);
     if (status === 'CANCELLED' && a.startsAt > new Date()) await notify('APPOINTMENT_CANCELLED', [patientTarget(await Patients.findById(a.patientId).session(s).lean())], await moment(a, s), { session: s });
   }); changed('appointments');
 }
@@ -108,7 +109,7 @@ export class AppointmentsController {
   private async arrive(me: Caller, a: any, s: ClientSession) {
     const token = await nextNumber(`token-${a.doctorId}-${today()}`, s); const [e] = await Encounters.create([{ number: await numbered('OP', s), patientId: a.patientId, kind: 'OPD', departmentId: a.departmentId, doctorId: a.doctorId, appointmentId: a._id, complaint: a.reason, startedAt: new Date() }], { session: s });
     const done = await Appointments.findOneAndUpdate({ _id: a._id, status: 'BOOKED' }, { status: 'CHECKED_IN', token, checkedInAt: new Date(), encounterId: e._id }, { session: s, returnDocument: 'after' }).lean(); if (!done) throw new ConflictException('This patient is checked in already, or the appointment is closed');
-    const d: any = await Doctors.findById(a.doctorId, 'userId').session(s).lean(); await Patients.updateOne({ _id: a.patientId }, { $addToSet: { careTeam: d.userId } }, { session: s }); await recall(a._id, s); await audit(me, 'appointment.check_in', { patientId: a.patientId, targetId: a._id, data: { token } }, s); return done;
+    const d: any = await Doctors.findById(a.doctorId, 'userId').session(s).lean(); await Patients.updateOne({ _id: a.patientId }, { $addToSet: { careTeam: d.userId } }, { session: s }); await recall(a._id, s); const fee: any = await Doctors.findById(a.doctorId, 'consultationFeePaise followUpFeePaise').session(s).lean(); const doctor = (await moment(a, s)).doctor; await charge({ patientId: a.patientId, encounterId: e._id, kind: 'CONSULTATION', description: `${a.kind === 'FOLLOW_UP' ? 'Follow-up' : 'Consultation'}, ${doctor}`, unitPaise: a.kind === 'FOLLOW_UP' ? fee.followUpFeePaise ?? fee.consultationFeePaise : fee.consultationFeePaise, referenceId: a._id }, me.id, s); await audit(me, 'appointment.check_in', { patientId: a.patientId, targetId: a._id, data: { token } }, s); return done;
   }
   @Can('appointments.write') @Post('walk-in') @ApiOperation({ summary: 'Patient without appointment: straight into the queue' })
   async walkIn(@Me() me: Caller, @Body() b: WalkIn) {

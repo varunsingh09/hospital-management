@@ -4,3 +4,8 @@ node_modules/
 dist/
 e2e/test-results/
 e2e/playwright-report/
+mobile/.expo/
+mobile/.web/
+mobile/android/
+mobile/ios/
+mobile/firebase/

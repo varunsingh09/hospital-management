@@ -11,7 +11,7 @@ import { audit, Caller, Can, IdParam, Limit, Me, Public } from '../common/http.j
 import { Channel, CHANNELS, COMMON, emailHtml, EventCode, EventDef, EVENTS, fill, varsIn } from '../common/messages.js';
 import { changed } from '../common/live.js';
 import { config } from '../config.js';
-import { Consents, HospitalSettings, MessageTemplates, Notifications, out, Patients, Roles, ROLES, Users } from '../models/index.js';
+import { Consents, HospitalSettings, MessageTemplates, Notifications, out, Patients, Roles, ROLES, Sessions, Users } from '../models/index.js';
 
 const log = new Logger('Messages'); const DAY = 86_400_000;
 const def = (code: string) => EVENTS[code as EventCode] as EventDef | undefined;
@@ -30,9 +30,11 @@ export const patientTarget = (p: any): Target => ({ userId: p.accountId, patient
 interface Extra { session?: ClientSession; link?: string; dedupe?: string; channels?: Channel[]; sendAfter?: Date; referenceId?: unknown }
 async function rows(code: EventCode, targets: Target[], vars: Record<string, string>, o: Extra) {
   const t = await template(code, o.session); const base = await common(o.session); const channels = (o.channels ?? t.channels) as Channel[]; const list: any[] = []; const expiresAt = new Date(Date.now() + config.messages.keepDays * DAY);
+  const phones = new Map<string, string[]>(); if (channels.includes('PUSH') && isOn('PUSH')) for (const s of await Sessions.find({ userId: { $in: targets.map((x) => x.userId).filter(Boolean) }, revokedAt: null, expiresAt: { $gt: new Date() }, pushToken: { $exists: true } }, 'userId pushToken').session(o.session ?? null).lean() as any[]) phones.set(String(s.userId), [...(phones.get(String(s.userId)) ?? []), s.pushToken]);
   for (const x of targets) for (const channel of channels) {
     const all: Record<string, string> = { ...base, ...x.vars, ...vars }; const row = { event: code, channel, userId: x.userId ?? undefined, patientId: x.patientId ?? undefined, title: fill(t.title, all).slice(0, 200), body: fill(t.text, all).slice(0, 2000), vars: Object.fromEntries(varsIn(t.text).map((k) => [k, all[k] ?? ''])), link: o.link, referenceId: o.referenceId, expiresAt: new Date(Math.max(expiresAt.getTime(), (o.sendAfter?.getTime() ?? 0) + 30 * DAY)) };
     if (channel === 'IN_APP') { if (x.userId) list.push({ ...row, ...(o.sendAfter ? { sendAfter: o.sendAfter } : { status: 'SENT', sentAt: new Date() }), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:IN_APP:${x.userId}` } : {}) }); continue; }
+    if (channel === 'PUSH') { for (const to of phones.get(String(x.userId)) ?? []) list.push({ ...row, to, sendAfter: o.sendAfter ?? new Date(), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:PUSH:${sha256(to)}` } : {}) }); continue; } // the phones that are logged in at this moment
     const to = channel === 'EMAIL' ? x.email : x.mobile; if (!to || !isOn(channel)) continue;
     const reach = mayReach(channel, to); list.push({ ...row, to, sendAfter: o.sendAfter ?? new Date(), ...(reach ? {} : { status: 'SKIPPED', error: 'Test system: this address is not in MESSAGES_ONLY_TO' }), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:${channel}:${sha256(to)}` } : {}) }); // families share a number: one message
   }
@@ -70,9 +72,10 @@ export class Outbox {
     try {
       const t: any = await template(n.event); const { hospital, phone } = await common();
       const foot = n.event === 'ANNOUNCEMENT' && n.patientId ? `You receive this because you agreed to health messages from ${hospital}. To stop them, call ${phone}.` : `Sent automatically by ${hospital}. Please do not reply. Questions: ${phone}.`;
-      const providerId = await deliver(n.channel, { to: n.to, title: n.title, text: n.channel === 'EMAIL' ? `${n.body}${n.link ? `\n\n${config.messages.panelUrl}${n.link}` : ''}\n\n${foot}` : n.body, html: n.channel === 'EMAIL' ? emailHtml({ hospital, title: n.title, text: n.body, link: n.link && config.messages.panelUrl + n.link, foot }) : undefined, vars: n.vars ?? {}, order: Object.keys(n.vars ?? {}), smsTemplateId: t.smsTemplateId, whatsappTemplate: t.whatsappTemplate, whatsappLanguage: t.whatsappLanguage });
+      const providerId = await deliver(n.channel, { to: n.to, title: n.title, text: n.channel === 'EMAIL' ? `${n.body}${n.link ? `\n\n${config.messages.panelUrl}${n.link}` : ''}\n\n${foot}` : n.body, html: n.channel === 'EMAIL' ? emailHtml({ hospital, title: n.title, text: n.body, link: n.link && config.messages.panelUrl + n.link, foot }) : undefined, vars: n.vars ?? {}, link: n.link, order: Object.keys(n.vars ?? {}), smsTemplateId: t.smsTemplateId, whatsappTemplate: t.whatsappTemplate, whatsappLanguage: t.whatsappLanguage });
       await Notifications.updateOne({ _id: n._id, status: 'SENDING' }, { status: 'SENT', sentAt: new Date(), ...(providerId ? { providerId } : {}), $unset: { error: 1 } });
     } catch (e: any) {
+      if (e instanceof SendError && e.gone) await Sessions.updateMany({ pushToken: n.to }, { $unset: { pushToken: 1 } }); // the app was removed from this phone
       const last = (e instanceof SendError && e.permanent) || n.attempts > WAIT.length; const error = e instanceof SendError ? e.message : 'Internal error, see the server log';
       if (!(e instanceof SendError)) log.error(e.message, e.stack);
       await Notifications.updateOne({ _id: n._id }, last ? { status: 'FAILED', error } : { status: 'QUEUED', error, sendAfter: new Date(Date.now() + WAIT[n.attempts - 1]) });
@@ -84,13 +87,13 @@ export class Outbox {
 
 class Mine extends PageQuery { @OneOf(['true', 'false'], { optional: true, description: 'Only those not read yet' }) unread?: string; }
 class ReadIds { @Strs({ optional: true, description: 'Empty: all' }) ids?: string[]; }
-class SentSearch extends PageQuery { @OneOf(['EMAIL', 'SMS', 'WHATSAPP'], { optional: true }) channel?: string; @OneOf(['QUEUED', 'SENDING', 'SENT', 'DELIVERED', 'READ', 'FAILED', 'SKIPPED'], { optional: true }) status?: string; @OneOf(Object.keys(EVENTS), { optional: true }) event?: string; }
+class SentSearch extends PageQuery { @OneOf(['EMAIL', 'SMS', 'WHATSAPP', 'PUSH'], { optional: true }) channel?: string; @OneOf(['QUEUED', 'SENDING', 'SENT', 'DELIVERED', 'READ', 'FAILED', 'SKIPPED'], { optional: true }) status?: string; @OneOf(Object.keys(EVENTS), { optional: true }) event?: string; }
 class TemplateChange {
-  @Strs({ description: 'IN_APP, EMAIL, SMS, WHATSAPP. Empty: this message is off' }) channels: string[]; @Str({ max: 150 }) title: string; @Str({ max: 1000 }) text: string;
+  @Strs({ description: 'IN_APP, EMAIL, SMS, WHATSAPP, PUSH. Empty: this message is off' }) channels: string[]; @Str({ max: 150 }) title: string; @Str({ max: 1000 }) text: string;
   @Str({ optional: true, min: 0, max: 60, pattern: /^[\w-]*$/, description: 'Template id of MSG91, whose text is approved by DLT' }) smsTemplateId?: string; @Str({ optional: true, min: 0, max: 100, pattern: /^[a-z0-9_]*$/, description: 'Name of the template approved by WhatsApp' }) whatsappTemplate?: string; @Str({ optional: true, max: 10, pattern: /^[a-z]{2,3}(_[A-Z]{2})?$/, example: 'en' }) whatsappLanguage?: string;
 }
 class TestMessage { @OneOf(['EMAIL', 'SMS', 'WHATSAPP']) channel: Outside; @Str({ max: 200, description: 'Email address, or mobile as +919812345678' }) to: string; }
-class Audience { @OneOf(['STAFF', 'PATIENTS']) audience: 'STAFF' | 'PATIENTS'; @Strs({ optional: true, description: 'Only these staff roles. Empty: all' }) roles?: string[]; @Strs({ description: 'For staff IN_APP and EMAIL; for patients also SMS and WHATSAPP' }) channels: string[]; }
+class Audience { @OneOf(['STAFF', 'PATIENTS']) audience: 'STAFF' | 'PATIENTS'; @Strs({ optional: true, description: 'Only these staff roles. Empty: all' }) roles?: string[]; @Strs({ description: 'For staff IN_APP, PUSH and EMAIL; for patients also SMS and WHATSAPP' }) channels: string[]; }
 class Announcement extends Audience { @Str({ min: 3, max: 100 }) title: string; @Str({ min: 3, max: 900 }) message: string; @Str({ pattern: /^[\w-]{8,64}$/, description: 'Any unique text. The same key never sends twice' }) key: string; @Bool({ description: 'I have checked that it holds nothing about a patient, an illness or a result' }) checked: boolean; }
 
 @ApiTags('Notifications') @ApiBearerAuth() @Controller('notifications')
@@ -105,10 +108,10 @@ export class NotificationsController {
   async read(@Me() me: Caller, @Body() b: ReadIds) { if (b.ids?.some((x) => !/^[0-9a-f]{24}$/.test(x))) throw new BadRequestException('Not a valid id'); await Notifications.updateMany({ userId: me.id, channel: 'IN_APP', status: 'SENT', ...(b.ids?.length ? { _id: { $in: b.ids } } : {}) }, { status: 'READ', readAt: new Date() }); }
 }
 
-const hide = (to?: string) => (!to ? '' : to.includes('@') ? to.replace(/^(.{1,2})[^@]*/, '$1...') : `${to.slice(0, 5)}...${to.slice(-4)}`);
+const hide = (to?: string) => (!to ? '' : to.length > 60 ? 'a phone' : to.includes('@') ? to.replace(/^(.{1,2})[^@]*/, '$1...') : `${to.slice(0, 5)}...${to.slice(-4)}`);
 @ApiTags('Messages') @ApiBearerAuth() @Controller()
 export class MessagesController {
-  @Can('notifications.manage') @Get('messages') @ApiOperation({ summary: 'What was sent by email, SMS and WhatsApp' })
+  @Can('notifications.manage') @Get('messages') @ApiOperation({ summary: 'What was sent by email, SMS, WhatsApp and push' })
   async sent(@Query() q: SentSearch) {
     const filter: any = { channel: q.channel ?? { $ne: 'IN_APP' }, ...(q.status ? { status: q.status } : {}), ...(q.event ? { event: q.event } : {}) };
     const [items, total] = await Promise.all([Notifications.find(filter, 'event channel to title body status attempts error sentAt sendAfter createdAt').sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), Notifications.countDocuments(filter)]);
@@ -144,7 +147,7 @@ export class MessagesController {
   }
 
   private async recipients(b: Audience): Promise<Target[]> {
-    const allowed = b.audience === 'STAFF' ? ['IN_APP', 'EMAIL'] : [...CHANNELS]; if (!b.channels.length || b.channels.some((c) => !allowed.includes(c as Channel))) throw new BadRequestException(`Choose from: ${allowed.join(', ')}`);
+    const allowed = b.audience === 'STAFF' ? ['IN_APP', 'PUSH', 'EMAIL'] : [...CHANNELS]; if (!b.channels.length || b.channels.some((c) => !allowed.includes(c as Channel))) throw new BadRequestException(`Choose from: ${allowed.join(', ')}`);
     if (b.audience === 'STAFF') {
       if (b.roles?.some((r) => !ROLES.includes(r as any) || r === 'PATIENT')) throw new BadRequestException('Unknown role');
       return (await Users.find({ role: b.roles?.length ? { $in: b.roles } : { $ne: 'PATIENT' }, status: 'ACTIVE' }, 'name email').lean()).map(staffTarget);
@@ -153,9 +156,9 @@ export class MessagesController {
     const agreed = await Consents.aggregate([{ $match: { purpose: 'HEALTH_MESSAGES' } }, { $sort: { patientId: 1, createdAt: -1, _id: -1 } }, { $group: { _id: '$patientId', given: { $first: '$given' } } }, { $match: { given: true } }]);
     return (await Patients.find({ _id: { $in: agreed.map((x) => x._id) }, status: 'ACTIVE' }, 'name uhid mobile email accountId').lean()).map(patientTarget);
   }
-  private count(list: Target[], channels: string[]) { return channels.map((channel) => ({ channel, messages: channel !== 'IN_APP' && !isOn(channel as Outside) ? 0 : new Set(list.map((x) => (channel === 'IN_APP' ? x.userId && String(x.userId) : channel === 'EMAIL' ? x.email : x.mobile)).filter(Boolean)).size })); }
+  private async count(list: Target[], channels: string[]) { const phones = channels.includes('PUSH') && isOn('PUSH') ? await Sessions.countDocuments({ userId: { $in: list.map((x) => x.userId).filter(Boolean) }, revokedAt: null, expiresAt: { $gt: new Date() }, pushToken: { $exists: true } }) : 0; return channels.map((channel) => ({ channel, messages: channel === 'PUSH' ? phones : channel !== 'IN_APP' && !isOn(channel as Outside) ? 0 : new Set(list.map((x) => (channel === 'IN_APP' ? x.userId && String(x.userId) : channel === 'EMAIL' ? x.email : x.mobile)).filter(Boolean)).size })); }
   @Can('notifications.send') @Post('announcements/preview') @HttpCode(200) @ApiOperation({ summary: 'How many people an announcement would reach. Sends nothing' })
-  async preview(@Body() b: Audience) { const list = await this.recipients(b); return { people: list.length, channels: this.count(list, b.channels), waitsUntil: (b.audience === 'PATIENTS' && afterQuiet()) || null }; }
+  async preview(@Body() b: Audience) { const list = await this.recipients(b); return { people: list.length, channels: await this.count(list, b.channels), waitsUntil: (b.audience === 'PATIENTS' && afterQuiet()) || null }; }
   @Can('notifications.send') @Post('announcements') @HttpCode(202) @Limit(10) @ApiOperation({ summary: 'Send an announcement to staff, or to patients who agreed to health messages' })
   async announce(@Me() me: Caller, @Body() b: Announcement) {
     if (!b.checked) throw new BadRequestException('Please confirm that you have checked the text');

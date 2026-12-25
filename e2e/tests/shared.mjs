@@ -8,6 +8,8 @@ export const button = (root, name) => root.getByRole('button', { name: new RegEx
 export const modal = (page) => page.locator('.ant-modal:visible').last();
 export const done = (page, text) => expect(page.locator('.ant-message').getByText(text).last()).toBeVisible();
 export const pick = (page, select, text) => expect(async () => { const o = page.locator('.ant-select-item-option:visible').filter({ hasText: text }).first(); if (!(await o.isVisible())) { await select.click({ timeout: 2000 }); if (await select.isEditable().catch(() => false)) await select.fill(text); } await o.click({ timeout: 2000 }); }).toPass();
+/** Every role begins on the start page. */
+export const inside = (page) => expect(page.getByRole('heading', { name: /^Good (morning|afternoon|evening), / })).toBeVisible();
 export let problems;
 /** Every error or warning in the browser fails the test. */
 export function watch(test) {
@@ -16,11 +18,11 @@ export function watch(test) {
 }
 export async function logIn(page, email, password) { await page.goto('/'); await page.locator('#email').fill(email); await page.locator('#password').fill(password); await button(page, 'Log in').click(); }
 export async function owner(page) {
-  await logIn(page, process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD); const code = page.locator('#code'); const inside = page.getByText('New patients per day'); await expect(code.or(inside)).toBeVisible();
+  await logIn(page, process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD); const code = page.locator('#code'); const figures = page.getByText('New patients per day'); await expect(code.or(figures)).toBeVisible();
   if (await code.isVisible()) {
     if (await page.getByText('Or type this key').isVisible()) { owner.secret = await page.locator('main b').textContent(); await code.fill(totp(owner.secret, currentStep())); await button(page, 'Continue').click(); owner.codes = (await page.locator('.codes').innerText()).split(/\s+/).filter(Boolean); expect(owner.codes).toHaveLength(8); writeFileSync('test-results/codes.json', JSON.stringify(owner.codes)); await button(page, 'I have saved the codes').click(); }
     else { const codes = JSON.parse(readFileSync('test-results/codes.json', 'utf8')); await code.fill(codes.pop()); writeFileSync('test-results/codes.json', JSON.stringify(codes)); await button(page, 'Continue').click(); }
   }
-  await expect(inside).toBeVisible();
+  await expect(figures).toBeVisible();
 }
 

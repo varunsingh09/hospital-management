@@ -1,3 +1,4 @@
+import { PlaceFields } from '../places';
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
 import { useQuery } from '@tanstack/react-query';
 import { Alert, App, Button, Checkbox, DatePicker, Descriptions, Form, Input, InputNumber, Modal, Segmented, Select, Skeleton, Space, Table, Tabs, Tag } from 'antd';
@@ -8,7 +9,7 @@ import { api, ApiError } from '../api';
 import { BookButton, WalkInButton } from './clinic';
 import { AdmitButton, EmergencyReason, History } from './visits';
 import { clear, filter, useSend, useStore } from '../store';
-import { age, day, FIXED, FormButton, List, mobile, need, Page, Problem, Status, useAction, useCan, when, words, Wristband } from '../ui';
+import { age, day, FIXED, FormButton, List, mobile, need, Page, Problem, Status, useCan, when, words, Wristband } from '../ui';
 
 const GENDERS = ['FEMALE', 'MALE', 'OTHER'].map((value) => ({ value, label: words(value) }));
 const MOBILE = { pattern: /^[6-9]\d{9}$/, message: '10 digits, starting with 6, 7, 8 or 9' };
@@ -28,12 +29,12 @@ export function Patients() {
       { title: 'UHID', dataIndex: 'uhid', render: (v) => <b>{v}</b> }, { title: 'Name', dataIndex: 'name' }, { title: 'Age', render: (_, p) => age(p.dateOfBirth) }, { title: 'Gender', dataIndex: 'gender', render: words }, { title: 'Mobile', dataIndex: 'mobile', render: mobile }, { title: 'City', render: (_, p) => p.address?.city }, { title: 'Registered', dataIndex: 'createdAt', render: when }, { title: 'Status', dataIndex: 'status', render: (v) => <Status value={v} /> }]} />
     <Register open={open} close={() => setOpen(false)} /></Page>;
 }
-const Person = () => <><Form.Item name="name" label="Full name" rules={[{ required: true, min: 2, message: 'Enter the name' }]}><Input autoComplete="off" maxLength={100} /></Form.Item><Form.Item name="gender" label="Gender" rules={need('Choose the gender')}><Select options={GENDERS} /></Form.Item></>;
+const Person = () => <><Form.Item name="name" label="Full name" rules={[{ required: true, min: 2, message: 'Enter the name' }]}><Input autoComplete="off" maxLength={100} /></Form.Item><Form.Item name="gender" label="Gender" rules={need('Choose the gender')}><Select placeholder="Select gender" options={GENDERS} /></Form.Item></>;
 const More = () => <><Form.Item name="email" label="Email" rules={[{ type: 'email', message: 'This is not an email address' }]}><Input autoComplete="off" /></Form.Item>
-  <div className="two"><Form.Item name={['address', 'line']} label="Address"><Input maxLength={300} /></Form.Item><Form.Item name={['address', 'city']} label="City"><Input maxLength={80} /></Form.Item><Form.Item name={['address', 'state']} label="State"><Input maxLength={80} /></Form.Item><Form.Item name={['address', 'pincode']} label="PIN code" rules={[{ pattern: /^[1-9]\d{5}$/, message: '6 digits' }]}><Input maxLength={6} /></Form.Item>
+  <div className="two"><Form.Item name={['address', 'line']} label="Address"><Input maxLength={300} /></Form.Item><PlaceFields name="address" />
     <Form.Item name={['emergencyContact', 'name']} label="Emergency contact"><Input maxLength={100} /></Form.Item><Form.Item name={['emergencyContact', 'relation']} label="Relation"><Input maxLength={40} /></Form.Item><Form.Item name={['emergencyContact', 'mobile']} label="Their mobile" rules={[MOBILE]}><Input prefix="+91" maxLength={10} /></Form.Item></div></>;
 
-function Register({ open, close }: { open: boolean; close: () => void }) {
+export function Register({ open, close }: { open: boolean; close: () => void }) {
   const [form] = Form.useForm(); const navigate = useNavigate(); const { message } = App.useApp(); const [busy, setBusy] = useState(false); const [similar, setSimilar] = useState<any[] | null>(null); const [error, setError] = useState('');
   useLayoutEffect(() => { if (open) { form.resetFields(); setError(''); } }, [open, form]); // before the dialog shows: later would wipe what a fast typist has entered
   const known = Form.useWatch('known', form) ?? 'date'; const source = Form.useWatch('source', form);
@@ -59,7 +60,7 @@ function Register({ open, close }: { open: boolean; close: () => void }) {
 
 const PURPOSES: Record<string, string> = { TREATMENT: 'Treatment and records', APP_ACCESS: 'Records in the patient app', INSURANCE_SHARING: 'Sharing with insurer or TPA', HEALTH_MESSAGES: 'Health messages', RESEARCH: 'Research' };
 export function Patient() {
-  const { id } = useParams(); const can = useCan(); const action = useAction(); const [reason, setReason] = useState('');
+  const { id } = useParams(); const can = useCan(); const [reason, setReason] = useState('');
   const q = useQuery({ queryKey: ['patient', id], queryFn: () => api('GET', `/patients/${id}`), refetchOnWindowFocus: false });
   const may = q.data?.mayOpenMedical || (!!reason && can('clinical.read'));
   const med = useQuery({ queryKey: ['medical', id, reason], enabled: may, refetchOnWindowFocus: false, queryFn: () => api('GET', `/patients/${id}/medical${reason ? `?reason=${encodeURIComponent(reason)}` : ''}`) });
@@ -72,7 +73,7 @@ export function Patient() {
     <section className="block"><h3>Consent{can('patients.write') && <FormButton label="Record consent" title="Record consent" done="Consent recorded" path={`/patients/${id}/consents`} initial={{ purpose: 'TREATMENT', given: true, method: 'SIGNED_FORM', givenBy: p.name }}><Form.Item name="purpose" label="For"><Select options={Object.entries(PURPOSES).map(([value, label]) => ({ value, label }))} /></Form.Item><Form.Item name="given" label="Decision"><Segmented options={[{ value: true, label: 'Agrees' }, { value: false, label: 'Does not agree, or withdraws' }]} /></Form.Item><Form.Item name="givenBy" label="Given by (patient or guardian)" rules={need('Enter the name')}><Input maxLength={100} /></Form.Item><Form.Item name="method" label="How"><Select options={[{ value: 'SIGNED_FORM', label: 'Signed form' }, { value: 'VERBAL_WITNESSED', label: 'Spoken, with a witness' }]} /></Form.Item></FormButton>}</h3>
       {!newest.get('TREATMENT') && <Alert type="warning" showIcon style={{ marginBottom: 12 }} title="Consent for treatment has not been recorded yet" />}
       <Table rowKey="id" size="small" pagination={false} locale={{ emptyText: 'Nothing recorded' }} dataSource={p.consents} scroll={{ x: 'max-content' }} columns={[{ title: 'For', dataIndex: 'purpose', render: (v) => PURPOSES[v] }, { title: "Decision", render: (_: unknown, c: any) => <Tag color={c.given ? 'green' : 'red'}>{c.given ? 'Agrees' : 'Does not agree'}</Tag> }, { title: 'Given by', dataIndex: 'givenBy' }, { title: 'How', dataIndex: 'method', render: words }, { title: 'Notice', dataIndex: 'noticeVersion', render: (v) => `Version ${v}` }, { title: 'When', dataIndex: 'createdAt', render: when }]} /></section></>;
-  return <Page title={<Link to="/patients">Patients</Link>} actions={<>{active && can('appointments.write') && <><WalkInButton patient={p} /><BookButton patient={p} /></>}{active && can('admissions.write') && <AdmitButton patient={p} />}{can('patients.status') && <FormButton label="Change status" title="Change the status of this record" done="Status changed" path={`/patients/${id}/status`} initial={{ status: p.status }}><p>Records are never deleted. An inactive record stays readable and is hidden from the patient app.</p><Form.Item name="status" label="Status"><Select options={['ACTIVE', 'INACTIVE', 'DECEASED'].map((value) => ({ value, label: words(value) }))} /></Form.Item><Form.Item name="reason" label="Reason" rules={need('Enter the reason')}><Input maxLength={300} /></Form.Item></FormButton>}</>}>
+  return <Page title={<Link to="/patients">Patients</Link>} actions={<>{active && can('appointments.write') && <><WalkInButton patient={p} /><BookButton patient={p} /></>}{active && can('admissions.write') && <AdmitButton patient={p} />}{can('billing.read') && <Link to={`/billing/${id}`}><Button>Bills</Button></Link>}{can('patients.status') && <FormButton label="Change status" title="Change the status of this record" done="Status changed" path={`/patients/${id}/status`} initial={{ status: p.status }}><p>Records are never deleted. An inactive record stays readable and is hidden from the patient app.</p><Form.Item name="status" label="Status"><Select options={['ACTIVE', 'INACTIVE', 'DECEASED'].map((value) => ({ value, label: words(value) }))} /></Form.Item><Form.Item name="reason" label="Reason" rules={need('Enter the reason')}><Input maxLength={300} /></Form.Item></FormButton>}</>}>
     <Wristband p={p} allergies={med.data?.current?.allergies} />
     <Tabs items={[{ key: 'd', label: 'Details', children: details }, ...(can('clinical.read') ? [{ key: 'm', label: 'Medical', children: may ? <Medical id={id!} q={med} write={p.mayOpenMedical && can('clinical.write')} /> : <Emergency open={setReason} /> }, { key: 'v', label: 'Visits', children: may ? <History id={id!} reason={reason} /> : <Emergency open={setReason} /> }] : []), ...(can('audit.read') ? [{ key: 'l', label: 'Who opened this record', children: <Log id={id!} /> }] : [])]} /></Page>;
 }

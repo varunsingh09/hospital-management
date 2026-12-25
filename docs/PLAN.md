@@ -14,7 +14,10 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Admin panel for all of the above, one-step start
 - [x] Server log with request numbers, page in the panel
 - [x] Swagger with examples and settings, API reference with curl, installation and user guide, PDFs
-
+- [x] Requests and answers in the server log with secrets hidden, old days deleted (3 days)
+- [x] State, city and PIN code of India as three lists that depend on each other
+- [x] Data moved into an installed MongoDB with a comparison of every record; `npm run db` to look at records
+- [ ] The installation of MongoDB itself by `npm run mongodb`, tried on a real Ubuntu
 - [x] Email (SMTP), SMS (MSG91, Twilio), WhatsApp (Meta) and notifications in the panel, with retries, own texts, announcements and a log
 - [x] Departments with head, team, rooms, hours; wards and beds; services and prices; holidays and facilities
 
@@ -26,16 +29,24 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Emergency: triage, unknown patients, admission
 
 ## Step 4: services and money
-- [ ] Laboratory and radiology
-- [ ] Pharmacy, stock, purchases, vendors
-- [ ] Operations
-- [ ] Billing, Razorpay, Cashfree, refunds, insurance
-- [ ] HR, attendance, leave, accounts, reports, feedback
+- [x] Laboratory and radiology: orders, samples, results with limits, critical values, release, report as PDF
+- [x] Pharmacy: stock by batch, first to expire is given first, purchases with approval, vendors, warnings
+- [x] Operations with safety checklist
+- [x] Billing: automatic charges, GST, invoices as PDF, advance, refunds with a second person, insurance claims
+- [x] HR, attendance, leave, expenses, dashboard figures, reports for Excel, feedback
+- [x] Razorpay and Cashfree in the backend, with signed reports of the gateway
+- [ ] Try Razorpay and Cashfree with real test accounts (needs your keys; so far only with a simulated gateway)
+- [ ] Limits of the laboratory tests set by your laboratory; GST rates and invoice form checked by your accountant
 
 ## Step 5: website and apps
-- [ ] Public website with search engine support
-- [ ] Patient app and staff app (React Native)
-- [ ] Push messages in the apps (Firebase)
+- [x] New look for panel, website and apps: one colour and logo from the settings, start page for each role, search, dark mode, more sections on the website
+- [x] Public website with search engine support, texts written in the panel, booking
+- [x] Patient app and staff app (React Native, one project), tested in the browser
+- [x] Push messages (Firebase) in the backend, tested with a simulated Firebase
+- [x] Calendar for every date, gender from a list
+- [x] Consent, access list, duty plan, hourly check of online payments
+- [ ] Build and test both apps on real Android phones and iPhones
+- [ ] Firebase project of the hospital, stores
 
 ## Step 6: ready for production
 - [ ] Docker, CI/CD, AWS, S3, backup and restore
@@ -44,5 +55,5 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 
 ## Needed from you, later
 - Hospital name, logo, address, GSTIN, registration number
-- Fees, test list and medicine list for steps 3 and 4
+- Fees, test list with limits, and medicine list. The present ones are invented examples
 - Accounts: Razorpay or Cashfree, SMS sender with DLT registration, WhatsApp, Atlas, AWS, Apple and Google

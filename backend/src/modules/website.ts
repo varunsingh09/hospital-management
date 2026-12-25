@@ -1,0 +1,20 @@
+/** What the public website says: written in the panel, read by the website and the patient app. */
+import { BadRequestException, Body, ConflictException, Controller, Delete, Get, HttpCode, NotFoundException, Patch, Post } from '@nestjs/common';
+import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Bool, Int, OneOf, Str } from '../common/fields.js';
+import { audit, Caller, Can, IdParam, Me, Public } from '../common/http.js';
+import { out, WebsitePages } from '../models/index.js';
+const KINDS = ['PAGE', 'SERVICE', 'FACILITY', 'PACKAGE', 'CAREER', 'ANNOUNCEMENT', 'FAQ'];
+class PageParts { @Str({ optional: true, min: 0, max: 300, description: 'One or two sentences for lists and search engines' }) summary?: string; @Str({ optional: true, min: 0, max: 20_000, description: 'Plain text. An empty line begins a paragraph, "## " a heading, "- " a list' }) body?: string; @Int({ optional: true, max: 1_000_000_000, description: 'For packages. FAQ: the title is the question, the body the answer' }) pricePaise?: number; @Str({ optional: true, min: 0, max: 70, description: 'Title for search engines. Empty: the title' }) seoTitle?: string; @Int({ optional: true, max: 1000, description: 'Small numbers come first' }) order?: number; @Bool({ optional: true, description: 'Visible on the website' }) published?: boolean; }
+class NewPage extends PageParts { @OneOf(KINDS) kind: string; @Str({ max: 120 }) title: string; @Str({ optional: true, max: 80, pattern: /^[a-z0-9-]+$/, description: 'Last part of the address. Empty: made from the title' }) slug?: string; }
+class PageChange extends PageParts { @Str({ optional: true, max: 120 }) title?: string; }
+const parts = ({ seoTitle, published, ...b }: any, old?: any) => ({ ...b, ...(seoTitle !== undefined ? { seo: { title: seoTitle } } : {}), ...(published === undefined ? {} : { publishedAt: published ? old?.publishedAt ?? new Date() : null }) });
+@ApiTags('Website') @Controller('website')
+export class WebsiteController {
+  @Public() @Get() @ApiOperation({ summary: 'Everything that is published' }) async all() { return out(await WebsitePages.find({ publishedAt: { $ne: null } }, 'kind slug title summary body pricePaise seo publishedAt updatedAt').sort({ kind: 1, order: 1, title: 1 }).limit(500).lean()); }
+  @ApiBearerAuth() @Can('website.manage') @Get('pages') @ApiOperation({ summary: 'All texts, drafts too' }) async pages() { return out(await WebsitePages.find().sort({ kind: 1, order: 1, title: 1 }).lean()); }
+  @ApiBearerAuth() @Can('website.manage') @Post('pages') @ApiOperation({ summary: 'New text' })
+  async add(@Me() me: Caller, @Body() b: NewPage) { const slug = b.slug ?? b.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80); if (!slug) throw new BadRequestException('Enter the address of the page in Latin letters'); try { const p = await WebsitePages.create({ ...parts(b), slug }); await audit(me, 'website.create', { targetId: p._id, data: { kind: b.kind, title: b.title } }); return out(p.toObject()); } catch (e: any) { throw e?.code === 11000 ? new ConflictException('A page with this address exists already') : e; } }
+  @ApiBearerAuth() @Can('website.manage') @Patch('pages/:id') @HttpCode(204) @ApiOperation({ summary: 'Change, publish or hide a text' }) async change(@Me() me: Caller, @IdParam() id: string, @Body() b: PageChange) { const old: any = await WebsitePages.findById(id).lean(); if (!old) throw new NotFoundException('Page not found'); await WebsitePages.updateOne({ _id: id }, parts(b, old)); await audit(me, 'website.change', { targetId: id, data: { title: b.title ?? old.title, published: b.published } }); }
+  @ApiBearerAuth() @Can('website.manage') @Delete('pages/:id') @HttpCode(204) @ApiOperation({ summary: 'Delete a text' }) async remove(@Me() me: Caller, @IdParam() id: string) { const p: any = await WebsitePages.findByIdAndDelete(id).lean(); if (!p) throw new NotFoundException('Page not found'); await audit(me, 'website.delete', { targetId: id, data: { kind: p.kind, title: p.title } }); }
+}

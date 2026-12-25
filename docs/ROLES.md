@@ -33,6 +33,7 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Billing | Create bills and take payments | yes | yes |  | yes |  |  |  | yes |  |  |
 | Billing | Approve refunds and discounts | yes | yes |  |  |  |  |  |  | yes |  |
 | Billing | Work on insurance claims | yes | yes |  |  |  |  |  | yes |  |  |
+| Accounts | Approve expenses | yes | yes |  |  |  |  |  |  |  |  |
 | Accounts | See revenue, expenses and financial reports | yes | yes |  |  |  |  |  |  | yes |  |
 | Accounts | Enter expenses | yes | yes |  |  |  |  |  |  | yes |  |
 | Staff | See staff | yes | yes |  |  |  |  |  |  |  | yes |

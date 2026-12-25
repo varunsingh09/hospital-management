@@ -68,10 +68,10 @@ describe('roles and permissions', () => {
   test('every role on every request: allowed exactly where the role has the permission', async () => {
     const doc = await (await fetch(`${t.base}/docs/openapi.json`)).json() as any; const { DEFAULT_ROLES } = await import('../src/common/permissions.js');
     const people: Record<string, string> = {}; for (const role of Object.keys(DEFAULT_ROLES).filter((r) => r !== 'PATIENT')) people[role] = (await t.staff(role)).token; people.PATIENT = (await t.patientLogin()).token;
-    const isPublic = new Set(['GET /health', 'GET /hospital', 'GET /departments', 'GET /holidays', 'GET /doctors', 'GET /queue/display']); let checked = 0; const open: string[] = [];
+    const isPublic = new Set(['GET /health', 'GET /hospital', 'GET /departments', 'GET /holidays', 'GET /doctors', 'GET /queue/display', 'GET /website', 'GET /places/states']); let checked = 0; const open: string[] = [];
     for (const [path, methods] of Object.entries<any>(doc.paths)) for (const [m, op] of Object.entries<any>(methods)) {
       const name = `${m.toUpperCase()} ${path.slice(7)}`; const url = path.slice(7).replace(/\{\w+\}/g, 'ffffffffffffffffffffffff'); const permission = op['x-permission'];
-      if (name === 'GET /doctors/{id}/slots') continue; // public, but there is no doctor with this id
+      if (['GET /doctors/{id}/slots', 'GET /places/cities', 'GET /places/pincodes'].includes(name)) continue; // public, but there is no doctor with this id
       if (name.includes(' /auth/') && !name.endsWith('logout')) continue;
       const anonymous = (await t.call(m.toUpperCase(), url, m === 'get' ? undefined : {})).status;
       if (isPublic.has(name)) { assert.equal(anonymous, 200, name); continue; }
@@ -178,7 +178,7 @@ describe('database and settings', () => {
     assert.deepEqual(used.filter((n) => !listed.has(n)), []);
     const run = (env: object) => spawnSync(process.execPath, ['-e', `import('./dist/src/config.js')`], { env: { PATH: process.env.PATH, ...env } as any }).stderr.toString();
     const file = Object.fromEntries([...readFileSync('../.env.example', 'utf8').matchAll(/^([A-Z][A-Z0-9_]*)=(.*)$/gm)].map((m) => [m[1], m[2]])); const err = run({ ...file, NODE_ENV: 'production' });
-    for (const x of ['Swagger', 'MONGODB_URL=local', 'REDIS_URL', 'TEST_LOGIN_CODE', 'JWT_SECRET', 'DATA_KEY', 'SMS_PROVIDER', 'MFA_ROLES']) assert.ok(err.includes(x), x);
-    assert.equal(run({ ...file, NODE_ENV: 'production', MONGODB_URL: 'mongodb+srv://a:b@c.example.net/hms', REDIS_URL: 'redis://r', TEST_LOGIN_CODE: '', JWT_SECRET: 'x'.repeat(40), DATA_KEY: 'ab'.repeat(32), SMS_PROVIDER: 'msg91', MSG91_AUTH_KEY: 'k', EMAIL_PROVIDER: 'off', WHATSAPP_PROVIDER: 'off', PANEL_URL: 'https://panel.example', SWAGGER_USER: 'dev', SWAGGER_PASSWORD: 'let-me-read-this', MFA_ROLES: 'SUPER_ADMIN,HOSPITAL_ADMIN' }), '');
+    for (const x of ['Swagger', 'MONGODB_URL=local', 'REDIS_URL', 'TEST_LOGIN_CODE', 'JWT_SECRET', 'DATA_KEY', 'SMS_PROVIDER', 'MFA_ROLES', 'LOG_BODIES=full']) assert.ok(err.includes(x), x);
+    assert.equal(run({ ...file, NODE_ENV: 'production', LOG_BODIES: 'safe', MONGODB_URL: 'mongodb+srv://a:b@c.example.net/hms', REDIS_URL: 'redis://r', TEST_LOGIN_CODE: '', TEST_PAYMENTS: '', JWT_SECRET: 'x'.repeat(40), DATA_KEY: 'ab'.repeat(32), SMS_PROVIDER: 'msg91', MSG91_AUTH_KEY: 'k', EMAIL_PROVIDER: 'off', WHATSAPP_PROVIDER: 'off', PUSH_PROVIDER: 'off', PANEL_URL: 'https://panel.example', SWAGGER_USER: 'dev', SWAGGER_PASSWORD: 'let-me-read-this', MFA_ROLES: 'SUPER_ADMIN,HOSPITAL_ADMIN' }), '');
   });
 });
