@@ -31,6 +31,9 @@ export async function nextNumber(name: string, s: ClientSession): Promise<number
   return (await Counters.findOneAndUpdate({ _id: name }, { $inc: { value: 1 } }, { upsert: true, returnDocument: 'after', session: s }).lean() as any).value;
 }
 
+/** Such as IP26-000042: letters, year, number without gaps. */
+export async function numbered(prefix: string, s: ClientSession) { const y = String(new Date(Date.now() + 5.5 * 3_600_000).getUTCFullYear() % 100); return `${prefix}${y}-${String(await nextNumber(`${prefix}-${y}`, s)).padStart(6, '0')}`; }
+
 /** What leaves the API: id instead of _id, no internal fields. */
 export function out(v: any): any {
   if (Array.isArray(v)) return v.map(out);

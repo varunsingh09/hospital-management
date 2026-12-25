@@ -30,7 +30,7 @@ export class ErrorFilter implements ExceptionFilter {
 export interface Caller { id: string; role: string; name: string; sessionId: string; permissions: string[]; ip: string; mfa: boolean }
 export const Me = createParamDecorator((_: unknown, ctx: ExecutionContext): Caller => ctx.switchToHttp().getRequest().caller);
 /** An id in the address; anything else is refused before it reaches the database. */
-export const IdParam = (name = 'id') => Param(name, { transform: (v: string) => { if (!/^[0-9a-f]{24}$/.test(v)) throw new HttpException('Not a valid id', 400); return v; } });
+export const IdParam = (name = 'id', pattern = /^[0-9a-f]{24}$/) => Param(name, { transform: (v: string) => { if (!pattern.test(v)) throw new HttpException('Not a valid id', 400); return v; } });
 export const Public = () => SetMetadata('public', true);
 /** A staff permission. Without @Public, @Can or @Patient a route is open to any login. The documentation carries it, and a test tries every role on it. */
 export const Can = (permission: string) => applyDecorators(SetMetadata('permission', permission), ApiExtension('x-permission', permission));

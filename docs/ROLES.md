@@ -18,6 +18,7 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Appointments | Book, move and cancel appointments | yes | yes | yes | yes |  |  |  |  |  |  |
 | Inpatients | See admissions, wards and beds | yes | yes | yes | yes | yes |  |  | yes |  |  |
 | Inpatients | Admit, move and discharge patients | yes | yes | yes | yes |  |  |  |  |  |  |
+| Inpatients | Receive and sort emergency patients | yes | yes | yes | yes | yes |  |  |  |  |  |
 | Inpatients | Set up wards and beds | yes | yes |  |  |  |  |  |  |  |  |
 | Inpatients | Record vitals and nursing notes | yes |  | yes |  | yes |  |  |  |  |  |
 | Inpatients | Plan operations | yes | yes | yes |  |  |  |  |  |  |  |

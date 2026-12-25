@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, App, Button, Form, Modal, QRCode, Space, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import dayjs from 'dayjs';
-import { createContext, ReactNode, useContext, useState } from 'react';
+import { createContext, ReactNode, useContext, useId, useState } from 'react';
 import { api } from './api';
 
 export interface Me { id: string; role: string; name: string; email: string; permissions: string[]; mfa: boolean; mfaRequired: boolean }
@@ -38,11 +38,11 @@ export function useAction() {
 /** Long dialogs scroll inside, so that their buttons stay visible and never move while somebody clicks. */
 export const FIXED = { style: { top: 32 }, styles: { body: { maxHeight: 'calc(100vh - 190px)', overflowY: 'auto', paddingInline: 4 } } } as const;
 /** A button that opens a form and sends it. */
-export function FormButton({ label, title, confirm = label, done, method = 'POST', path, initial, convert = (v) => v, primary, small, danger, children }: { label: string; title: string; confirm?: string; done: string; method?: string; path: string; initial?: object; convert?: (v: any) => object; primary?: boolean; small?: boolean; danger?: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(false); const [form] = Form.useForm(); const action = useAction();
-  return <><Button type={primary ? 'primary' : 'default'} size={small ? 'small' : undefined} danger={danger} onClick={() => { form.resetFields(); setOpen(true); }}>{label}</Button>
-    <Modal title={title} open={open} onCancel={() => setOpen(false)} okText={confirm} okButtonProps={{ danger }} onOk={form.submit} confirmLoading={action.isPending} forceRender {...FIXED}>
-      <Form form={form} layout="vertical" requiredMark="optional" initialValues={initial} onFinish={(v) => action.mutateAsync({ method, path, body: convert(v), done }).then(() => setOpen(false), () => undefined)}>{children}</Form></Modal></>;
+export function FormButton({ label, title, confirm = label, done, method = 'POST', path, initial, convert = (v) => v, primary, small, danger, after, children }: { after?: (result: any) => void; label: string; title: string; confirm?: string; done: string; method?: string; path: string; initial?: object; convert?: (v: any) => object; primary?: boolean; small?: boolean; danger?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(false); const id = useId(); const action = useAction(); // the form exists only while the dialog is open: fresh values each time, and no hidden fields in long lists
+  return <><Button type={primary ? 'primary' : 'default'} size={small ? 'small' : undefined} danger={danger} onClick={() => setOpen(true)}>{label}</Button>
+    {open && <Modal title={title} open onCancel={() => setOpen(false)} okText={confirm} okButtonProps={{ danger, htmlType: 'submit', form: id }} confirmLoading={action.isPending} {...FIXED}>
+      <Form id={id} layout="vertical" requiredMark="optional" initialValues={initial} scrollToFirstError={{ block: 'center' }} onFinish={(v) => action.mutateAsync({ method, path, body: convert(v), done }).then((r) => { setOpen(false); after?.(r); }, () => undefined)}>{children}</Form></Modal>}</>;
 }
 
 /** The patient's wristband: the same band heads the record here and in both apps. */

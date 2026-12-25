@@ -6,8 +6,9 @@ import { audit, Caller, Can, IdParam, Me, Public, startsWith } from '../common/h
 import { LEVELS, logDays, readLog } from '../common/log.js';
 import { config } from '../config.js';
 import { PERMISSIONS } from '../common/permissions.js';
-import { AuditLogs, Departments, Holidays, HospitalSettings, out, Patients, Permissions, Roles, ROLES, Users } from '../models/index.js';
+import { Admissions, Appointments, AuditLogs, Departments, Doctors, Encounters, Holidays, HospitalSettings, out, Patients, Permissions, Roles, ROLES, Users } from '../models/index.js';
 import { endLogins } from './auth.js';
+import { freeSlots } from './appointments.js';
 import { bedCounts, checkHours, OpenHours, today } from './facility.js';
 import { notify, staffTarget } from './notifications.js';
 
@@ -43,15 +44,17 @@ export class HospitalController {
   @ApiBearerAuth() @Can('reports.read') @Get('dashboard') @ApiOperation({ summary: 'Key figures of the modules that exist; default: last 30 days' })
   async dashboard(@Query() q: Period) {
     const to = q.to ? new Date(q.to) : new Date(); const from = q.from ? new Date(q.from) : new Date(Date.now() - 29 * 86_400_000);
-    const today = new Date(Math.floor((Date.now() + 5.5 * 3_600_000) / 86_400_000) * 86_400_000 - 5.5 * 3_600_000);
+    const today0 = new Date(Math.floor((Date.now() + 5.5 * 3_600_000) / 86_400_000) * 86_400_000 - 5.5 * 3_600_000);
     const range = { createdAt: { $gte: from, $lte: to } };
-    const [total, newToday, inPeriod, days, genders, sources, staff, departments, beds] = await Promise.all([
-      Patients.countDocuments(), Patients.countDocuments({ createdAt: { $gte: today } }), Patients.countDocuments(range),
+    const [total, newToday, inPeriod, days, genders, sources, staff, departments, beds, visits, inpatients, emergency, doctors] = await Promise.all([
+      Patients.countDocuments(), Patients.countDocuments({ createdAt: { $gte: today0 } }), Patients.countDocuments(range),
       Patients.aggregate([{ $match: range }, { $group: { _id: { $dateToString: { date: '$createdAt', format: '%Y-%m-%d', timezone: 'Asia/Kolkata' } }, patients: { $sum: 1 } } }, { $sort: { _id: 1 } }]),
       Patients.aggregate([{ $match: range }, { $group: { _id: '$gender', patients: { $sum: 1 } } }, { $sort: { patients: -1 } }]), Patients.aggregate([{ $match: range }, { $group: { _id: '$source', patients: { $sum: 1 } } }, { $sort: { patients: -1 } }]),
       Users.countDocuments({ role: { $ne: 'PATIENT' }, status: 'ACTIVE' }), Departments.countDocuments({ active: true }), bedCounts(),
+      Appointments.aggregate([{ $match: { startsAt: { $gte: today0, $lt: new Date(today0.getTime() + 86_400_000) } } }, { $group: { _id: '$status', n: { $sum: 1 } } }]), Admissions.countDocuments({ open: true }), Encounters.countDocuments({ kind: 'EMERGENCY', status: 'OPEN' }), Doctors.find({ active: true }).lean() as any,
     ]);
-    return { from, to, patients: { total, newToday, inPeriod }, days: days.map((d) => ({ day: d._id, patients: d.patients })), genders: genders.map((g) => ({ gender: g._id, patients: g.patients })), sources: sources.map((g) => ({ source: g._id, patients: g.patients })), staff, departments, beds };
+    const opd = await Encounters.countDocuments({ kind: 'OPD', status: { $ne: 'CANCELLED' }, startedAt: range.createdAt }); const free = await Promise.all(doctors.map((d: any) => freeSlots(d, today(), new Date(0)))); const visit = (...s: string[]) => visits.filter((v: any) => s.includes(v._id)).reduce((a: number, v: any) => a + v.n, 0);
+    return { from, to, patients: { total, newToday, inPeriod }, days: days.map((d) => ({ day: d._id, patients: d.patients })), genders: genders.map((g) => ({ gender: g._id, patients: g.patients })), sources: sources.map((g) => ({ source: g._id, patients: g.patients })), staff, departments, beds, appointments: { today: visit('BOOKED', 'CHECKED_IN', 'IN_CONSULTATION', 'COMPLETED', 'NO_SHOW'), waiting: visit('CHECKED_IN'), done: visit('COMPLETED'), missed: visit('NO_SHOW'), cancelled: visit('CANCELLED') }, opd, inpatients, emergency, doctors: { total: doctors.length, today: free.filter((f) => f.length).length } };
   }
 }
 

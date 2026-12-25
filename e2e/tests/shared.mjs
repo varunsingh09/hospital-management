@@ -7,7 +7,7 @@ const { totp, currentStep } = await import(pathToFileURL(createRequire(import.me
 export const button = (root, name) => root.getByRole('button', { name: new RegExp(`^(loading )?${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }); // Ant Design leaves an invisible "loading" behind
 export const modal = (page) => page.locator('.ant-modal:visible').last();
 export const done = (page, text) => expect(page.locator('.ant-message').getByText(text).last()).toBeVisible();
-export const pick = (page, select, text) => expect(async () => { const o = page.locator('.ant-select-item-option:visible').filter({ hasText: text }).first(); if (!(await o.isVisible())) await select.click({ timeout: 2000 }); await o.click({ timeout: 2000 }); }).toPass();
+export const pick = (page, select, text) => expect(async () => { const o = page.locator('.ant-select-item-option:visible').filter({ hasText: text }).first(); if (!(await o.isVisible())) { await select.click({ timeout: 2000 }); if (await select.isEditable().catch(() => false)) await select.fill(text); } await o.click({ timeout: 2000 }); }).toPass();
 export let problems;
 /** Every error or warning in the browser fails the test. */
 export function watch(test) {

@@ -38,10 +38,10 @@ export const Expenses = collection('expenses', { category: { type: String, requi
  * A login code is never stored. Rows delete themselves at expiresAt.
  */
 export const Notifications = collection('notifications', {
-  event: { type: String, required: true }, channel: oneOf(['IN_APP', 'EMAIL', 'SMS', 'WHATSAPP']), userId: ref('users', false), patientId: ref('patients', false), to: String,
+  event: { type: String, required: true }, channel: oneOf(['IN_APP', 'EMAIL', 'SMS', 'WHATSAPP']), userId: ref('users', false), patientId: ref('patients', false), referenceId: Id, to: String,
   title: { type: String, required: true, maxlength: 200 }, body: { type: String, required: true, maxlength: 2000 }, vars: Schema.Types.Mixed, link: String,
   status: oneOf(['QUEUED', 'SENDING', 'SENT', 'DELIVERED', 'READ', 'FAILED', 'SKIPPED'], 'QUEUED'), attempts: { type: Number, default: 0 }, sendAfter: Date, sentAt: Date, readAt: Date, error: { type: String, maxlength: 500 }, providerId: String, dedupeKey: String, expiresAt: { type: Date, required: true },
-}, [[{ userId: 1, channel: 1, createdAt: -1 }], [{ status: 1, sendAfter: 1 }], [{ createdAt: -1 }], [{ providerId: 1 }, { partialFilterExpression: { providerId: { $type: 'string' } } }], [{ expiresAt: 1 }, { expireAfterSeconds: 0 }], [{ dedupeKey: 1 }, { unique: true, partialFilterExpression: { dedupeKey: { $type: 'string' } } }]]);
+}, [[{ userId: 1, channel: 1, createdAt: -1 }], [{ status: 1, sendAfter: 1 }], [{ createdAt: -1 }], [{ referenceId: 1, status: 1 }, { partialFilterExpression: { referenceId: { $type: 'objectId' } } }], [{ providerId: 1 }, { partialFilterExpression: { providerId: { $type: 'string' } } }], [{ expiresAt: 1 }, { expireAfterSeconds: 0 }], [{ dedupeKey: 1 }, { unique: true, partialFilterExpression: { dedupeKey: { $type: 'string' } } }]]);
 /** What the administrators have chosen for each automatic message; the original texts are in common/messages.ts. */
 export const MessageTemplates = collection('message_templates', { _id: String, channels: [{ type: String, enum: ['IN_APP', 'EMAIL', 'SMS', 'WHATSAPP'] }], title: { type: String, required: true, maxlength: 150 }, text: { type: String, required: true, maxlength: 1000 }, smsTemplateId: { type: String, maxlength: 60 }, whatsappTemplate: { type: String, maxlength: 100 }, whatsappLanguage: { type: String, maxlength: 10, default: 'en' } });
 /** The file itself lies in S3, encrypted; it is opened only through short-lived links. */

@@ -2,6 +2,7 @@
 import { left, store } from './store';
 let access: string | null = null; let refreshing: Promise<boolean> | null = null;
 export class ApiError extends Error { constructor(readonly status: number, message: string, readonly body: any = null) { super(message); } }
+export const accessToken = () => access;
 export function keep(t: { accessToken: string; refreshToken: string } | null) { access = t?.accessToken ?? null; if (t) sessionStorage.setItem('refresh', t.refreshToken); else sessionStorage.removeItem('refresh'); }
 async function send(method: string, path: string, body?: unknown) {
   try { return await fetch(`/api/v1${path}`, { method, body: body === undefined ? undefined : JSON.stringify(body), headers: { 'content-type': 'application/json', ...(access ? { authorization: `Bearer ${access}` } : {}) } }); }

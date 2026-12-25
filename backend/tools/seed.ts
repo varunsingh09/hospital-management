@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import { connect } from '../src/app.js';
 import { hashPassword } from '../src/common/crypto.js';
-import { Beds, Consents, Departments, HospitalSettings, MedicalSummaries, nextNumber, Patients, Services, tx, Users, Wards } from '../src/models/index.js';
+import { Appointments, Beds, Consents, Departments, Doctors, HospitalSettings, MedicalSummaries, nextNumber, Patients, Services, tx, Users, Wards } from '../src/models/index.js';
 
 const env = process.env; const production = env.NODE_ENV === 'production';
 if (!env.ADMIN_EMAIL || (env.ADMIN_PASSWORD ?? '').length < 12) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters)');
@@ -39,6 +39,16 @@ if (!production && (env.TEST_STAFF_PASSWORD ?? '').length >= 12) {
     });
     console.log(`${people.length} example patients (invented people)`);
   }
+}
+if (!production && !(await Doctors.exists({}))) {
+  const dept = Object.fromEntries((await Departments.find().lean()).map((d: any) => [d.code, d._id])); const list: any[] = [];
+  for (const [login, code, reg, fee, spec, room] of [['doctor', 'CARD', 'DEMO-1001', 800, 'Heart diseases', '104'], ['doctor2', 'PAED', 'DEMO-1002', 700, 'Children', '201']] as [string, string, string, number, string, string][]) {
+    const u: any = await Users.findOne({ email: `${login}@test.local` }).lean(); if (!u || !dept[code]) continue;
+    list.push(await Doctors.create({ userId: u._id, departmentId: dept[code], registrationNumber: reg, consultationFeePaise: fee * 100, followUpFeePaise: fee * 50, slug: `${u.name.toLowerCase().replace(/[^a-z]+/g, '-')}-${String(u._id).slice(-4)}`, qualifications: ['MBBS', 'MD'], specialities: [spec], languages: ['English', 'Hindi', 'Kannada'], experienceYears: 12, slotMinutes: 20, schedule: [0, 1, 2, 3, 4, 5, 6].flatMap((weekday) => [{ weekday, fromMinute: 540, toMinute: 780, room }, ...(weekday % 6 ? [{ weekday, fromMinute: 960, toMinute: 1140, room }] : [])]) }));
+  }
+  const patients: any[] = await Patients.find({ status: 'ACTIVE' }).sort({ createdAt: 1 }).skip(1).limit(7).lean(); const desk: any = await Users.findOne({ email: 'reception@test.local' }).lean(); const { freeSlots } = await import('../src/modules/appointments.js'); const { plusDays, today } = await import('../src/common/time.js');
+  if (desk && list.length) for (const [i, p] of patients.entries()) { const d = list[i % list.length]; const slots = await freeSlots(d.toObject(), plusDays(today(), i < 5 ? 0 : 1)); const s = slots.filter((x) => x.free)[0]; if (s) await Appointments.create({ patientId: p._id, doctorId: d._id, departmentId: d.departmentId, startsAt: s.startsAt, endsAt: new Date(s.startsAt.getTime() + 1_200_000), source: 'PHONE', reason: i % 2 ? 'Follow-up' : 'Check-up', kind: i % 2 ? 'FOLLOW_UP' : 'NEW', bookedBy: desk._id }); }
+  console.log('example doctors and appointments');
 }
 await mongoose.disconnect();
 console.log('Database is ready');

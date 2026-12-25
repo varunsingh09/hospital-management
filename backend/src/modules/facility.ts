@@ -2,10 +2,11 @@
 import { BadRequestException, Body, ConflictException, Controller, Delete, Get, HttpCode, NotFoundException, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
+import { today } from '../common/time.js';
 import { audit, Caller, Can, IdParam, Me, Public, startsWith } from '../common/http.js';
 import { Beds, BedStays, Departments, Holidays, out, Services, tx, Users, Wards } from '../models/index.js';
 
-export const today = () => new Date(Date.now() + 5.5 * 3_600_000).toISOString().slice(0, 10);
+export { today };
 export class OpenHours { @Int({ max: 6, description: '0 is Sunday' }) weekday: number; @Int({ max: 1439, description: 'Minutes since midnight: 540 is 9:00' }) fromMinute: number; @Int({ min: 1, max: 1440 }) toMinute: number; }
 export function checkHours(hours?: OpenHours[]) {
   for (const [i, a] of (hours ?? []).entries()) {

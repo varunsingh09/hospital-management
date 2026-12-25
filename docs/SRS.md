@@ -19,11 +19,11 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Patients, UHID | Register, search, change, consent, family in the app | One UHID each, no gaps; similar patients are shown first | built (app screens: step 5) |
 | Medical summary | Blood group, allergies, conditions, medicines | Care team only; emergency needs a reason; versions stay | built |
 | Departments, staff, settings, audit log | Manage, search | Audit log can only be added to | built |
-| Doctors | Profile, registration number, fees, weekly schedule, leave | | step 3 |
-| Appointments | Book, move, cancel, check in, queue with tokens | Never two bookings for one doctor and time | step 3 |
-| OPD | Vitals, notes, diagnosis, prescription, follow-up | Signed notes are corrected by an addition; allergy check | step 3 |
-| IPD, wards, beds | Admit, move, nursing notes, medicines given, discharge summary | One patient per bed; each bed day is charged once | step 3 |
-| Emergency | Quick registration, triage level, move to IPD | Treatment never waits for paperwork | step 3 |
+| Doctors | Profile, registration number, fees, weekly schedule, leave | | built |
+| Appointments | Book, move, cancel, check in, queue with tokens | Never two bookings for one doctor and time | built |
+| OPD | Vitals, notes, diagnosis, prescription, follow-up | Signed notes are corrected by an addition; allergy check | built |
+| IPD, wards, beds | Admit, move, nursing notes, medicines given, discharge summary | One patient per bed; each bed day is charged once | built |
+| Emergency | Quick registration, triage level, move to IPD | Treatment never waits for paperwork | built |
 | Laboratory, radiology | Orders, samples, results, approval, PDF | Patients see a result only after release; critical values must be acknowledged | step 4 |
 | Pharmacy, stock, purchases | Dispense, batches, expiry, vendors, orders | Stock never below zero; expired batches are refused | step 4 |
 | Operations | Plan, team, checklist, notes, items used | One operation per theatre and time | step 4 |

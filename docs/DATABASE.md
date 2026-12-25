@@ -20,6 +20,7 @@ erDiagram
   patients ||--o{ appointments : ""
   doctors ||--o{ appointments : ""
   departments ||--o{ appointments : ""
+  encounters ||--o{ appointments : ""
   invoices ||--o{ appointments : ""
   users ||--o{ appointments : ""
   employees ||--o{ attendance : ""
@@ -158,6 +159,10 @@ Indexes:
 | holdUntil | date |  |  |
 | open | boolean |  |  |
 | cancelReason | string |  |  |
+| checkedInAt | date |  |  |
+| startedAt | date |  |  |
+| finishedAt | date |  |  |
+| encounterId | id of encounters |  |  |
 | invoiceId | id of invoices |  |  |
 | bookedBy | id of users | yes |  |
 | _id | id |  |  |
@@ -397,6 +402,7 @@ Indexes:
 | startedAt | date | yes |  |
 | endedAt | date |  |  |
 | status | string | yes | OPEN, CLOSED, CANCELLED |
+| outcome | string |  | DISCHARGED, ADMITTED, REFERRED, LEFT, DECEASED |
 | _id | id |  |  |
 
 Indexes:
@@ -732,6 +738,7 @@ Indexes:
 | channel | string | yes | IN_APP, EMAIL, SMS, WHATSAPP |
 | userId | id of users |  |  |
 | patientId | id of patients |  |  |
+| referenceId | id |  |  |
 | to | string |  |  |
 | title | string | yes |  |
 | body | string | yes |  |
@@ -753,6 +760,7 @@ Indexes:
 - `{"userId":1,"channel":1,"createdAt":-1}`
 - `{"status":1,"sendAfter":1}`
 - `{"createdAt":-1}`
+- `{"referenceId":1,"status":1}`, only where `{"referenceId":{"$type":"objectId"}}`
 - `{"providerId":1}`, only where `{"providerId":{"$type":"string"}}`
 - `{"expiresAt":1}`, deletes expired entries
 - `{"dedupeKey":1}`, unique, only where `{"dedupeKey":{"$type":"string"}}`
@@ -788,7 +796,7 @@ Indexes:
 | gender | string | yes | FEMALE, MALE, OTHER |
 | dateOfBirth | date | yes |  |
 | dobEstimated | boolean |  |  |
-| mobile | string | yes |  |
+| mobile | string |  |  |
 | email | string |  |  |
 | address | object |  |  |
 | emergencyContact | object |  |  |
@@ -864,6 +872,7 @@ Indexes:
 | status | string | yes | ACTIVE, PARTLY_DISPENSED, DISPENSED, CANCELLED |
 | replacesId | id of prescriptions |  |  |
 | advice | string |  |  |
+| allergyOverride | string |  |  |
 | items | list of documentarrayelement |  |  |
 | _id | id |  |  |
 

@@ -9,6 +9,10 @@ For everybody who works with the admin panel. All people in the pictures are inv
 - [Where do I find it?](#where-do-i-find-it)
 - [Log in](#log-in)
 - [Patients](#patients)
+- [Appointments and the queue](#appointments-and-the-queue)
+- [The visit](#the-visit)
+- [Emergency](#emergency)
+- [Inpatients](#inpatients)
 - [Administration](#administration)
 - [Your own login](#your-own-login)
 - [Messages and what to do](#messages-and-what-to-do)
@@ -33,11 +37,11 @@ On a phone or a narrow window the menu is hidden; open it with the button at the
 | Role | Menu |
 |---|---|
 | Super admin | Everything |
-| Hospital admin | Dashboard, Patients, Wards and beds, Departments, Services and prices, Staff, Messages, Hospital settings, Audit log |
-| Doctor, nurse | Patients, with the medical part; Wards and beds |
-| Receptionist | Patients, with registration, consent and care team; Wards and beds |
+| Hospital admin | Dashboard, Patients, Appointments, Emergency, Inpatients, Wards and beds, Doctors, Departments, Services and prices, Staff, Messages, Hospital settings, Audit log |
+| Doctor, nurse | Patients with the medical part, Appointments, Emergency, Inpatients, Wards and beds |
+| Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Inpatients, Wards and beds |
 | Pharmacist, lab technician | Patients, personal details only |
-| Billing executive | Patients, personal details only; Wards and beds |
+| Billing executive | Patients, personal details only; Appointments, Inpatients, Wards and beds |
 | Accountant | Dashboard |
 | HR manager | Staff |
 
@@ -54,6 +58,14 @@ This is the state after installation; the super admin can change it. More pages 
 | Choose who may open the medical part | Patients, open the patient, Details, "Change care team" |
 | See or write allergies, blood group, medicines | Patients, open the patient, Medical |
 | See who opened a record | Patients, open the patient, "Who opened this record" |
+| Book, move or cancel an appointment | Appointments |
+| Add a patient without appointment | Appointments, "Add walk-in" |
+| Call the next patient in | Appointments, "Call in" (doctors) |
+| Write a note or a prescription | Open the visit from Appointments, Inpatients or Emergency |
+| Admit, move or discharge a patient | Inpatients |
+| Receive an emergency patient | Emergency |
+| Change consulting hours or enter leave | Doctors |
+| Show the tokens in the waiting room | Open `/waiting-room` on that screen |
 | Add a staff member | Staff, "Add staff member" |
 | Help after a forgotten password | Staff, "New password" beside the person |
 | Help after a lost phone | Staff, "Reset two-step login" beside the person |
@@ -128,6 +140,50 @@ Only doctors write here. Each change is saved as a new version, and earlier vers
 
 A doctor or nurse outside the care team can open it in an emergency by entering a reason. The name, the time and the reason are recorded, and administrators can see them.
 
+## Appointments and the queue
+
+![Appointments](images/appointments.png)
+
+**Book:** select "Book appointment", choose patient, doctor, day and time. Taken times are crossed out. The patient gets a message, and a reminder one day before.
+
+![Booking](images/book.png)
+
+**When the patient arrives:** "Check in" gives the token. Patients without appointment: "Add walk-in".
+
+**Changes:** "Move" and "Cancel" tell the patient automatically. "Did not come" frees the entry.
+
+**Waiting room:** open `http://<address of the panel>/waiting-room` on a screen there. It needs no login and shows only tokens, never names.
+
+![Waiting room](images/waiting-room.png)
+
+## The visit
+
+Doctors see "My patients today". Nurses can enter vitals while the patient waits. "Call in" opens the visit:
+
+![My patients](images/my-patients.png)
+![A visit](images/visit.png)
+
+1. **Write consultation:** complaint, examination, diagnosis, advice. "Sign note" saves it.
+2. **Prescribe:** if a medicine fits a recorded allergy, the panel stops and asks for a reason. This check compares names and some well-known groups; it does not replace your own check.
+3. **Finish visit:** with a day for the follow-up, if needed. The patient is reminded two days before.
+
+A signed note cannot be deleted. "Correct" saves a new version with the reason, and the earlier one stays readable. Only the author can correct a note.
+
+## Emergency
+
+![Emergency](images/emergency-room.png)
+
+"Receive patient" works with what is known; an unknown person can be received without a name. The most urgent are at the top. From here you give the patient to a doctor, admit, or finish the visit. Name and mobile number can be added later in the patient's record.
+
+## Inpatients
+
+![Inpatients](images/admissions.png)
+
+- **Admit patient:** only free beds are offered.
+- **Move:** the old bed is marked for cleaning.
+- **Nurses of the ward** can open the records of its patients during the stay. Their department must be the one of the ward.
+- **Discharge:** a doctor must have signed the discharge summary.
+
 ## Administration
 
 ### Dashboard
@@ -135,6 +191,12 @@ A doctor or nurse outside the care team can open it in an emergency by entering 
 ![Dashboard](images/dashboard.png)
 
 Choose the period at the top right.
+
+### Doctors
+
+![Doctors](images/doctors.png)
+
+A doctor needs a login first (Staff), then a profile here. "Hours" sets the weekly consulting times, "Leave" closes days; the panel then lists the appointments that have to be moved.
 
 ### Departments
 

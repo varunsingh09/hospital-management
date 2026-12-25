@@ -1,27 +1,30 @@
 import { Logger, Module, ValidationPipe } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD, NestFactory } from '@nestjs/core';
-import { JwtModule } from '@nestjs/jwt';
+import { JwtModule, JwtService } from '@nestjs/jwt';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { AuthGuard, ErrorFilter, RateGuard } from './common/http.js';
 import { documentation } from './common/docs.js';
+import { startLive, stopLive } from './common/live.js';
 import { requestLog, ServerLog } from './common/log.js';
 import { DEFAULT_ROLES, PERMISSIONS } from './common/permissions.js';
 import { config } from './config.js';
 import { HospitalSettings, Permissions, Roles } from './models/index.js';
 import { AuthController, AuthService, MeController, SmsSender } from './modules/auth.js';
+import { AppointmentsController, DoctorsController, MyAppointmentsController, QueueController } from './modules/appointments.js';
 import { FacilityController } from './modules/facility.js';
 import { HospitalController, StaffController } from './modules/hospital.js';
 import { MessagesController, NotificationsController, WhatsAppWebhook } from './modules/notifications.js';
+import { AdmissionsController, EmergencyController, EncountersController, MyRecordsController } from './modules/treatment.js';
 import { MyPatientsController, PatientsController } from './modules/patients.js';
 
 @Module({
   imports: [JwtModule.register({ global: true, secret: config.jwtSecret, verifyOptions: { algorithms: ['HS256'] } })],
-  controllers: [HospitalController, FacilityController, NotificationsController, MessagesController, WhatsAppWebhook, AuthController, MeController, PatientsController, MyPatientsController, StaffController],
+  controllers: [HospitalController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, MessagesController, WhatsAppWebhook, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, StaffController],
   providers: [{ provide: APP_FILTER, useClass: ErrorFilter }, { provide: APP_GUARD, useClass: RateGuard }, { provide: APP_GUARD, useClass: AuthGuard }, AuthService, SmsSender],
 })
-class AppModule { async onModuleDestroy() { await mongoose.disconnect(); } }
+class AppModule { async onModuleDestroy() { await stopLive(); await mongoose.disconnect(); } }
 
 /** Connects, creates missing collections and indexes, and fills in roles and settings that are missing. Safe to repeat. */
 export async function connect() {
@@ -51,6 +54,7 @@ export async function createApp(): Promise<NestExpressApplication> {
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }));
   app.enableShutdownHooks();
   if (config.swagger.enabled) documentation(app);
+  startLive(app.getHttpServer(), app.get(JwtService));
   return app;
 }
 export function started(port: number) {

@@ -3,6 +3,7 @@ import { Alert, Button, Checkbox, DatePicker, Empty, Form, Input, Popconfirm, Se
 import dayjs, { Dayjs } from 'dayjs';
 import { useEffect, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { FormButton, List, need, Page, Problem, Status, useAction, useMe, when, words } from '../ui';
 import { Security } from './login';
@@ -14,10 +15,11 @@ export function Dashboard() {
   const d = q.data; const days = Array.from({ length: r[1].diff(r[0], 'day') + 1 }, (_, i) => { const k = r[0].add(i, 'day'); return { name: k.format('D MMM'), patients: d.days.find((x: any) => x.day === k.format('YYYY-MM-DD'))?.patients ?? 0 }; });
   const split = (title: string, rows: { name: string; n: number }[]) => <section className="block"><h3>{title}</h3>{rows.length ? <Table size="small" rowKey="name" pagination={false} showHeader={false} dataSource={rows} columns={[{ dataIndex: 'name' }, { dataIndex: 'n', align: 'right' }]} /> : <p>No registrations in this period</p>}</section>;
   return <Page title="Dashboard" actions={<DatePicker.RangePicker format="DD/MM/YYYY" value={r} allowClear={false} onChange={(v) => v?.[0] && v[1] && setR([v[0].startOf('day'), v[1].endOf('day')])} presets={[{ label: 'Today', value: [dayjs(), dayjs()] }, { label: 'Last 7 days', value: [dayjs().subtract(6, 'day'), dayjs()] }, { label: 'Last 30 days', value: [dayjs().subtract(29, 'day'), dayjs()] }]} />}>
-    <dl className="figures">{[['Patients', d.patients.total], ['New today', d.patients.newToday], ['New in this period', d.patients.inPeriod], ['Active staff', d.staff], ['Free beds', `${d.beds.available} of ${d.beds.total}`]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.toLocaleString('en-IN')}</dd></div>)}</dl>
+    <h3 className="group">Today</h3><dl className="figures">{[['Appointments', d.appointments.today, '/appointments'], ['Waiting now', d.appointments.waiting, '/appointments'], ['Emergency', d.emergency, '/emergency'], ['Inpatients', d.inpatients, '/admissions'], ['Free beds', `${d.beds.available} of ${d.beds.total}`, '/wards'], ['Doctors consulting', `${d.doctors.today} of ${d.doctors.total}`, '/doctors']].map(([k, v, to]) => <div key={k}><dt><Link to={String(to)}>{k}</Link></dt><dd>{v}</dd></div>)}</dl>
+    <h3 className="group">In this period</h3><dl className="figures">{[['New patients', d.patients.inPeriod], ['Outpatient visits', d.opd], ['All patients', d.patients.total], ['Active staff', d.staff]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.toLocaleString('en-IN')}</dd></div>)}</dl>
     <section className="block" style={{ borderTop: 0 }}><h3>New patients per day</h3>{d.patients.inPeriod ? <ResponsiveContainer width="100%" height={260}><BarChart data={days} margin={{ left: -20, right: 8 }}><CartesianGrid vertical={false} stroke="#dde5ee" /><XAxis dataKey="name" tickLine={false} minTickGap={24} /><YAxis allowDecimals={false} axisLine={false} tickLine={false} /><Tooltip cursor={{ fill: '#f3f7fb' }} /><Bar dataKey="patients" name="New patients" fill="#0b5cad" radius={[3, 3, 0, 0]} /></BarChart></ResponsiveContainer> : <Empty description="No registrations in this period" />}</section>
     <div className="two">{split('By gender', d.genders.map((g: any) => ({ name: words(g.gender), n: g.patients })))}{split('By arrival', d.sources.map((g: any) => ({ name: words(g.source), n: g.patients })))}</div>
-    <p style={{ color: 'var(--soft)' }}>Appointments, laboratory, pharmacy and revenue appear here when those modules are built.</p></Page>;
+    <p style={{ color: 'var(--soft)' }}>Laboratory, pharmacy and revenue appear here when those modules are built.</p></Page>;
 }
 
 const ROLES = ['SUPER_ADMIN', 'HOSPITAL_ADMIN', 'DOCTOR', 'RECEPTIONIST', 'NURSE', 'PHARMACIST', 'LAB_TECHNICIAN', 'BILLING_EXECUTIVE', 'ACCOUNTANT', 'HR_MANAGER'].map((value) => ({ value, label: words(value) }));
@@ -47,7 +49,7 @@ export function RolesPage() {
 
 export function AuditPage() {
   const [page, setPage] = useState(0); const [area, setArea] = useState<string>();
-  return <Page title="Audit log"><div className="filters"><Select allowClear placeholder="Everything" value={area} onChange={(v) => { setPage(0); setArea(v); }} style={{ width: 260 }} options={[['medical.emergency', 'Emergency access to records'], ['medical.', 'Medical records'], ['patient.', 'Patients'], ['staff.', 'Staff'], ['role.', 'Roles'], ['auth.', 'Logins'], ['department.', 'Departments'], ['service.', 'Services and prices'], ['ward.', 'Wards'], ['bed.', 'Beds'], ['message.', 'Messages'], ['settings.', 'Settings']].map(([value, label]) => ({ value, label }))} /></div>
+  return <Page title="Audit log"><div className="filters"><Select allowClear placeholder="Everything" value={area} onChange={(v) => { setPage(0); setArea(v); }} style={{ width: 260 }} options={[['medical.emergency', 'Emergency access to records'], ['medical.', 'Medical records'], ['patient.', 'Patients'], ['appointment.', 'Appointments'], ['admission.', 'Admissions'], ['emergency.', 'Emergency'], ['doctor.', 'Doctors'], ['staff.', 'Staff'], ['role.', 'Roles'], ['auth.', 'Logins'], ['department.', 'Departments'], ['service.', 'Services and prices'], ['ward.', 'Wards'], ['bed.', 'Beds'], ['message.', 'Messages'], ['settings.', 'Settings']].map(([value, label]) => ({ value, label }))} /></div>
     <List path="/audit-logs" params={area ? `&action=${area}` : ''} page={page} setPage={setPage} empty="Nothing recorded" columns={[{ title: 'When', dataIndex: 'createdAt', render: when }, { title: 'Who', dataIndex: 'actor' }, { title: 'Role', dataIndex: 'actorRole', render: (v) => v && words(v) }, { title: 'What', dataIndex: 'action', render: words }, { title: 'Patient', dataIndex: 'uhid' }, { title: 'Details', dataIndex: 'data', width: 420, render: (v) => v && <span style={{ whiteSpace: 'normal', overflowWrap: 'anywhere' }}>{v.reason ?? JSON.stringify(v)}</span> }, { title: 'Address', dataIndex: 'ip' }]} /></Page>;
 }
 const LEVEL: Record<string, string> = { error: 'red', warn: 'gold', info: 'blue', debug: 'default' };

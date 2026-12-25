@@ -68,9 +68,10 @@ describe('roles and permissions', () => {
   test('every role on every request: allowed exactly where the role has the permission', async () => {
     const doc = await (await fetch(`${t.base}/docs/openapi.json`)).json() as any; const { DEFAULT_ROLES } = await import('../src/common/permissions.js');
     const people: Record<string, string> = {}; for (const role of Object.keys(DEFAULT_ROLES).filter((r) => r !== 'PATIENT')) people[role] = (await t.staff(role)).token; people.PATIENT = (await t.patientLogin()).token;
-    const isPublic = new Set(['GET /health', 'GET /hospital', 'GET /departments', 'GET /holidays']); let checked = 0; const open: string[] = [];
+    const isPublic = new Set(['GET /health', 'GET /hospital', 'GET /departments', 'GET /holidays', 'GET /doctors', 'GET /queue/display']); let checked = 0; const open: string[] = [];
     for (const [path, methods] of Object.entries<any>(doc.paths)) for (const [m, op] of Object.entries<any>(methods)) {
       const name = `${m.toUpperCase()} ${path.slice(7)}`; const url = path.slice(7).replace(/\{\w+\}/g, 'ffffffffffffffffffffffff'); const permission = op['x-permission'];
+      if (name === 'GET /doctors/{id}/slots') continue; // public, but there is no doctor with this id
       if (name.includes(' /auth/') && !name.endsWith('logout')) continue;
       const anonymous = (await t.call(m.toUpperCase(), url, m === 'get' ? undefined : {})).status;
       if (isPublic.has(name)) { assert.equal(anonymous, 200, name); continue; }

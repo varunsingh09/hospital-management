@@ -19,7 +19,7 @@ test('owner: wrong password, login, every page, department, staff, role, setting
 
 test('reception registers, sees the duplicate warning; doctor writes the medical part; the owner sees who opened it', async ({ page }) => {
   const pass = process.env.TEST_STAFF_PASSWORD; await logIn(page, 'reception@test.local', pass);
-  await expect(page.getByRole('heading', { name: 'Patients' })).toBeVisible(); await expect(page.getByRole('menuitem')).toHaveCount(2); await page.goto('/staff'); await expect(page.getByRole('heading', { name: 'Patients' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Patients' })).toBeVisible(); await expect(page.getByRole('menuitem')).toHaveCount(5); await page.goto('/staff'); await expect(page.getByRole('heading', { name: 'Patients' })).toBeVisible();
   const register = async (name) => { await button(page, 'Register patient').click(); const m = modal(page); await m.locator('#name').fill(name); await pick(page, m.locator('#gender'), 'Female'); await m.locator('#mobile').fill('9812345678'); await m.getByText('Only the age').click(); await m.locator('#age').fill('34'); return m; };
   let m = await register('Sunita Bose'); await button(m, 'Register').click(); await expect(m.getByText("Registration needs the patient's consent")).toBeVisible(); await m.getByRole('checkbox').check(); await button(m, 'Register').click(); await done(page, 'Registered with UHID');
   const band = page.locator('.wristband'); await expect(band).toContainText('Sunita Bose'); await expect(band).toContainText('34 years (age estimated)'); const url = page.url(); await expect(page.getByRole('tab', { name: 'Medical' })).toHaveCount(0);

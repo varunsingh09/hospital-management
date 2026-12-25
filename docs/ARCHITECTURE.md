@@ -97,6 +97,8 @@ sequenceDiagram
 | Server log | One line per request with a number, for finding problems; no patient data. [How it works](INSTALL.md#server-log) |
 | Settings | Production refuses test values |
 
+Live updates: the backend tells open panels over Socket.IO only *that* a list changed; each panel then asks the API with its own rights. With several servers, panels at another server see the change after at most 30 seconds.
+
 Known limits: the refresh token is kept in the browser tab's session storage, so a script injected into the panel could read it; an httpOnly cookie is planned for step 6. No outside security test has been done.
 
 ## Tests

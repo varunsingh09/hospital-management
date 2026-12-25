@@ -9,6 +9,7 @@ import { sha256 } from '../common/crypto.js';
 import { Bool, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
 import { audit, Caller, Can, IdParam, Limit, Me, Public } from '../common/http.js';
 import { Channel, CHANNELS, COMMON, emailHtml, EventCode, EventDef, EVENTS, fill, varsIn } from '../common/messages.js';
+import { changed } from '../common/live.js';
 import { config } from '../config.js';
 import { Consents, HospitalSettings, MessageTemplates, Notifications, out, Patients, Roles, ROLES, Users } from '../models/index.js';
 
@@ -26,12 +27,12 @@ export function afterQuiet(now = new Date()): Date | undefined {
 export interface Target { userId?: unknown; patientId?: unknown; email?: string | null; mobile?: string | null; vars?: Record<string, string> }
 export const staffTarget = (u: any): Target => ({ userId: u._id, email: u.email, vars: { name: u.name ?? '' } });
 export const patientTarget = (p: any): Target => ({ userId: p.accountId, patientId: p._id, email: p.email, mobile: p.mobile, vars: { name: p.name, uhid: p.uhid } });
-interface Extra { session?: ClientSession; link?: string; dedupe?: string; channels?: Channel[]; sendAfter?: Date }
+interface Extra { session?: ClientSession; link?: string; dedupe?: string; channels?: Channel[]; sendAfter?: Date; referenceId?: unknown }
 async function rows(code: EventCode, targets: Target[], vars: Record<string, string>, o: Extra) {
   const t = await template(code, o.session); const base = await common(o.session); const channels = (o.channels ?? t.channels) as Channel[]; const list: any[] = []; const expiresAt = new Date(Date.now() + config.messages.keepDays * DAY);
   for (const x of targets) for (const channel of channels) {
-    const all: Record<string, string> = { ...base, ...x.vars, ...vars }; const row = { event: code, channel, userId: x.userId ?? undefined, patientId: x.patientId ?? undefined, title: fill(t.title, all).slice(0, 200), body: fill(t.text, all).slice(0, 2000), vars: Object.fromEntries(varsIn(t.text).map((k) => [k, all[k] ?? ''])), link: o.link, expiresAt };
-    if (channel === 'IN_APP') { if (x.userId) list.push({ ...row, status: 'SENT', sentAt: new Date(), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:IN_APP:${x.userId}` } : {}) }); continue; }
+    const all: Record<string, string> = { ...base, ...x.vars, ...vars }; const row = { event: code, channel, userId: x.userId ?? undefined, patientId: x.patientId ?? undefined, title: fill(t.title, all).slice(0, 200), body: fill(t.text, all).slice(0, 2000), vars: Object.fromEntries(varsIn(t.text).map((k) => [k, all[k] ?? ''])), link: o.link, referenceId: o.referenceId, expiresAt: new Date(Math.max(expiresAt.getTime(), (o.sendAfter?.getTime() ?? 0) + 30 * DAY)) };
+    if (channel === 'IN_APP') { if (x.userId) list.push({ ...row, ...(o.sendAfter ? { sendAfter: o.sendAfter } : { status: 'SENT', sentAt: new Date() }), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:IN_APP:${x.userId}` } : {}) }); continue; }
     const to = channel === 'EMAIL' ? x.email : x.mobile; if (!to || !isOn(channel)) continue;
     const reach = mayReach(channel, to); list.push({ ...row, to, sendAfter: o.sendAfter ?? new Date(), ...(reach ? {} : { status: 'SKIPPED', error: 'Test system: this address is not in MESSAGES_ONLY_TO' }), ...(o.dedupe ? { dedupeKey: `${o.dedupe}:${channel}:${sha256(to)}` } : {}) }); // families share a number: one message
   }
@@ -39,6 +40,8 @@ async function rows(code: EventCode, targets: Target[], vars: Record<string, str
 }
 /** Stores the messages of an event. Inside a transaction they exist only if the change itself does. */
 export async function notify(code: EventCode, targets: Target[], vars: Record<string, string> = {}, o: Extra = {}) { const list = await rows(code, targets, vars, o); if (list.length) await Notifications.create(list, { session: o.session, ordered: true }); }
+/** Messages about this that have not gone out yet are no longer true. */
+export const recall = (referenceId: unknown, session?: ClientSession) => Notifications.updateMany({ referenceId, status: 'QUEUED' }, { status: 'SKIPPED', error: 'No longer needed' }, { session });
 /** Everybody whose role holds a right, for example to be told about an emergency access. */
 export async function holdersOf(permission: string) { const roles = (await Roles.find({ permissions: permission }, '_id').lean()).map((r: any) => r._id); return (await Users.find({ role: { $in: roles }, status: 'ACTIVE' }).lean()).map(staffTarget); }
 /** Goes out at once and is stored without the code. */
@@ -63,6 +66,7 @@ export class Outbox {
   private async one(): Promise<boolean> {
     const n: any = await Notifications.findOneAndUpdate({ status: 'QUEUED', sendAfter: { $lte: new Date() } }, { status: 'SENDING', $inc: { attempts: 1 } }, { sort: { sendAfter: 1 }, returnDocument: 'after' }).lean();
     if (!n) return false;
+    if (n.channel === 'IN_APP') { await Notifications.updateOne({ _id: n._id }, { status: 'SENT', sentAt: new Date() }); changed('notifications', n.userId); return true; }
     try {
       const t: any = await template(n.event); const { hospital, phone } = await common();
       const foot = n.event === 'ANNOUNCEMENT' && n.patientId ? `You receive this because you agreed to health messages from ${hospital}. To stop them, call ${phone}.` : `Sent automatically by ${hospital}. Please do not reply. Questions: ${phone}.`;
@@ -93,7 +97,7 @@ class Announcement extends Audience { @Str({ min: 3, max: 100 }) title: string; 
 export class NotificationsController {
   @Get() @ApiOperation({ summary: 'My notifications, newest first. For staff and patients' })
   async mine(@Me() me: Caller, @Query() q: Mine) {
-    const own = { userId: me.id, channel: 'IN_APP' }; const filter = { ...own, ...(q.unread === 'true' ? { status: 'SENT' } : {}) };
+    const own = { userId: me.id, channel: 'IN_APP', status: { $in: ['SENT', 'READ'] } }; const filter = { ...own, ...(q.unread === 'true' ? { status: 'SENT' } : {}) };
     const [items, total, unread] = await Promise.all([Notifications.find(filter, 'event title body link status createdAt readAt').sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), Notifications.countDocuments(filter), Notifications.countDocuments({ ...own, status: 'SENT' })]);
     return { items: items.map((n: any) => { const { status, ...x } = out(n); return { ...x, read: status === 'READ' }; }), total, unread };
   }

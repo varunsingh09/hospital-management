@@ -19,11 +19,11 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Departments with head, team, rooms, hours; wards and beds; services and prices; holidays and facilities
 
 ## Step 3: treatment
-- [ ] Doctors with schedules and leave
-- [ ] Appointments, queue with live updates (Socket.IO)
-- [ ] OPD: vitals, notes, prescriptions with allergy check
-- [ ] IPD: wards, beds, nursing, medicines given, discharge
-- [ ] Emergency
+- [x] Doctors with schedules and leave
+- [x] Appointments, reminders, queue with live updates (Socket.IO), screen for the waiting room
+- [x] OPD: vitals, notes with versions, prescriptions with allergy check (the check must be reviewed by a pharmacist)
+- [x] IPD: admission, bed changes, nursing entries, discharge
+- [x] Emergency: triage, unknown patients, admission
 
 ## Step 4: services and money
 - [ ] Laboratory and radiology

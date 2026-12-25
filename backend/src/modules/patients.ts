@@ -4,7 +4,8 @@ import { ClientSession } from 'mongoose';
 import { blindIndex, encrypt } from '../common/crypto.js';
 import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs, When } from '../common/fields.js';
 import { audit, Caller, Can, IdParam, Me, PatientOnly, startsWith } from '../common/http.js';
-import { holdersOf, notify, patientTarget, staffTarget } from './notifications.js';
+import { mayOpen, mustWrite, openMedical } from './access.js';
+import { notify, patientTarget, staffTarget } from './notifications.js';
 import { AuditLogs, BLOOD_GROUPS, Consents, GENDERS, HospitalSettings, MedicalSummaries, nextNumber, out, Patients, tx, Users } from '../models/index.js';
 
 const MOBILE = /^\+91[6-9][0-9]{9}$/; const DAY = /^\d{4}-\d\d-\d\d$/;
@@ -51,7 +52,7 @@ class Claim { @Str({ example: 'HMS26-000001' }) uhid: string; @Str({ pattern: DA
 class OwnPatient extends Details { @Str({ max: 40, example: 'Self' }) relation: string; @Bool() consent: boolean; }
 
 const words = (name: string) => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const searchText = (p: { name: string; uhid: string; mobile: string }) => [...new Set([...words(p.name), p.uhid.toLowerCase(), p.uhid.toLowerCase().split('-')[1].replace(/^0+/, ''), p.mobile.slice(3)])];
+const searchText = (p: { name: string; uhid: string; mobile?: string }) => [...new Set([...words(p.name), p.uhid.toLowerCase(), p.uhid.toLowerCase().split('-')[1].replace(/^0+/, ''), ...(p.mobile ? [p.mobile.slice(3)] : [])])];
 function birth(d: { dateOfBirth?: string; ageYears?: number }) {
   if (d.dateOfBirth) {
     const at = new Date(`${d.dateOfBirth}T00:00:00Z`);
@@ -65,7 +66,7 @@ const show = (p: any) => ({ ...out(p), version: p.__v, abhaLast4: p.abha?.last4 
 const LIST = 'uhid name gender dateOfBirth dobEstimated mobile status createdAt address.city';
 
 /** Creates the record, its UHID and the consent together, or nothing at all. */
-async function register(s: ClientSession, me: Caller, b: Details & { mobile: string; abhaNumber?: string }, x: { source: string; consent: boolean; method: string; accountId?: string; relation?: string }) {
+export async function register(s: ClientSession, me: Caller, b: Details & { mobile?: string; abhaNumber?: string }, x: { source: string; consent: boolean; method: string; accountId?: string; relation?: string }) {
   const settings: any = await HospitalSettings.findById('hospital').session(s).lean();
   const year = new Date(Date.now() + 5.5 * 3_600_000).getUTCFullYear() % 100;
   const uhid = `${settings.uhidPrefix}${year}-${String(await nextNumber(`uhid-${year}`, s)).padStart(6, '0')}`;
@@ -107,7 +108,7 @@ export class PatientsController {
     const p = await this.find(id);
     const [consents, team] = await Promise.all([Consents.find({ patientId: id }).sort({ createdAt: -1 }).lean(), Users.find({ _id: { $in: p.careTeam } }, 'name role').lean()]);
     await audit(me, 'patient.view', { patientId: id });
-    return { ...show(p), careTeam: out(team), consents: out(consents), mayOpenMedical: this.mayOpen(me, p) };
+    return { ...show(p), careTeam: out(team), consents: out(consents), mayOpenMedical: await mayOpen(me, p) };
   }
 
   @Can('patients.write') @Patch(':id') @ApiOperation({ summary: 'Change personal details; every change is kept in the audit log' })
@@ -152,17 +153,9 @@ export class PatientsController {
   }
 
   // ---- Medical part ----
-  private mayOpen = (me: Caller, p: any) => me.permissions.includes('clinical.read') && (me.permissions.includes('clinical.all') || p.careTeam.some((x: unknown) => String(x) === me.id));
-  private async openMedical(me: Caller, id: string, reason?: string) {
-    const p = await this.find(id);
-    if (this.mayOpen(me, p)) return audit(me, 'medical.view', { patientId: id });
-    if (!reason) throw new ForbiddenException('You are not in this patient\'s care team. In an emergency, give a reason; it is recorded');
-    await audit(me, 'medical.emergency_access', { patientId: id, data: { reason } });
-    await notify('EMERGENCY_ACCESS', (await holdersOf('audit.read')).filter((t) => String(t.userId) !== me.id), { who: me.name, uhid: p.uhid }, { link: `/patients/${id}` }); // the reason stays in the log: it can be medical
-  }
   @Can('clinical.read') @Get(':id/medical') @ApiOperation({ summary: 'Blood group, allergies, conditions. Care team, or an emergency with a reason' })
   async medical(@Me() me: Caller, @IdParam() id: string, @Query() q: Reason) {
-    await this.openMedical(me, id, q.reason);
+    await openMedical(me, id, q.reason);
     const versions: any[] = await MedicalSummaries.find({ patientId: id }).sort({ version: -1 }).limit(50).lean();
     const authors = new Map((await Users.find({ _id: { $in: versions.map((v) => v.authorId) } }, 'name').lean()).map((u: any) => [String(u._id), u.name]));
     const named = versions.map((v) => ({ ...out(v), author: authors.get(String(v.authorId)) ?? '' }));
@@ -170,7 +163,7 @@ export class PatientsController {
   }
   @Can('clinical.write') @Put(':id/medical') @ApiOperation({ summary: 'Save a new version; earlier ones stay readable' })
   async saveMedical(@Me() me: Caller, @IdParam() id: string, @Body() b: Summary) {
-    if (!this.mayOpen(me, await this.find(id))) throw new ForbiddenException('Only the care team can write in this record');
+    await mustWrite(me, id);
     const latest: any = await MedicalSummaries.findOne({ patientId: id }).sort({ version: -1 }).lean();
     if ((latest?.version ?? 0) !== b.version) throw new ConflictException('Somebody else changed this record in the meantime. Reload and try again');
     const { version, ...rest } = b;

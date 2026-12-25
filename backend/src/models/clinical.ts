@@ -10,7 +10,7 @@ export const MedicalSummaries = collection('medical_summaries', {
 export const Appointments = collection('appointments', {
   patientId: ref('patients'), doctorId: ref('doctors'), departmentId: ref('departments'), startsAt: { type: Date, required: true }, endsAt: { type: Date, required: true }, token: Number,
   kind: oneOf(['NEW', 'FOLLOW_UP', 'TELECONSULTATION'], 'NEW'), source: oneOf(['FRONT_DESK', 'APP', 'WEBSITE', 'PHONE']), reason: { type: String, maxlength: 500 },
-  status: oneOf(['HELD', 'BOOKED', 'CHECKED_IN', 'IN_CONSULTATION', 'COMPLETED', 'CANCELLED', 'NO_SHOW'], 'BOOKED'), holdUntil: Date, open: { type: Boolean, default: true }, cancelReason: String, invoiceId: ref('invoices', false), bookedBy: ref('users'),
+  status: oneOf(['HELD', 'BOOKED', 'CHECKED_IN', 'IN_CONSULTATION', 'COMPLETED', 'CANCELLED', 'NO_SHOW'], 'BOOKED'), holdUntil: Date, open: { type: Boolean, default: true }, cancelReason: { type: String, maxlength: 300 }, checkedInAt: Date, startedAt: Date, finishedAt: Date, encounterId: ref('encounters', false), invoiceId: ref('invoices', false), bookedBy: ref('users'),
 }, [
   [{ doctorId: 1, startsAt: 1 }, { unique: true, partialFilterExpression: { open: true } }], // the database itself refuses a double booking
   [{ patientId: 1, startsAt: -1 }], [{ departmentId: 1, startsAt: 1 }], [{ startsAt: 1, status: 1 }], [{ status: 1, holdUntil: 1 }],
@@ -19,7 +19,7 @@ const Vitals = sub({ takenAt: { type: Date, required: true }, takenBy: ref('user
 /** One visit: outpatient, emergency or the whole inpatient stay. */
 export const Encounters = collection('encounters', {
   number: { type: String, required: true }, patientId: ref('patients'), kind: oneOf(['OPD', 'IPD', 'EMERGENCY']), departmentId: ref('departments'), doctorId: ref('doctors', false), appointmentId: ref('appointments', false),
-  triage: { type: String, enum: ['RED', 'ORANGE', 'YELLOW', 'GREEN', 'BLUE'] }, complaint: { type: String, maxlength: 1000 }, startedAt: { type: Date, required: true }, endedAt: Date, status: oneOf(['OPEN', 'CLOSED', 'CANCELLED'], 'OPEN'),
+  triage: { type: String, enum: ['RED', 'ORANGE', 'YELLOW', 'GREEN', 'BLUE'] }, complaint: { type: String, maxlength: 1000 }, startedAt: { type: Date, required: true }, endedAt: Date, status: oneOf(['OPEN', 'CLOSED', 'CANCELLED'], 'OPEN'), outcome: { type: String, enum: ['DISCHARGED', 'ADMITTED', 'REFERRED', 'LEFT', 'DECEASED'] },
 }, [[{ number: 1 }, { unique: true }], [{ patientId: 1, startedAt: -1 }], [{ kind: 1, status: 1, startedAt: -1 }], [{ doctorId: 1, startedAt: -1 }], [{ appointmentId: 1 }, { unique: true, partialFilterExpression: { appointmentId: { $type: 'objectId' } } }]]);
 /** Notes, vitals, nursing charts, discharge summaries. A correction is a new version of the same record; the old one stays readable. */
 export const ClinicalRecords = collection('clinical_records', {
@@ -29,7 +29,7 @@ export const ClinicalRecords = collection('clinical_records', {
 }, [[{ recordId: 1, version: -1 }, { unique: true }], [{ patientId: 1, createdAt: -1 }], [{ encounterId: 1, kind: 1, createdAt: -1 }]], { appendOnly: true });
 export const Prescriptions = collection('prescriptions', {
   number: { type: String, required: true }, patientId: ref('patients'), encounterId: ref('encounters'), doctorId: ref('doctors'), signedAt: { type: Date, required: true }, status: oneOf(['ACTIVE', 'PARTLY_DISPENSED', 'DISPENSED', 'CANCELLED'], 'ACTIVE'), replacesId: ref('prescriptions', false), advice: { type: String, maxlength: 2000 },
-  items: { type: [sub({ medicineId: ref('medicines', false), name: { type: String, required: true }, strength: String, form: String, dose: { type: String, required: true }, frequency: { type: String, required: true }, days: { type: Number, min: 1, max: 365 }, quantity: { type: Number, min: 0 }, dispensed: { type: Number, default: 0 }, instructions: String })], validate: { validator: (v: unknown[]) => v.length > 0 && v.length <= 40, message: '1 to 40 medicines' } },
+  allergyOverride: { type: String, maxlength: 300 }, items: { type: [sub({ medicineId: ref('medicines', false), name: { type: String, required: true }, strength: String, form: String, dose: { type: String, required: true }, frequency: { type: String, required: true }, days: { type: Number, min: 1, max: 365 }, quantity: { type: Number, min: 0 }, dispensed: { type: Number, default: 0 }, instructions: String })], validate: { validator: (v: unknown[]) => v.length > 0 && v.length <= 40, message: '1 to 40 medicines' } },
 }, [[{ number: 1 }, { unique: true }], [{ patientId: 1, signedAt: -1 }], [{ encounterId: 1 }], [{ status: 1, signedAt: 1 }]]);
 
 export const Wards = collection('wards', { departmentId: ref('departments', false), code: { type: String, required: true, uppercase: true }, name: { type: String, required: true }, kind: oneOf(['GENERAL', 'SEMI_PRIVATE', 'PRIVATE', 'ICU', 'NICU', 'EMERGENCY', 'DAY_CARE']), floor: String, gender: { type: String, enum: ['ANY', 'FEMALE', 'MALE'], default: 'ANY' }, dailyRatePaise: money(), active: { type: Boolean, default: true } }, [[{ code: 1 }, { unique: true }]]);

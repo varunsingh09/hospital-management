@@ -33,7 +33,7 @@ export const Patients = collection('patients', {
   uhid: { type: String, required: true, immutable: true },
   name: { type: String, required: true, trim: true, minlength: 2, maxlength: 100 },
   gender: oneOf(GENDERS), dateOfBirth: { type: Date, required: true }, dobEstimated: { type: Boolean, default: false },
-  mobile: { type: String, required: true, match: /^\+91[6-9][0-9]{9}$/ }, email: { type: String, lowercase: true, trim: true },
+  mobile: { type: String, match: /^\+91[6-9][0-9]{9}$/ }, email: { type: String, lowercase: true, trim: true }, // no number: an unknown person in the emergency department
   address: Address, emergencyContact: Contact,
   abha: sub({ encrypted: String, hash: String, last4: String }), // optional national health account number
   accountId: ref('users', false), relation: { type: String, maxlength: 40 }, // the app login this profile belongs to
