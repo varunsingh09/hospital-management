@@ -1,0 +1,23 @@
+/** The automatic messages: who gets them, by which channels they can go, and their original texts. No text may hold anything about illness, treatment or results. */
+export const CHANNELS = ['IN_APP', 'EMAIL', 'SMS', 'WHATSAPP'] as const;
+export type Channel = (typeof CHANNELS)[number];
+export interface EventDef { name: string; audience: 'Patient' | 'Staff'; channels: Channel[]; on: Channel[]; vars: string[]; title: string; text: string; fixed?: boolean }
+const PATIENT: Channel[] = ['IN_APP', 'EMAIL', 'SMS', 'WHATSAPP']; const STAFF: Channel[] = ['IN_APP', 'EMAIL'];
+/** {{hospital}} and {{phone}} are always known. */
+export const COMMON = ['hospital', 'phone'];
+export const EVENTS = {
+  LOGIN_CODE: { name: 'Login code for the patient app', audience: 'Patient', channels: ['SMS'], on: ['SMS'], vars: ['code'], fixed: true, title: 'Login code', text: '{{code}} is your login code for {{hospital}}. It works for 5 minutes. Do not share it with anyone.' },
+  PATIENT_REGISTERED: { name: 'Patient registered', audience: 'Patient', channels: PATIENT, on: ['SMS', 'EMAIL'], vars: ['name', 'uhid'], title: 'Your patient number', text: 'Dear {{name}}, you are registered at {{hospital}}. Your patient number (UHID) is {{uhid}}. Please have it ready at every visit.' },
+  PATIENT_CONTACT_CHANGED: { name: 'Mobile or email of a patient changed (goes to the old one)', audience: 'Patient', channels: PATIENT, on: ['SMS', 'EMAIL'], vars: ['name'], title: 'Your contact details were changed', text: 'Dear {{name}}, your contact details at {{hospital}} were changed. If this was not you, please call {{phone}}.' },
+  PATIENT_APP_CONNECTED: { name: 'Record connected with the patient app', audience: 'Patient', channels: PATIENT, on: ['IN_APP', 'SMS'], vars: ['name'], title: 'Your record is in the app', text: 'Dear {{name}}, your record at {{hospital}} is now connected with the patient app. If this was not you, please call {{phone}}.' },
+  STAFF_CREATED: { name: 'Staff login created', audience: 'Staff', channels: STAFF, on: ['EMAIL', 'IN_APP'], vars: ['name', 'email'], title: 'Your login for {{hospital}}', text: 'Dear {{name}}, a login has been created for you: {{email}}. You receive the first password from your administrator. Please change it after the first login.' },
+  STAFF_SECURITY: { name: 'Password or two-step login changed', audience: 'Staff', channels: STAFF, on: ['EMAIL', 'IN_APP'], vars: ['name', 'what'], title: 'Security: {{what}}', text: 'Dear {{name}}, {{what}}. If you did not expect this, please tell your administrator at once.' },
+  CARE_TEAM_ADDED: { name: 'Added to a care team', audience: 'Staff', channels: STAFF, on: ['IN_APP'], vars: ['uhid'], title: 'New patient in your care team', text: 'You were added to the care team of patient {{uhid}}.' },
+  EMERGENCY_ACCESS: { name: 'Emergency access to a medical record', audience: 'Staff', channels: STAFF, on: ['IN_APP', 'EMAIL'], vars: ['who', 'uhid'], title: 'Emergency access to a record', text: '{{who}} opened the medical part of record {{uhid}} without belonging to the care team. The reason is in the access log. Please check it.' },
+  ANNOUNCEMENT: { name: 'Announcement', audience: 'Patient', channels: PATIENT, on: PATIENT, vars: ['title', 'message'], fixed: true, title: '{{title}}', text: '{{message}}' },
+} satisfies Record<string, EventDef>;
+export type EventCode = keyof typeof EVENTS;
+export const varsIn = (text: string) => [...new Set([...text.matchAll(/\{\{(\w+)\}\}/g)].map((x) => x[1]))];
+export const fill = (text: string, vars: Record<string, string>) => text.replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? '');
+const safe = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const emailHtml = (o: { hospital: string; title: string; text: string; link?: string; foot: string }) => `<!doctype html><html lang="en"><body style="margin:0;background:#f3f7fb;font:16px/1.5 Verdana,Arial,sans-serif;color:#14263a"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:560px;background:#fff;border-collapse:collapse"><tr><td style="background:#0b5cad;color:#fff;padding:18px 24px;font-weight:bold">${safe(o.hospital)}</td></tr><tr><td style="padding:24px"><h1 style="font-size:20px;margin:0 0 12px">${safe(o.title)}</h1><p style="margin:0">${safe(o.text).replace(/\n/g, '<br>')}</p>${o.link ? `<p style="margin:20px 0 0"><a href="${safe(o.link)}" style="background:#0b5cad;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none">Open</a></p>` : ''}</td></tr><tr><td style="padding:16px 24px;border-top:1px solid #dde5ee;color:#5a6b7d;font-size:13px">${safe(o.foot)}</td></tr></table></td></tr></table></body></html>`;

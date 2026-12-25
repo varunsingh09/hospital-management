@@ -1,0 +1,15 @@
+import { config } from './config.js';
+import { createApp, started } from './app.js';
+import { Outbox } from './modules/notifications.js';
+import { closeLog, write } from './common/log.js';
+
+const end = async (what: string, e: any) => { write('error', 'Server', `${what}: ${e?.message ?? e}`, { stack: e?.stack }); await closeLog(); process.exit(1); };
+process.on('uncaughtException', (e) => end('Stopped by an unexpected error', e)); // the state is unknown now: whatever starts the server starts it again
+process.on('unhandledRejection', (e) => end('Stopped by an unexpected error', e));
+try {
+  const app = await createApp();
+  await app.listen(config.port);
+  started(config.port);
+  const outbox = new Outbox(); outbox.start();
+  for (const s of ['SIGTERM', 'SIGINT'] as const) process.once(s, () => void outbox.stop());
+} catch (e) { await end('The server cannot start', e); }

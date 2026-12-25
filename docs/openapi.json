@@ -1,0 +1,8052 @@
+{
+ "openapi": "3.0.0",
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "operationId": "getHealth",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "status": "ok"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Up, with a working database",
+    "tags": [
+     "Hospital"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/hospital": {
+   "get": {
+    "operationId": "getHospital",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "facilities": [
+          "Emergency, day and night",
+          "Ambulance",
+          "Pharmacy",
+          "Parking"
+         ],
+         "hours": [
+          {
+           "weekday": 1,
+           "fromMinute": 540,
+           "toMinute": 1200
+          }
+         ],
+         "name": "Sanjeevani Demo Hospital",
+         "address": "Demo address, Bengaluru 560001",
+         "emergencyPhone": "+91 80 0000 0001",
+         "phone": "+91 80 0000 0000",
+         "holidays": []
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Name, contact, opening hours, facilities and the next holidays, for website and apps",
+    "tags": [
+     "Hospital"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/settings": {
+   "get": {
+    "operationId": "getSettings",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "hospital",
+         "consentNoticeVersion": "1",
+         "createdAt": "2026-12-25T11:24:18.216Z",
+         "facilities": [
+          "Emergency, day and night",
+          "Ambulance",
+          "Pharmacy",
+          "Parking"
+         ],
+         "hours": [
+          {
+           "weekday": 1,
+           "fromMinute": 540,
+           "toMinute": 1200
+          }
+         ],
+         "name": "Sanjeevani Demo Hospital",
+         "uhidPrefix": "SDH",
+         "updatedAt": "2026-12-25T11:24:19.609Z",
+         "address": "Demo address, Bengaluru 560001",
+         "emergencyPhone": "+91 80 0000 0001",
+         "phone": "+91 80 0000 0000"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Hospital settings",
+    "tags": [
+     "Hospital"
+    ],
+    "x-permission": "settings.manage",
+    "description": "Needs the right `settings.manage` (change hospital settings). After installation: super admin, hospital admin."
+   },
+   "put": {
+    "operationId": "putSettings",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsChange"
+       },
+       "example": {
+        "name": "Sanjeevani Demo Hospital",
+        "uhidPrefix": "SDH",
+        "consentNoticeVersion": "1",
+        "address": "Demo address, Bengaluru 560001",
+        "phone": "+91 80 0000 0000",
+        "emergencyPhone": "+91 80 0000 0001"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "hospital",
+         "consentNoticeVersion": "1",
+         "createdAt": "2026-12-25T11:24:18.216Z",
+         "facilities": [
+          "Emergency, day and night",
+          "Ambulance",
+          "Pharmacy",
+          "Parking"
+         ],
+         "hours": [
+          {
+           "weekday": 1,
+           "fromMinute": 540,
+           "toMinute": 1200
+          }
+         ],
+         "name": "Sanjeevani Demo Hospital",
+         "uhidPrefix": "SDH",
+         "updatedAt": "2026-12-25T11:24:20.789Z",
+         "address": "Demo address, Bengaluru 560001",
+         "emergencyPhone": "+91 80 0000 0001",
+         "phone": "+91 80 0000 0000"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change hospital settings",
+    "tags": [
+     "Hospital"
+    ],
+    "x-permission": "settings.manage",
+    "description": "Needs the right `settings.manage` (change hospital settings). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/server-logs": {
+   "get": {
+    "operationId": "getServerLogs",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "day",
+      "required": false,
+      "in": "query",
+      "description": "Indian date; default: the newest",
+      "schema": {
+       "maxLength": 200,
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+       "type": "string"
+      }
+     },
+     {
+      "name": "level",
+      "required": false,
+      "in": "query",
+      "description": "This level and more serious ones",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error"
+       ]
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "description": "Any text, such as a request number",
+      "schema": {
+       "maxLength": 100,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "on": true,
+         "days": [
+          "2026-12-25"
+         ],
+         "items": [
+          {
+           "id": "0",
+           "time": "2026-12-25T11:24:21.422Z",
+           "level": "info",
+           "area": "Request",
+           "message": "GET /api/v1/dashboard 200 26 ms",
+           "requestId": "8877ee52-1595-4ebb-b9b8-a394167e06d9",
+           "userId": "6b2e52624edd106af3e744d0",
+           "role": "SUPER_ADMIN",
+           "method": "GET",
+           "path": "/api/v1/dashboard",
+           "status": 200,
+           "ms": 26,
+           "ip": "127.0.0.1"
+          }
+         ],
+         "total": 64
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Log of this server, newest first",
+    "tags": [
+     "Hospital"
+    ],
+    "x-permission": "logs.read",
+    "description": "Needs the right `logs.read` (read the server log). After installation: super admin."
+   }
+  },
+  "/api/v1/dashboard": {
+   "get": {
+    "operationId": "getDashboard",
+    "parameters": [
+     {
+      "name": "from",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "from": "2026-11-30T18:30:00.000Z",
+         "to": "2026-12-25T11:24:21.400Z",
+         "patients": {
+          "total": 14,
+          "newToday": 3,
+          "inPeriod": 14
+         },
+         "days": [
+          {
+           "day": "2026-12-04",
+           "patients": 1
+          }
+         ],
+         "genders": [
+          {
+           "gender": "FEMALE",
+           "patients": 8
+          }
+         ],
+         "sources": [
+          {
+           "source": "FRONT_DESK",
+           "patients": 12
+          }
+         ],
+         "staff": 11,
+         "departments": 10,
+         "beds": {
+          "total": 24,
+          "available": 23,
+          "occupied": 0,
+          "cleaning": 1,
+          "maintenance": 0
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Key figures of the modules that exist; default: last 30 days",
+    "tags": [
+     "Hospital"
+    ],
+    "x-permission": "reports.read",
+    "description": "Needs the right `reports.read` (see dashboard and patient reports). After installation: super admin, hospital admin, accountant."
+   }
+  },
+  "/api/v1/departments": {
+   "get": {
+    "operationId": "getDepartments",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52624edd106af3e744d2",
+          "code": "CARD",
+          "name": "Cardiology",
+          "kind": "CLINICAL",
+          "floor": "First floor",
+          "hours": []
+         }
+        ]
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Open departments",
+    "tags": [
+     "Departments and wards"
+    ],
+    "description": "No login needed."
+   },
+   "post": {
+    "operationId": "postDepartments",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewDepartment"
+       },
+       "example": {
+        "code": "NEUR",
+        "name": "Neurology",
+        "kind": "CLINICAL",
+        "floor": "Second floor"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "code": "NEUR",
+         "name": "Neurology",
+         "kind": "CLINICAL",
+         "floor": "Second floor",
+         "rooms": [],
+         "hours": [],
+         "active": true,
+         "id": "6b2e52642fb226d026fa387c",
+         "createdAt": "2026-12-25T11:24:20.836Z",
+         "updatedAt": "2026-12-25T11:24:20.836Z"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a department",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/departments/all": {
+   "get": {
+    "operationId": "getDepartmentsAll",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52624edd106af3e744d2",
+          "code": "CARD",
+          "name": "Cardiology",
+          "kind": "CLINICAL",
+          "floor": "First floor",
+          "rooms": [],
+          "active": true,
+          "hours": [],
+          "createdAt": "2026-12-25T11:24:18.286Z",
+          "updatedAt": "2026-12-25T11:24:18.286Z",
+          "head": null,
+          "staff": 2
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "All departments, closed ones too, with head and size of the team",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/departments/{id}": {
+   "get": {
+    "operationId": "getDepartmentsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52642fb226d026fa387c",
+         "code": "NEUR",
+         "name": "Neurology",
+         "kind": "CLINICAL",
+         "floor": "Second floor",
+         "rooms": [],
+         "hours": [],
+         "active": true,
+         "createdAt": "2026-12-25T11:24:20.836Z",
+         "updatedAt": "2026-12-25T11:24:20.853Z",
+         "extension": "204",
+         "head": null,
+         "staff": [],
+         "services": [],
+         "wards": []
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "One department with its head, team, services and wards",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   },
+   "patch": {
+    "operationId": "patchDepartmentsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DepartmentChange"
+       },
+       "example": {
+        "extension": "204",
+        "active": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52642fb226d026fa387c",
+         "code": "NEUR",
+         "name": "Neurology",
+         "kind": "CLINICAL",
+         "floor": "Second floor",
+         "rooms": [],
+         "hours": [],
+         "active": true,
+         "createdAt": "2026-12-25T11:24:20.836Z",
+         "updatedAt": "2026-12-25T11:24:20.853Z",
+         "extension": "204"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change or close a department",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/departments/{id}/staff": {
+   "post": {
+    "operationId": "postDepartmentsIdStaff",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TeamMember"
+       },
+       "example": {
+        "userId": "$DOCTOR_ID"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Put a staff member into this department; it leaves the earlier one",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/departments/{id}/staff/{userId}": {
+   "delete": {
+    "operationId": "deleteDepartmentsIdStaffUserId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "userId",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Take a staff member out of this department. The login stays",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "departments.manage",
+    "description": "Needs the right `departments.manage` (change departments). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/wards": {
+   "get": {
+    "operationId": "getWards",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52624edd106af3e744ea",
+          "departmentId": "6b2e52624edd106af3e744d6",
+          "code": "ICU",
+          "name": "Intensive care",
+          "kind": "ICU",
+          "floor": "First floor",
+          "gender": "ANY",
+          "dailyRatePaise": 900000,
+          "active": true,
+          "createdAt": "2026-12-25T11:24:18.303Z",
+          "updatedAt": "2026-12-25T11:24:18.303Z",
+          "beds": [
+           {
+            "id": "6b2e52624edd106af3e744eb",
+            "number": "ICU-1",
+            "status": "AVAILABLE"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Wards with their beds",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "admissions.read",
+    "description": "Needs the right `admissions.read` (see admissions, wards and beds). After installation: super admin, hospital admin, doctor, receptionist, nurse, billing executive."
+   },
+   "post": {
+    "operationId": "postWards",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewWard"
+       },
+       "example": {
+        "code": "W9",
+        "name": "Day care ward",
+        "kind": "DAY_CARE",
+        "dailyRatePaise": 150000,
+        "floor": "Ground floor"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "code": "W9",
+         "name": "Day care ward",
+         "kind": "DAY_CARE",
+         "floor": "Ground floor",
+         "gender": "ANY",
+         "dailyRatePaise": 150000,
+         "active": true,
+         "id": "6b2e52642fb226d026fa3881",
+         "createdAt": "2026-12-25T11:24:20.951Z",
+         "updatedAt": "2026-12-25T11:24:20.951Z",
+         "beds": []
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a ward",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "beds.manage",
+    "description": "Needs the right `beds.manage` (set up wards and beds). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/wards/{id}": {
+   "patch": {
+    "operationId": "patchWardsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WardChange"
+       },
+       "example": {
+        "dailyRatePaise": 160000
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change or close a ward. A ward with patients cannot be closed",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "beds.manage",
+    "description": "Needs the right `beds.manage` (set up wards and beds). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/wards/{id}/beds": {
+   "post": {
+    "operationId": "postWardsIdBeds",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewBeds"
+       },
+       "example": {
+        "from": 901,
+        "count": 3
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52642fb226d026fa3883",
+          "number": "901",
+          "status": "AVAILABLE"
+         }
+        ]
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add beds with consecutive numbers",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "beds.manage",
+    "description": "Needs the right `beds.manage` (set up wards and beds). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/beds/{id}": {
+   "patch": {
+    "operationId": "patchBedsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BedChange"
+       },
+       "example": {
+        "status": "CLEANING"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Free, being cleaned or out of use. Not for a bed with a patient",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "beds.manage",
+    "description": "Needs the right `beds.manage` (set up wards and beds). After installation: super admin, hospital admin."
+   },
+   "delete": {
+    "operationId": "deleteBedsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Remove a bed that was entered by mistake. A bed that was ever used stays",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "beds.manage",
+    "description": "Needs the right `beds.manage` (set up wards and beds). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/services": {
+   "get": {
+    "operationId": "getServices",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "description": "Part of the name, or start of the code",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "name": "departmentId",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "maxLength": 200,
+       "pattern": "^[0-9a-f]{24}$",
+       "type": "string"
+      }
+     },
+     {
+      "name": "active",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52624edd106af3e744f7",
+           "code": "ECG",
+           "name": "ECG",
+           "departmentId": "6b2e52624edd106af3e744d2",
+           "kind": "PROCEDURE",
+           "pricePaise": 30000,
+           "gstBps": 0,
+           "note": "Example price",
+           "active": true,
+           "createdAt": "2026-12-25T11:24:18.312Z",
+           "updatedAt": "2026-12-25T11:24:18.312Z"
+          }
+         ],
+         "total": 2
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Services with prices",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "services.manage",
+    "description": "Needs the right `services.manage` (change services and prices). After installation: super admin, hospital admin."
+   },
+   "post": {
+    "operationId": "postServices",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewService"
+       },
+       "example": {
+        "code": "ECG-1",
+        "name": "ECG",
+        "kind": "PROCEDURE",
+        "pricePaise": 30000
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "code": "ECG-1",
+         "name": "ECG",
+         "kind": "PROCEDURE",
+         "pricePaise": 30000,
+         "gstBps": 0,
+         "active": true,
+         "id": "6b2e52652fb226d026fa388a",
+         "createdAt": "2026-12-25T11:24:21.078Z",
+         "updatedAt": "2026-12-25T11:24:21.078Z"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a service",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "services.manage",
+    "description": "Needs the right `services.manage` (change services and prices). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/services/{id}": {
+   "patch": {
+    "operationId": "patchServicesId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ServiceChange"
+       },
+       "example": {
+        "pricePaise": 35000
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change a service or its price. The audit log keeps the old price",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "services.manage",
+    "description": "Needs the right `services.manage` (change services and prices). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/holidays": {
+   "get": {
+    "operationId": "getHolidays",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52652fb226d026fa388d",
+          "day": "2027-08-15",
+          "name": "Independence Day",
+          "createdAt": "2026-12-25T11:24:21.135Z",
+          "updatedAt": "2026-12-25T11:24:21.135Z"
+         }
+        ]
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Holidays from the beginning of this year",
+    "tags": [
+     "Departments and wards"
+    ],
+    "description": "No login needed."
+   },
+   "post": {
+    "operationId": "postHolidays",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewHoliday"
+       },
+       "example": {
+        "day": "2027-08-15",
+        "name": "Independence Day"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "day": "2027-08-15",
+         "name": "Independence Day",
+         "id": "6b2e52652fb226d026fa388d",
+         "createdAt": "2026-12-25T11:24:21.135Z",
+         "updatedAt": "2026-12-25T11:24:21.135Z"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Add a holiday",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "settings.manage",
+    "description": "Needs the right `settings.manage` (change hospital settings). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/holidays/{id}": {
+   "delete": {
+    "operationId": "deleteHolidaysId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Remove a holiday",
+    "tags": [
+     "Departments and wards"
+    ],
+    "x-permission": "settings.manage",
+    "description": "Needs the right `settings.manage` (change hospital settings). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "operationId": "getNotifications",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "unread",
+      "required": false,
+      "in": "query",
+      "description": "Only those not read yet",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "true",
+        "false"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52652fb226d026fa3892",
+           "event": "ANNOUNCEMENT",
+           "title": "Fire drill",
+           "body": "Fire drill today at 4 pm.",
+           "createdAt": "2026-12-25T11:24:21.340Z",
+           "read": false
+          }
+         ],
+         "total": 2,
+         "unread": 2
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My notifications, newest first. For staff and patients",
+    "tags": [
+     "Notifications"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/notifications/read": {
+   "post": {
+    "operationId": "postNotificationsRead",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReadIds"
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Mark mine as read",
+    "tags": [
+     "Notifications"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/messages": {
+   "get": {
+    "operationId": "getMessages",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "channel",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "EMAIL",
+        "SMS",
+        "WHATSAPP"
+       ]
+      }
+     },
+     {
+      "name": "status",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "QUEUED",
+        "SENDING",
+        "SENT",
+        "DELIVERED",
+        "READ",
+        "FAILED",
+        "SKIPPED"
+       ]
+      }
+     },
+     {
+      "name": "event",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "LOGIN_CODE",
+        "PATIENT_REGISTERED",
+        "PATIENT_CONTACT_CHANGED",
+        "PATIENT_APP_CONNECTED",
+        "STAFF_CREATED",
+        "STAFF_SECURITY",
+        "CARE_TEAM_ADDED",
+        "EMERGENCY_ACCESS",
+        "ANNOUNCEMENT"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52642fb226d026fa387a",
+           "event": "PATIENT_REGISTERED",
+           "channel": "SMS",
+           "to": "+9198...5678",
+           "title": "Your patient number",
+           "body": "Dear Anu Bose, you are registered at Sanjeevani Demo Hospital. Your patient number (UHID) is SDH26-000014. Please have it ready at every visit.",
+           "status": "QUEUED",
+           "attempts": 0,
+           "sendAfter": "2026-12-25T11:24:20.735Z",
+           "createdAt": "2026-12-25T11:24:20.735Z"
+          }
+         ],
+         "total": 4
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "What was sent by email, SMS and WhatsApp",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/messages/{id}/retry": {
+   "post": {
+    "operationId": "postMessagesIdRetry",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Try a failed message again",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/messages/setup": {
+   "get": {
+    "operationId": "getMessagesSetup",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "testSystem": true,
+         "onlyTo": 0,
+         "quietHours": "21-9",
+         "channels": [
+          {
+           "channel": "EMAIL",
+           "provider": "console",
+           "sent": 0,
+           "waiting": 3,
+           "failed": 0,
+           "skipped": 0
+          }
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Which providers are connected, and how the last 24 hours went. Keys are never shown",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/messages/test": {
+   "post": {
+    "operationId": "postMessagesTest",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TestMessage"
+       },
+       "example": {
+        "channel": "EMAIL",
+        "to": "you@example.com"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "sent": true,
+         "provider": "console",
+         "providerId": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Send a test message now",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/messages/templates": {
+   "get": {
+    "operationId": "getMessagesTemplates",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "LOGIN_CODE",
+          "name": "Login code for the patient app",
+          "audience": "Patient",
+          "possible": [
+           "SMS"
+          ],
+          "fixed": true,
+          "vars": [
+           "code",
+           "hospital",
+           "phone"
+          ],
+          "channels": [
+           "SMS"
+          ],
+          "title": "Login code",
+          "text": "{{code}} is your login code for {{hospital}}. It works for 5 minutes. Do not share it with anyone.",
+          "original": {
+           "title": "Login code",
+           "text": "{{code}} is your login code for {{hospital}}. It works for 5 minutes. Do not share it with anyone.",
+           "channels": [
+            "SMS"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "The automatic messages with their texts and channels",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/messages/templates/{code}": {
+   "put": {
+    "operationId": "putMessagesTemplatesCode",
+    "parameters": [
+     {
+      "name": "code",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TemplateChange"
+       },
+       "example": {
+        "channels": [
+         "SMS",
+         "EMAIL"
+        ],
+        "title": "Your patient number",
+        "text": "Dear {{name}}, you are registered at {{hospital}}. Your patient number (UHID) is {{uhid}}.",
+        "smsTemplateId": "",
+        "whatsappTemplate": ""
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change text, channels and the approved templates of one message",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.manage",
+    "description": "Needs the right `notifications.manage` (set up automatic messages and see what was sent). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/announcements/preview": {
+   "post": {
+    "operationId": "postAnnouncementsPreview",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Audience"
+       },
+       "example": {
+        "audience": "STAFF",
+        "roles": [
+         "DOCTOR",
+         "NURSE"
+        ],
+        "channels": [
+         "IN_APP",
+         "EMAIL"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "people": 3,
+         "channels": [
+          {
+           "channel": "IN_APP",
+           "messages": 3
+          }
+         ],
+         "waitsUntil": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "How many people an announcement would reach. Sends nothing",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.send",
+    "description": "Needs the right `notifications.send` (send announcements). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/announcements": {
+   "post": {
+    "operationId": "postAnnouncements",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Announcement"
+       },
+       "example": {
+        "audience": "STAFF",
+        "roles": [
+         "DOCTOR",
+         "NURSE"
+        ],
+        "channels": [
+         "IN_APP"
+        ],
+        "title": "Fire drill",
+        "message": "Fire drill today at 4 pm.",
+        "key": "fire-drill-2026-12",
+        "checked": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "people": 3,
+         "messages": 3,
+         "waitsUntil": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Send an announcement to staff, or to patients who agreed to health messages",
+    "tags": [
+     "Messages"
+    ],
+    "x-permission": "notifications.send",
+    "description": "Needs the right `notifications.send` (send announcements). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/auth/staff/login": {
+   "post": {
+    "operationId": "postAuthStaffLogin",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaffLogin"
+       },
+       "example": {
+        "email": "owner@test.local",
+        "password": "test-owner-password"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
+         "refreshToken": "6b2e52642fb226d026fa3855...",
+         "expiresInSeconds": 900,
+         "user": {
+          "id": "6b2e52624edd106af3e744d0",
+          "role": "SUPER_ADMIN",
+          "name": "Hospital owner",
+          "email": "owner@test.local",
+          "mobile": null
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "423": {
+      "description": "Locked after too many wrong tries",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Staff login. Answers with tokens, or with mfa CODE or SETUP and an mfaToken",
+    "tags": [
+     "Login"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/auth/staff/mfa": {
+   "post": {
+    "operationId": "postAuthStaffMfa",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MfaCode"
+       },
+       "example": {
+        "mfaToken": "$MFA_TOKEN",
+        "code": "$CODE"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
+         "refreshToken": "6b2e52642fb226d026fa385e...",
+         "expiresInSeconds": 900,
+         "user": {
+          "id": "6b2e52624edd106af3e744d0",
+          "role": "SUPER_ADMIN",
+          "name": "Hospital owner",
+          "email": "owner@test.local",
+          "mobile": null
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "423": {
+      "description": "Locked after too many wrong tries",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Second step. During SETUP it also turns two-step login on and returns recovery codes",
+    "tags": [
+     "Login"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/auth/patient/code": {
+   "post": {
+    "operationId": "postAuthPatientCode",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CodeRequest"
+       },
+       "example": {
+        "mobile": "+919812345678"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "sent": true,
+         "expiresInSeconds": 300
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Send a login code to a patient's mobile",
+    "tags": [
+     "Login"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/auth/patient/login": {
+   "post": {
+    "operationId": "postAuthPatientLogin",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CodeCheck"
+       },
+       "example": {
+        "mobile": "+919812345678",
+        "code": "123456"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
+         "refreshToken": "6b2e52642fb226d026fa3862...",
+         "expiresInSeconds": 900,
+         "user": {
+          "id": "6b2e526470ae944ae25562a8",
+          "role": "PATIENT",
+          "name": null,
+          "email": null,
+          "mobile": "+919812345678"
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "Patient login with the code",
+    "tags": [
+     "Login"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/auth/refresh": {
+   "post": {
+    "operationId": "postAuthRefresh",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefreshRequest"
+       },
+       "example": {
+        "refreshToken": "$REFRESH"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
+         "refreshToken": "6b2e52642fb226d026fa3859...",
+         "expiresInSeconds": 900,
+         "user": {
+          "id": "6b2e52624edd106af3e744fe",
+          "role": "RECEPTIONIST",
+          "name": "Pooja Nair",
+          "email": "reception@test.local",
+          "mobile": null
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "summary": "New tokens for a refresh token",
+    "tags": [
+     "Login"
+    ],
+    "description": "No login needed."
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "operationId": "postAuthLogout",
+    "parameters": [],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "End this login",
+    "tags": [
+     "Login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me": {
+   "get": {
+    "operationId": "getMe",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52624edd106af3e744fe",
+         "role": "RECEPTIONIST",
+         "name": "Pooja Nair",
+         "email": "reception@test.local",
+         "mobile": null,
+         "permissions": [
+          "patients.read",
+          "patients.write",
+          "careteam.manage",
+          "appointments.read"
+         ],
+         "mfa": false,
+         "mfaRequired": false
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Who I am and what I may do",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me/sessions": {
+   "get": {
+    "operationId": "getMeSessions",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52642fb226d026fa3859",
+          "device": "curl/8.5.0",
+          "ip": "127.0.0.1",
+          "lastUsedAt": "2026-12-25T11:24:20.310Z",
+          "createdAt": "2026-12-25T11:24:20.136Z",
+          "current": true
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Where I am logged in",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me/sessions/{id}": {
+   "delete": {
+    "operationId": "deleteMeSessionsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "End one of my logins",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me/password": {
+   "post": {
+    "operationId": "postMePassword",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordChange"
+       },
+       "example": {
+        "current": "test-staff-password",
+        "next": "my new long password"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change my password; my other logins end",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me/mfa/start": {
+   "post": {
+    "operationId": "postMeMfaStart",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "secret": "KOR5RFNOVVZZU4RL37TYJHPBFX4USWJL",
+         "uri": "otpauth://totp/Hospital%..."
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Begin two-step login; works after mfa/confirm",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/me/mfa/confirm": {
+   "post": {
+    "operationId": "postMeMfaConfirm",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Code"
+       },
+       "example": {
+        "code": "$CODE"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "recoveryCodes": [
+          "1aaf5fda4e",
+          "1257ac3566",
+          "a8e0c37371",
+          "9826ef6e5c"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Turn two-step login on; returns recovery codes once",
+    "tags": [
+     "My login"
+    ],
+    "description": "For every login."
+   }
+  },
+  "/api/v1/patients": {
+   "get": {
+    "operationId": "getPatients",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "description": "Start of UHID, mobile number or any part of the name",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "name": "gender",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "FEMALE",
+        "MALE",
+        "OTHER"
+       ]
+      }
+     },
+     {
+      "name": "status",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ACTIVE",
+        "INACTIVE",
+        "DECEASED"
+       ]
+      }
+     },
+     {
+      "name": "from",
+      "required": false,
+      "in": "query",
+      "description": "Registered from",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52642fb226d026fa3864",
+           "uhid": "SDH26-000013",
+           "name": "Sunita Bose",
+           "gender": "FEMALE",
+           "dateOfBirth": "1988-04-12T00:00:00.000Z",
+           "dobEstimated": false,
+           "mobile": "+919812345678",
+           "address": {
+            "city": "Bengaluru"
+           },
+           "status": "ACTIVE",
+           "createdAt": "2026-12-25T11:24:20.389Z"
+          }
+         ],
+         "total": 1
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Find patients",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.read",
+    "description": "Needs the right `patients.read` (find patients and see their personal details). After installation: super admin, hospital admin, doctor, receptionist, nurse, pharmacist, lab technician, billing executive."
+   },
+   "post": {
+    "operationId": "postPatients",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPatient"
+       },
+       "example": {
+        "name": "Sunita Bose",
+        "gender": "FEMALE",
+        "dateOfBirth": "1988-04-12",
+        "mobile": "+919812345678",
+        "email": "sunita@example.com",
+        "address": {
+         "line": "12 Example Street",
+         "city": "Bengaluru",
+         "state": "Karnataka",
+         "pincode": "560001"
+        },
+        "emergencyContact": {
+         "name": "Anil Bose",
+         "relation": "Husband",
+         "mobile": "+919812345679"
+        },
+        "consent": true,
+        "consentMethod": "SIGNED_FORM"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "uhid": "SDH26-000013",
+         "name": "Sunita Bose",
+         "gender": "FEMALE",
+         "dateOfBirth": "1988-04-12T00:00:00.000Z",
+         "dobEstimated": false,
+         "mobile": "+919812345678",
+         "email": "sunita@example.com",
+         "address": {
+          "line": "12 Example Street",
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "pincode": "560001"
+         },
+         "emergencyContact": {
+          "name": "Anil Bose",
+          "relation": "Husband",
+          "mobile": "+919812345679"
+         },
+         "careTeam": [],
+         "status": "ACTIVE",
+         "registeredBy": "6b2e52624edd106af3e744fe",
+         "source": "FRONT_DESK",
+         "id": "6b2e52642fb226d026fa3864",
+         "createdAt": "2026-12-25T11:24:20.389Z",
+         "updatedAt": "2026-12-25T11:24:20.389Z",
+         "version": 0,
+         "abhaLast4": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Register a patient and assign the UHID. 409 with similar patients unless confirmNew is set",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.write",
+    "description": "Needs the right `patients.write` (register patients and change personal details). After installation: super admin, hospital admin, receptionist."
+   }
+  },
+  "/api/v1/patients/{id}": {
+   "get": {
+    "operationId": "getPatientsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52642fb226d026fa3864",
+         "uhid": "SDH26-000013",
+         "name": "Sunita Bose",
+         "gender": "FEMALE",
+         "dateOfBirth": "1988-04-12T00:00:00.000Z",
+         "dobEstimated": false,
+         "mobile": "+919812345678",
+         "email": "sunita@example.com",
+         "address": {
+          "line": "12 Example Street",
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "pincode": "560001"
+         },
+         "emergencyContact": {
+          "name": "Anil Bose",
+          "relation": "Husband",
+          "mobile": "+919812345679"
+         },
+         "careTeam": [],
+         "status": "ACTIVE",
+         "registeredBy": "6b2e52624edd106af3e744fe",
+         "source": "FRONT_DESK",
+         "createdAt": "2026-12-25T11:24:20.389Z",
+         "updatedAt": "2026-12-25T11:24:20.389Z",
+         "version": 0,
+         "abhaLast4": null,
+         "consents": [
+          {
+           "id": "6b2e52642fb226d026fa3865",
+           "patientId": "6b2e52642fb226d026fa3864",
+           "purpose": "TREATMENT",
+           "given": true,
+           "noticeVersion": "1",
+           "method": "SIGNED_FORM",
+           "givenBy": "Sunita Bose",
+           "recordedBy": "6b2e52624edd106af3e744fe",
+           "createdAt": "2026-12-25T11:24:20.391Z"
+          }
+         ],
+         "mayOpenMedical": false
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Personal details, consent and care team. Opening is recorded",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.read",
+    "description": "Needs the right `patients.read` (find patients and see their personal details). After installation: super admin, hospital admin, doctor, receptionist, nurse, pharmacist, lab technician, billing executive."
+   },
+   "patch": {
+    "operationId": "patchPatientsId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PatientChange"
+       },
+       "example": {
+        "version": 0,
+        "mobile": "+919812345678",
+        "email": "sunita.bose@example.com"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52642fb226d026fa3864",
+         "uhid": "SDH26-000013",
+         "name": "Sunita Bose",
+         "gender": "FEMALE",
+         "dateOfBirth": "1988-04-12T00:00:00.000Z",
+         "dobEstimated": false,
+         "mobile": "+919812345678",
+         "email": "sunita.bose@example.com",
+         "address": {
+          "line": "12 Example Street",
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "pincode": "560001"
+         },
+         "emergencyContact": {
+          "name": "Anil Bose",
+          "relation": "Husband",
+          "mobile": "+919812345679"
+         },
+         "careTeam": [],
+         "status": "ACTIVE",
+         "registeredBy": "6b2e52624edd106af3e744fe",
+         "source": "FRONT_DESK",
+         "createdAt": "2026-12-25T11:24:20.389Z",
+         "updatedAt": "2026-12-25T11:24:20.467Z",
+         "version": 1,
+         "abhaLast4": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change personal details; every change is kept in the audit log",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.write",
+    "description": "Needs the right `patients.write` (register patients and change personal details). After installation: super admin, hospital admin, receptionist."
+   }
+  },
+  "/api/v1/patients/{id}/status": {
+   "post": {
+    "operationId": "postPatientsIdStatus",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StatusChange"
+       },
+       "example": {
+        "status": "ACTIVE",
+        "reason": "Checked at the front desk"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Deactivate or restore. Patient records are never deleted here: the law asks to keep them",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.status",
+    "description": "Needs the right `patients.status` (deactivate or restore a patient record). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/patients/{id}/care-team": {
+   "put": {
+    "operationId": "putPatientsIdCareTeam",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CareTeam"
+       },
+       "example": {
+        "userIds": [
+         "$DOCTOR_ID"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Doctors and nurses who may open the medical part",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "careteam.manage",
+    "description": "Needs the right `careteam.manage` (choose the care team of a patient). After installation: super admin, hospital admin, receptionist."
+   }
+  },
+  "/api/v1/patients/{id}/consents": {
+   "post": {
+    "operationId": "postPatientsIdConsents",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewConsent"
+       },
+       "example": {
+        "purpose": "HEALTH_MESSAGES",
+        "given": true,
+        "method": "SIGNED_FORM",
+        "givenBy": "Sunita Bose"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "patientId": "6b2e52642fb226d026fa3864",
+         "purpose": "HEALTH_MESSAGES",
+         "given": true,
+         "noticeVersion": "1",
+         "method": "SIGNED_FORM",
+         "givenBy": "Sunita Bose",
+         "recordedBy": "6b2e52624edd106af3e744fe",
+         "id": "6b2e52642fb226d026fa386e",
+         "createdAt": "2026-12-25T11:24:20.573Z"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Record that consent was given or withdrawn",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "patients.write",
+    "description": "Needs the right `patients.write` (register patients and change personal details). After installation: super admin, hospital admin, receptionist."
+   }
+  },
+  "/api/v1/patients/{id}/medical": {
+   "get": {
+    "operationId": "getPatientsIdMedical",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "reason",
+      "required": false,
+      "in": "query",
+      "description": "Only for an emergency, if you are not in the care team. It is recorded",
+      "schema": {
+       "minLength": 5,
+       "maxLength": 300,
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "current": {
+          "id": "6b2e52642fb226d026fa3870",
+          "patientId": "6b2e52642fb226d026fa3864",
+          "version": 1,
+          "bloodGroup": "O+",
+          "allergies": [
+           {
+            "substance": "Penicillin",
+            "reaction": "Rash",
+            "severity": "SEVERE"
+           }
+          ],
+          "conditions": [
+           {
+            "name": "Asthma",
+            "since": "2015"
+           }
+          ],
+          "currentMedicines": [
+           "Example inhaler, when needed"
+          ],
+          "notes": "",
+          "authorId": "6b2e52624edd106af3e744fc",
+          "createdAt": "2026-12-25T11:24:20.596Z",
+          "author": "Dr Arjun Iyer"
+         },
+         "earlier": []
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Blood group, allergies, conditions. Care team, or an emergency with a reason",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "clinical.read",
+    "description": "Needs the right `clinical.read` (open the medical part of a patient record). After installation: super admin, doctor, nurse."
+   },
+   "put": {
+    "operationId": "putPatientsIdMedical",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Summary"
+       },
+       "example": {
+        "version": 0,
+        "bloodGroup": "O+",
+        "allergies": [
+         {
+          "substance": "Penicillin",
+          "reaction": "Rash",
+          "severity": "SEVERE"
+         }
+        ],
+        "conditions": [
+         {
+          "name": "Asthma",
+          "since": "2015"
+         }
+        ],
+        "currentMedicines": [
+         "Example inhaler, when needed"
+        ],
+        "notes": ""
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "patientId": "6b2e52642fb226d026fa3864",
+         "version": 1,
+         "bloodGroup": "O+",
+         "allergies": [
+          {
+           "substance": "Penicillin",
+           "reaction": "Rash",
+           "severity": "SEVERE"
+          }
+         ],
+         "conditions": [
+          {
+           "name": "Asthma",
+           "since": "2015"
+          }
+         ],
+         "currentMedicines": [
+          "Example inhaler, when needed"
+         ],
+         "notes": "",
+         "authorId": "6b2e52624edd106af3e744fc",
+         "id": "6b2e52642fb226d026fa3870",
+         "createdAt": "2026-12-25T11:24:20.596Z",
+         "author": "Dr Arjun Iyer"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Save a new version; earlier ones stay readable",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "clinical.write",
+    "description": "Needs the right `clinical.write` (write medical notes, allergies and conditions). After installation: super admin, doctor."
+   }
+  },
+  "/api/v1/patients/{id}/access-log": {
+   "get": {
+    "operationId": "getPatientsIdAccessLog",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52642fb226d026fa3873",
+           "actorId": "6b2e52624edd106af3e744d0",
+           "actorRole": "SUPER_ADMIN",
+           "action": "patient.status",
+           "patientId": "6b2e52642fb226d026fa3864",
+           "data": {
+            "status": "ACTIVE",
+            "reason": "Checked at the front desk"
+           },
+           "ip": "127.0.0.1",
+           "createdAt": "2026-12-25T11:24:20.647Z",
+           "actor": "Hospital owner"
+          }
+         ],
+         "total": 8
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Who opened or changed this record",
+    "tags": [
+     "Patients"
+    ],
+    "x-permission": "audit.read",
+    "description": "Needs the right `audit.read` (read the audit log). After installation: super admin, hospital admin."
+   }
+  },
+  "/api/v1/my/patients": {
+   "get": {
+    "operationId": "getMyPatients",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52642fb226d026fa3864",
+          "uhid": "SDH26-000013",
+          "name": "Sunita Bose",
+          "gender": "FEMALE",
+          "dateOfBirth": "1988-04-12T00:00:00.000Z",
+          "dobEstimated": false,
+          "mobile": "+919812345678",
+          "email": "sunita.bose@example.com",
+          "address": {
+           "line": "12 Example Street",
+           "city": "Bengaluru",
+           "state": "Karnataka",
+           "pincode": "560001"
+          },
+          "emergencyContact": {
+           "name": "Anil Bose",
+           "relation": "Husband",
+           "mobile": "+919812345679"
+          },
+          "status": "ACTIVE",
+          "createdAt": "2026-12-25T11:24:20.389Z",
+          "updatedAt": "2026-12-25T11:24:20.694Z",
+          "accountId": "6b2e526470ae944ae25562a8",
+          "relation": "Self",
+          "version": 2,
+          "abhaLast4": null
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "My profile and those of my family",
+    "tags": [
+     "Patient app"
+    ],
+    "x-permission": "PATIENT",
+    "description": "Only for patients."
+   },
+   "post": {
+    "operationId": "postMyPatients",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OwnPatient"
+       },
+       "example": {
+        "name": "Anu Bose",
+        "gender": "FEMALE",
+        "dateOfBirth": "2018-06-01",
+        "relation": "Daughter",
+        "consent": true
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "uhid": "SDH26-000014",
+         "name": "Anu Bose",
+         "gender": "FEMALE",
+         "dateOfBirth": "2018-06-01T00:00:00.000Z",
+         "dobEstimated": false,
+         "mobile": "+919812345678",
+         "accountId": "6b2e526470ae944ae25562a8",
+         "relation": "Daughter",
+         "careTeam": [],
+         "status": "ACTIVE",
+         "registeredBy": "6b2e526470ae944ae25562a8",
+         "source": "APP",
+         "id": "6b2e52642fb226d026fa3877",
+         "createdAt": "2026-12-25T11:24:20.729Z",
+         "updatedAt": "2026-12-25T11:24:20.729Z",
+         "version": 0,
+         "abhaLast4": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Register myself or a family member",
+    "tags": [
+     "Patient app"
+    ],
+    "x-permission": "PATIENT",
+    "description": "Only for patients."
+   }
+  },
+  "/api/v1/my/patients/claim": {
+   "post": {
+    "operationId": "postMyPatientsClaim",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Claim"
+       },
+       "example": {
+        "uhid": "$UHID",
+        "dateOfBirth": "1988-04-12",
+        "relation": "Self"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52642fb226d026fa3864",
+         "uhid": "SDH26-000013",
+         "name": "Sunita Bose",
+         "gender": "FEMALE",
+         "dateOfBirth": "1988-04-12T00:00:00.000Z",
+         "dobEstimated": false,
+         "mobile": "+919812345678",
+         "email": "sunita.bose@example.com",
+         "address": {
+          "line": "12 Example Street",
+          "city": "Bengaluru",
+          "state": "Karnataka",
+          "pincode": "560001"
+         },
+         "emergencyContact": {
+          "name": "Anil Bose",
+          "relation": "Husband",
+          "mobile": "+919812345679"
+         },
+         "careTeam": [
+          "6b2e52624edd106af3e744fc"
+         ],
+         "status": "ACTIVE",
+         "registeredBy": "6b2e52624edd106af3e744fe",
+         "source": "FRONT_DESK",
+         "createdAt": "2026-12-25T11:24:20.389Z",
+         "updatedAt": "2026-12-25T11:24:20.694Z",
+         "statusReason": "Checked at the front desk",
+         "accountId": "6b2e526470ae944ae25562a8",
+         "relation": "Self",
+         "version": 2,
+         "abhaLast4": null
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Connect a record made at the front desk: UHID, date of birth and the same mobile number must match",
+    "tags": [
+     "Patient app"
+    ],
+    "x-permission": "PATIENT",
+    "description": "Only for patients."
+   }
+  },
+  "/api/v1/staff": {
+   "get": {
+    "operationId": "getStaff",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "name": "role",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "SUPER_ADMIN",
+        "HOSPITAL_ADMIN",
+        "DOCTOR",
+        "RECEPTIONIST",
+        "NURSE",
+        "PHARMACIST",
+        "LAB_TECHNICIAN",
+        "BILLING_EXECUTIVE",
+        "ACCOUNTANT",
+        "HR_MANAGER"
+       ]
+      }
+     },
+     {
+      "name": "status",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "ACTIVE",
+        "SUSPENDED"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52624edd106af3e744ff",
+           "role": "NURSE",
+           "status": "ACTIVE",
+           "name": "Mary Thomas",
+           "email": "nurse@test.local",
+           "departmentId": "6b2e52624edd106af3e744d2",
+           "createdAt": "2026-12-25T11:24:18.513Z",
+           "mfaOn": false
+          }
+         ],
+         "total": 2
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Staff logins",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "staff.read",
+    "description": "Needs the right `staff.read` (see staff). After installation: super admin, hospital admin, hr manager."
+   },
+   "post": {
+    "operationId": "postStaff",
+    "parameters": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewStaff"
+       },
+       "example": {
+        "name": "Ritu Das",
+        "email": "ritu@example.com",
+        "role": "NURSE",
+        "password": "a first long password",
+        "departmentId": "$DEPARTMENT",
+        "mobile": "+919812345670"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "id": "6b2e52652fb226d026fa3896",
+         "name": "Ritu Das",
+         "email": "ritu@example.com",
+         "role": "NURSE",
+         "status": "ACTIVE"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Create a staff login",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "staff.manage",
+    "description": "Needs the right `staff.manage` (create and change staff logins). After installation: super admin, hospital admin, hr manager."
+   }
+  },
+  "/api/v1/staff/clinical": {
+   "get": {
+    "operationId": "getStaffClinical",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": [
+         {
+          "id": "6b2e52624edd106af3e744fc",
+          "role": "DOCTOR",
+          "name": "Dr Arjun Iyer"
+         }
+        ]
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Active doctors and nurses, names only",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "careteam.manage",
+    "description": "Needs the right `careteam.manage` (choose the care team of a patient). After installation: super admin, hospital admin, receptionist."
+   }
+  },
+  "/api/v1/staff/{id}": {
+   "patch": {
+    "operationId": "patchStaffId",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StaffChange"
+       },
+       "example": {
+        "status": "ACTIVE",
+        "name": "Ritu Das"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Change role, department or status. Suspending ends all logins at once",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "staff.manage",
+    "description": "Needs the right `staff.manage` (create and change staff logins). After installation: super admin, hospital admin, hr manager."
+   }
+  },
+  "/api/v1/staff/{id}/password": {
+   "post": {
+    "operationId": "postStaffIdPassword",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPassword"
+       },
+       "example": {
+        "password": "another long password"
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "New password after a lost one; ends all logins. Two-step login stays on",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "staff.manage",
+    "description": "Needs the right `staff.manage` (create and change staff logins). After installation: super admin, hospital admin, hr manager."
+   }
+  },
+  "/api/v1/staff/{id}/mfa-reset": {
+   "post": {
+    "operationId": "postStaffIdMfaReset",
+    "parameters": [
+     {
+      "name": "id",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Turn two-step login off after a lost phone; ends all logins",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "staff.manage",
+    "description": "Needs the right `staff.manage` (create and change staff logins). After installation: super admin, hospital admin, hr manager."
+   }
+  },
+  "/api/v1/roles": {
+   "get": {
+    "operationId": "getRoles",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "roles": [
+          {
+           "id": "SUPER_ADMIN",
+           "createdAt": "2026-12-25T11:24:18.194Z",
+           "name": "Super admin",
+           "permissions": [
+            "patients.read",
+            "patients.write",
+            "patients.status",
+            "clinical.read"
+           ],
+           "system": true,
+           "updatedAt": "2026-12-25T11:24:19.588Z"
+          }
+         ],
+         "permissions": [
+          {
+           "id": "patients.read",
+           "createdAt": "2026-12-25T11:24:18.119Z",
+           "description": "Find patients and see their personal details",
+           "module": "Patients",
+           "updatedAt": "2026-12-25T11:24:19.494Z"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Roles and all permissions",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "roles.manage",
+    "description": "Needs the right `roles.manage` (change what each role may do). After installation: super admin."
+   }
+  },
+  "/api/v1/roles/{code}": {
+   "put": {
+    "operationId": "putRolesCode",
+    "parameters": [
+     {
+      "name": "code",
+      "required": true,
+      "in": "path",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoleChange"
+       },
+       "example": {
+        "permissions": [
+         "patients.read",
+         "lab.read",
+         "lab.write"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "204": {
+      "description": "Done, no content"
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Does not exist",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Already exists, or somebody else changed it first",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Choose what a role may do; works at once",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "roles.manage",
+    "description": "Needs the right `roles.manage` (change what each role may do). After installation: super admin."
+   }
+  },
+  "/api/v1/audit-logs": {
+   "get": {
+    "operationId": "getAuditLogs",
+    "parameters": [
+     {
+      "name": "limit",
+      "required": false,
+      "in": "query",
+      "description": "How many; default 20",
+      "schema": {
+       "minimum": 1,
+       "maximum": 100,
+       "example": 20,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "offset",
+      "required": false,
+      "in": "query",
+      "description": "How many to leave out from the start; default 0",
+      "schema": {
+       "minimum": 0,
+       "maximum": 100000,
+       "example": 0,
+       "type": "integer"
+      }
+     },
+     {
+      "name": "action",
+      "required": false,
+      "in": "query",
+      "description": "Start of the action, such as patient.",
+      "schema": {
+       "maxLength": 200,
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "required": false,
+      "in": "query",
+      "schema": {
+       "format": "date-time",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "example": {
+         "items": [
+          {
+           "id": "6b2e52642fb226d026fa3879",
+           "actorId": "6b2e526470ae944ae25562a8",
+           "actorRole": "PATIENT",
+           "action": "patient.register",
+           "patientId": "6b2e52642fb226d026fa3877",
+           "data": {
+            "uhid": "SDH26-000014",
+            "source": "APP"
+           },
+           "ip": "127.0.0.1",
+           "createdAt": "2026-12-25T11:24:20.732Z",
+           "actor": "+919812345678",
+           "uhid": "SDH26-000014"
+          }
+         ],
+         "total": 8
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "A field is missing or wrong",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Not logged in, or the token has expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Your role does not allow this",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Too many requests",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "summary": "Who did what",
+    "tags": [
+     "Staff and roles"
+    ],
+    "x-permission": "audit.read",
+    "description": "Needs the right `audit.read` (read the audit log). After installation: super admin, hospital admin."
+   }
+  }
+ },
+ "info": {
+  "title": "Hospital API",
+  "description": "**How to try a request:** open \"Staff login\", press \"Try it out\", enter email and password and execute. Copy the `accessToken` from the answer, press \"Authorize\" above and paste it.\n\nMoney is in paise (₹1 = 100). Times are ISO 8601 in UTC. Every answer has an `X-Request-Id`; with it, the server log shows what happened.",
+  "version": "1",
+  "contact": {}
+ },
+ "tags": [
+  {
+   "name": "Login",
+   "description": "Staff log in with a password, patients with a code by SMS. Answers hold an access token for all other requests and a refresh token for new ones."
+  },
+  {
+   "name": "My login",
+   "description": "For everybody who is logged in."
+  },
+  {
+   "name": "Hospital",
+   "description": "Name, settings, key figures and the server log."
+  },
+  {
+   "name": "Departments and wards",
+   "description": "Departments, wards, beds, services with prices, and holidays."
+  },
+  {
+   "name": "Notifications",
+   "description": "What the bell shows, for staff and patients."
+  },
+  {
+   "name": "Messages",
+   "description": "Email, SMS and WhatsApp: automatic messages, announcements and what became of them."
+  },
+  {
+   "name": "Patients",
+   "description": "For staff. Opening a record is recorded."
+  },
+  {
+   "name": "Patient app",
+   "description": "For patients: only their own profiles."
+  },
+  {
+   "name": "Staff and roles",
+   "description": "Logins, rights and the audit log."
+  }
+ ],
+ "servers": [],
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "scheme": "bearer",
+    "bearerFormat": "JWT",
+    "type": "http"
+   }
+  },
+  "schemas": {
+   "OpenHours": {
+    "type": "object",
+    "properties": {
+     "weekday": {
+      "type": "integer",
+      "description": "0 is Sunday",
+      "minimum": 0,
+      "maximum": 6
+     },
+     "fromMinute": {
+      "type": "integer",
+      "description": "Minutes since midnight: 540 is 9:00",
+      "minimum": 0,
+      "maximum": 1439
+     },
+     "toMinute": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+     }
+    },
+    "required": [
+     "weekday",
+     "fromMinute",
+     "toMinute"
+    ]
+   },
+   "SettingsChange": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120
+     },
+     "legalName": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "address": {
+      "type": "string",
+      "maxLength": 500
+     },
+     "phone": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "emergencyPhone": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "gstin": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^$|^\\d{2}[A-Z]{5}\\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]$"
+     },
+     "registrationNumber": {
+      "type": "string",
+      "maxLength": 60
+     },
+     "uhidPrefix": {
+      "type": "string",
+      "description": "For new UHIDs; existing ones stay",
+      "maxLength": 200,
+      "pattern": "^[A-Z]{2,5}$"
+     },
+     "consentNoticeVersion": {
+      "type": "string",
+      "description": "Change it whenever the text of the privacy notice changes",
+      "maxLength": 40
+     },
+     "website": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^$|^https?:\\/\\/\\S+$"
+     },
+     "about": {
+      "type": "string",
+      "maxLength": 2000
+     },
+     "facilities": {
+      "description": "Such as Ambulance, Parking, Blood bank",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hours": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OpenHours"
+      }
+     }
+    },
+    "required": [
+     "name",
+     "uhidPrefix",
+     "consentNoticeVersion"
+    ]
+   },
+   "NewDepartment": {
+    "type": "object",
+    "properties": {
+     "description": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "floor": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "extension": {
+      "type": "string",
+      "maxLength": 10
+     },
+     "phone": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "headId": {
+      "type": "string",
+      "description": "Staff id of the head of department. Empty text: nobody",
+      "maxLength": 200,
+      "pattern": "^$|^[0-9a-f]{24}$"
+     },
+     "rooms": {
+      "description": "Consulting or treatment rooms",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hours": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OpenHours"
+      }
+     },
+     "code": {
+      "type": "string",
+      "example": "CARD",
+      "maxLength": 200,
+      "pattern": "^[A-Z]{2,6}$"
+     },
+     "name": {
+      "type": "string",
+      "example": "Cardiology",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "CLINICAL",
+       "DIAGNOSTIC",
+       "SUPPORT"
+      ]
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "kind"
+    ]
+   },
+   "DepartmentChange": {
+    "type": "object",
+    "properties": {
+     "description": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "floor": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "extension": {
+      "type": "string",
+      "maxLength": 10
+     },
+     "phone": {
+      "type": "string",
+      "maxLength": 20
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^$|^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "headId": {
+      "type": "string",
+      "description": "Staff id of the head of department. Empty text: nobody",
+      "maxLength": 200,
+      "pattern": "^$|^[0-9a-f]{24}$"
+     },
+     "rooms": {
+      "description": "Consulting or treatment rooms",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hours": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/OpenHours"
+      }
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "CLINICAL",
+       "DIAGNOSTIC",
+       "SUPPORT"
+      ]
+     },
+     "active": {
+      "type": "boolean"
+     }
+    }
+   },
+   "TeamMember": {
+    "type": "object",
+    "properties": {
+     "userId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9a-f]{24}$"
+     }
+    },
+    "required": [
+     "userId"
+    ]
+   },
+   "NewWard": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "example": "W2",
+      "maxLength": 200,
+      "pattern": "^[A-Z0-9-]{1,10}$"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "GENERAL",
+       "SEMI_PRIVATE",
+       "PRIVATE",
+       "ICU",
+       "NICU",
+       "EMERGENCY",
+       "DAY_CARE"
+      ]
+     },
+     "dailyRatePaise": {
+      "type": "integer",
+      "description": "Price of a bed for one day, in paise",
+      "minimum": 0,
+      "maximum": 100000000
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9a-f]{24}$"
+     },
+     "floor": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "ANY",
+       "FEMALE",
+       "MALE"
+      ]
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "kind",
+     "dailyRatePaise"
+    ]
+   },
+   "WardChange": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "GENERAL",
+       "SEMI_PRIVATE",
+       "PRIVATE",
+       "ICU",
+       "NICU",
+       "EMERGENCY",
+       "DAY_CARE"
+      ]
+     },
+     "dailyRatePaise": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000000
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^$|^[0-9a-f]{24}$"
+     },
+     "floor": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "ANY",
+       "FEMALE",
+       "MALE"
+      ]
+     },
+     "active": {
+      "type": "boolean"
+     }
+    }
+   },
+   "NewBeds": {
+    "type": "object",
+    "properties": {
+     "from": {
+      "type": "integer",
+      "example": 201,
+      "description": "First number",
+      "minimum": 1,
+      "maximum": 9999
+     },
+     "count": {
+      "type": "integer",
+      "description": "How many beds",
+      "minimum": 1,
+      "maximum": 100
+     },
+     "prefix": {
+      "type": "string",
+      "description": "Put before each number",
+      "maxLength": 6,
+      "pattern": "^[A-Z0-9-]*$"
+     }
+    },
+    "required": [
+     "from",
+     "count"
+    ]
+   },
+   "BedChange": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "AVAILABLE",
+       "CLEANING",
+       "MAINTENANCE"
+      ]
+     }
+    },
+    "required": [
+     "status"
+    ]
+   },
+   "NewService": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "example": "CONS-CARD",
+      "maxLength": 200,
+      "pattern": "^[A-Z0-9-]{2,15}$"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 150
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "CONSULTATION",
+       "PROCEDURE",
+       "LAB",
+       "PACKAGE",
+       "OTHER"
+      ]
+     },
+     "pricePaise": {
+      "type": "integer",
+      "description": "In paise: 80000 is ₹800",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "gstBps": {
+      "type": "integer",
+      "description": "GST in basis points: 1800 is 18%. 0: exempt",
+      "minimum": 0,
+      "maximum": 2800
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9a-f]{24}$"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "code",
+     "name",
+     "kind",
+     "pricePaise"
+    ]
+   },
+   "ServiceChange": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 150
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "CONSULTATION",
+       "PROCEDURE",
+       "LAB",
+       "PACKAGE",
+       "OTHER"
+      ]
+     },
+     "pricePaise": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "gstBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2800
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^$|^[0-9a-f]{24}$"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "active": {
+      "type": "boolean"
+     }
+    }
+   },
+   "NewHoliday": {
+    "type": "object",
+    "properties": {
+     "day": {
+      "type": "string",
+      "example": "2027-01-26",
+      "maxLength": 200,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "name": {
+      "type": "string",
+      "example": "Republic Day",
+      "maxLength": 100
+     }
+    },
+    "required": [
+     "day",
+     "name"
+    ]
+   },
+   "ReadIds": {
+    "type": "object",
+    "properties": {
+     "ids": {
+      "description": "Empty: all",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "TestMessage": {
+    "type": "object",
+    "properties": {
+     "channel": {
+      "type": "string",
+      "enum": [
+       "EMAIL",
+       "SMS",
+       "WHATSAPP"
+      ]
+     },
+     "to": {
+      "type": "string",
+      "description": "Email address, or mobile as +919812345678",
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "channel",
+     "to"
+    ]
+   },
+   "TemplateChange": {
+    "type": "object",
+    "properties": {
+     "channels": {
+      "description": "IN_APP, EMAIL, SMS, WHATSAPP. Empty: this message is off",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 150
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 1000
+     },
+     "smsTemplateId": {
+      "type": "string",
+      "description": "Template id of MSG91, whose text is approved by DLT",
+      "maxLength": 60,
+      "pattern": "^[\\w-]*$"
+     },
+     "whatsappTemplate": {
+      "type": "string",
+      "description": "Name of the template approved by WhatsApp",
+      "maxLength": 100,
+      "pattern": "^[a-z0-9_]*$"
+     },
+     "whatsappLanguage": {
+      "type": "string",
+      "example": "en",
+      "maxLength": 10,
+      "pattern": "^[a-z]{2,3}(_[A-Z]{2})?$"
+     }
+    },
+    "required": [
+     "channels",
+     "title",
+     "text"
+    ]
+   },
+   "Audience": {
+    "type": "object",
+    "properties": {
+     "audience": {
+      "type": "string",
+      "enum": [
+       "STAFF",
+       "PATIENTS"
+      ]
+     },
+     "roles": {
+      "description": "Only these staff roles. Empty: all",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "channels": {
+      "description": "For staff IN_APP and EMAIL; for patients also SMS and WHATSAPP",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "audience",
+     "channels"
+    ]
+   },
+   "Announcement": {
+    "type": "object",
+    "properties": {
+     "audience": {
+      "type": "string",
+      "enum": [
+       "STAFF",
+       "PATIENTS"
+      ]
+     },
+     "roles": {
+      "description": "Only these staff roles. Empty: all",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "channels": {
+      "description": "For staff IN_APP and EMAIL; for patients also SMS and WHATSAPP",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 3
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 900,
+      "minLength": 3
+     },
+     "key": {
+      "type": "string",
+      "description": "Any unique text. The same key never sends twice",
+      "maxLength": 200,
+      "pattern": "^[\\w-]{8,64}$"
+     },
+     "checked": {
+      "type": "boolean",
+      "description": "I have checked that it holds nothing about a patient, an illness or a result"
+     }
+    },
+    "required": [
+     "audience",
+     "channels",
+     "title",
+     "message",
+     "key",
+     "checked"
+    ]
+   },
+   "StaffLogin": {
+    "type": "object",
+    "properties": {
+     "email": {
+      "type": "string",
+      "example": "owner@test.local",
+      "maxLength": 200
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "email",
+     "password"
+    ]
+   },
+   "MfaCode": {
+    "type": "object",
+    "properties": {
+     "mfaToken": {
+      "type": "string",
+      "maxLength": 2000
+     },
+     "code": {
+      "type": "string",
+      "example": "123456",
+      "description": "From the authenticator app, or a recovery code",
+      "maxLength": 20
+     }
+    },
+    "required": [
+     "mfaToken",
+     "code"
+    ]
+   },
+   "CodeRequest": {
+    "type": "object",
+    "properties": {
+     "mobile": {
+      "type": "string",
+      "example": "+919876543210",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     }
+    },
+    "required": [
+     "mobile"
+    ]
+   },
+   "CodeCheck": {
+    "type": "object",
+    "properties": {
+     "mobile": {
+      "type": "string",
+      "example": "+919876543210",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     },
+     "code": {
+      "type": "string",
+      "example": "123456",
+      "maxLength": 200,
+      "pattern": "^[0-9]{6}$"
+     }
+    },
+    "required": [
+     "mobile",
+     "code"
+    ]
+   },
+   "RefreshRequest": {
+    "type": "object",
+    "properties": {
+     "refreshToken": {
+      "type": "string",
+      "maxLength": 200
+     }
+    },
+    "required": [
+     "refreshToken"
+    ]
+   },
+   "PasswordChange": {
+    "type": "object",
+    "properties": {
+     "current": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "next": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 12
+     }
+    },
+    "required": [
+     "current",
+     "next"
+    ]
+   },
+   "Code": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9]{6}$"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   },
+   "Address": {
+    "type": "object",
+    "properties": {
+     "line": {
+      "type": "string",
+      "maxLength": 300
+     },
+     "city": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "state": {
+      "type": "string",
+      "maxLength": 80
+     },
+     "pincode": {
+      "type": "string",
+      "example": "560001",
+      "maxLength": 200,
+      "pattern": "^[1-9][0-9]{5}$"
+     }
+    }
+   },
+   "Contact": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "relation": {
+      "type": "string",
+      "maxLength": 40
+     },
+     "mobile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     }
+    }
+   },
+   "NewPatient": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "example": "Asha Rao",
+      "maxLength": 100,
+      "minLength": 2
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "FEMALE",
+       "MALE",
+       "OTHER"
+      ]
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "example": "1988-04-12",
+      "description": "Date of birth, or send ageYears",
+      "maxLength": 200,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "ageYears": {
+      "type": "integer",
+      "description": "If the date of birth is not known",
+      "minimum": 0,
+      "maximum": 130
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "address": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "emergencyContact": {
+      "$ref": "#/components/schemas/Contact"
+     },
+     "mobile": {
+      "type": "string",
+      "example": "+919876543210",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     },
+     "abhaNumber": {
+      "type": "string",
+      "description": "ABHA number, only if the patient wants to give it. Stored encrypted",
+      "maxLength": 200,
+      "pattern": "^\\d{14}$"
+     },
+     "consent": {
+      "type": "boolean",
+      "description": "The patient agreed to the privacy notice for treatment"
+     },
+     "consentMethod": {
+      "type": "string",
+      "enum": [
+       "SIGNED_FORM",
+       "VERBAL_WITNESSED"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "description": "EMERGENCY: consent can follow later",
+      "enum": [
+       "FRONT_DESK",
+       "EMERGENCY"
+      ]
+     },
+     "confirmNew": {
+      "type": "boolean",
+      "description": "Register although a similar patient exists"
+     }
+    },
+    "required": [
+     "name",
+     "gender",
+     "mobile",
+     "consent"
+    ]
+   },
+   "PatientChange": {
+    "type": "object",
+    "properties": {
+     "version": {
+      "type": "integer",
+      "description": "The version you have seen; 409 if somebody changed the record since",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 2
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "FEMALE",
+       "MALE",
+       "OTHER"
+      ]
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "mobile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "address": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "emergencyContact": {
+      "$ref": "#/components/schemas/Contact"
+     }
+    },
+    "required": [
+     "version"
+    ]
+   },
+   "StatusChange": {
+    "type": "object",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ACTIVE",
+       "INACTIVE",
+       "DECEASED"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "required": [
+     "status",
+     "reason"
+    ]
+   },
+   "CareTeam": {
+    "type": "object",
+    "properties": {
+     "userIds": {
+      "description": "Ids of doctors and nurses",
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "userIds"
+    ]
+   },
+   "NewConsent": {
+    "type": "object",
+    "properties": {
+     "purpose": {
+      "type": "string",
+      "enum": [
+       "TREATMENT",
+       "APP_ACCESS",
+       "INSURANCE_SHARING",
+       "HEALTH_MESSAGES",
+       "RESEARCH"
+      ]
+     },
+     "given": {
+      "type": "boolean"
+     },
+     "method": {
+      "type": "string",
+      "enum": [
+       "SIGNED_FORM",
+       "VERBAL_WITNESSED"
+      ]
+     },
+     "givenBy": {
+      "type": "string",
+      "description": "Patient or guardian",
+      "maxLength": 100
+     }
+    },
+    "required": [
+     "purpose",
+     "given",
+     "method",
+     "givenBy"
+    ]
+   },
+   "Allergy": {
+    "type": "object",
+    "properties": {
+     "substance": {
+      "type": "string",
+      "maxLength": 100
+     },
+     "reaction": {
+      "type": "string",
+      "maxLength": 200
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "MILD",
+       "MODERATE",
+       "SEVERE"
+      ]
+     }
+    },
+    "required": [
+     "substance",
+     "severity"
+    ]
+   },
+   "Condition": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 150
+     },
+     "since": {
+      "type": "string",
+      "maxLength": 20
+     }
+    },
+    "required": [
+     "name"
+    ]
+   },
+   "Summary": {
+    "type": "object",
+    "properties": {
+     "version": {
+      "type": "integer",
+      "description": "The version you have seen; 0 for the first",
+      "minimum": 0,
+      "maximum": 1000000000
+     },
+     "bloodGroup": {
+      "type": "string",
+      "enum": [
+       "A+",
+       "A-",
+       "B+",
+       "B-",
+       "AB+",
+       "AB-",
+       "O+",
+       "O-"
+      ]
+     },
+     "allergies": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Allergy"
+      }
+     },
+     "conditions": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Condition"
+      }
+     },
+     "currentMedicines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "notes": {
+      "type": "string",
+      "maxLength": 2000
+     }
+    },
+    "required": [
+     "version"
+    ]
+   },
+   "OwnPatient": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "example": "Asha Rao",
+      "maxLength": 100,
+      "minLength": 2
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "FEMALE",
+       "MALE",
+       "OTHER"
+      ]
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "example": "1988-04-12",
+      "description": "Date of birth, or send ageYears",
+      "maxLength": 200,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "ageYears": {
+      "type": "integer",
+      "description": "If the date of birth is not known",
+      "minimum": 0,
+      "maximum": 130
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "address": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "emergencyContact": {
+      "$ref": "#/components/schemas/Contact"
+     },
+     "relation": {
+      "type": "string",
+      "example": "Self",
+      "maxLength": 40
+     },
+     "consent": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "gender",
+     "relation",
+     "consent"
+    ]
+   },
+   "Claim": {
+    "type": "object",
+    "properties": {
+     "uhid": {
+      "type": "string",
+      "example": "HMS26-000001",
+      "maxLength": 200
+     },
+     "dateOfBirth": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+     },
+     "relation": {
+      "type": "string",
+      "example": "Mother",
+      "maxLength": 40
+     }
+    },
+    "required": [
+     "uhid",
+     "dateOfBirth",
+     "relation"
+    ]
+   },
+   "NewStaff": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 2
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "SUPER_ADMIN",
+       "HOSPITAL_ADMIN",
+       "DOCTOR",
+       "RECEPTIONIST",
+       "NURSE",
+       "PHARMACIST",
+       "LAB_TECHNICIAN",
+       "BILLING_EXECUTIVE",
+       "ACCOUNTANT",
+       "HR_MANAGER"
+      ]
+     },
+     "password": {
+      "type": "string",
+      "description": "First password; ask the person to change it",
+      "maxLength": 200,
+      "minLength": 12
+     },
+     "mobile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9a-f]{24}$"
+     }
+    },
+    "required": [
+     "name",
+     "email",
+     "role",
+     "password"
+    ]
+   },
+   "StaffChange": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 2
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "SUPER_ADMIN",
+       "HOSPITAL_ADMIN",
+       "DOCTOR",
+       "RECEPTIONIST",
+       "NURSE",
+       "PHARMACIST",
+       "LAB_TECHNICIAN",
+       "BILLING_EXECUTIVE",
+       "ACCOUNTANT",
+       "HR_MANAGER"
+      ]
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "ACTIVE",
+       "SUSPENDED"
+      ]
+     },
+     "mobile": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^\\+91[6-9][0-9]{9}$"
+     },
+     "departmentId": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[0-9a-f]{24}$"
+     }
+    }
+   },
+   "NewPassword": {
+    "type": "object",
+    "properties": {
+     "password": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 12
+     }
+    },
+    "required": [
+     "password"
+    ]
+   },
+   "RoleChange": {
+    "type": "object",
+    "properties": {
+     "permissions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "permissions"
+    ]
+   },
+   "Error": {
+    "type": "object",
+    "required": [
+     "statusCode",
+     "message"
+    ],
+    "properties": {
+     "statusCode": {
+      "type": "integer",
+      "example": 400
+     },
+     "message": {
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ],
+      "example": [
+       "name must be longer than or equal to 2 characters"
+      ]
+     },
+     "requestId": {
+      "type": "string",
+      "description": "Only with status 500"
+     }
+    }
+   }
+  }
+ }
+}

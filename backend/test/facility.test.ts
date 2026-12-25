@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { after, before, describe, test } from 'node:test';
+import { boot } from './setup.js';
+let t: Awaited<ReturnType<typeof boot>>; let boss: any; let doctor: any; let nurse: any;
+before(async () => { t = await boot(); boss = await t.staff('SUPER_ADMIN'); doctor = await t.staff('DOCTOR'); nurse = await t.staff('NURSE'); }); after(() => t.close());
+const call = (m: string, p: string, b?: object, who = boss) => t.call(m, p, b, who.token);
+const none = 'f'.repeat(24);
+describe('hospital and departments', () => {
+  test('a department has a head, a team, rooms and hours', async () => {
+    const day = (fromMinute: number, toMinute: number, weekday = 1) => ({ weekday, fromMinute, toMinute }); const d = (await call('POST', '/departments', { code: 'CARD', name: 'Cardiology', kind: 'CLINICAL', headId: doctor.id, rooms: ['104', '105'], hours: [day(540, 780), day(840, 1020)] })).body;
+    assert.deepEqual([(await call('PATCH', `/departments/${d.id}`, { hours: [day(600, 540)] })).status, (await call('PATCH', `/departments/${d.id}`, { hours: [day(540, 700), day(699, 800)] })).status, (await call('PATCH', `/departments/${d.id}`, { headId: none })).status, (await call('PATCH', `/departments/${none}`, { floor: '1' })).status], [400, 400, 400, 404]);
+    for (const u of [doctor, nurse]) assert.equal((await call('POST', `/departments/${d.id}/staff`, { userId: u.id })).status, 204); let one = (await call('GET', `/departments/${d.id}`)).body; assert.deepEqual([one.head.id, one.staff.length, one.rooms, one.hours.length], [doctor.id, 2, ['104', '105'], 2]);
+    const row = (await call('GET', '/departments/all')).body[0]; assert.deepEqual([row.staff, typeof row.head], [2, 'string']); assert.equal((await call('DELETE', `/departments/${d.id}/staff/${doctor.id}`)).status, 204); one = (await call('GET', `/departments/${d.id}`)).body; assert.deepEqual([one.head, one.staff.length], [null, 1], 'the head leaves too'); assert.equal((await call('DELETE', `/departments/${d.id}/staff/${doctor.id}`)).status, 404);
+    await call('PATCH', `/departments/${d.id}`, { floor: 'First floor' }); await call('PATCH', `/departments/${d.id}`, { floor: 'Second floor' }); const log = (await call('GET', '/audit-logs?action=department.change')).body.items[0]; assert.deepEqual(log.data, { before: { floor: 'First floor' }, after: { floor: 'Second floor' } });
+    const open = JSON.stringify((await t.call('GET', '/departments')).body); assert.ok(open.includes('Cardiology') && !open.includes('headId') && !open.includes('105'), 'the public list holds no internal details');
+  });
+  test('wards and beds: numbers in order, no doubles, nothing lost', async () => {
+    const w = (await call('POST', '/wards', { code: 'W2', name: 'General ward', kind: 'GENERAL', dailyRatePaise: 240000 })).body; const add = (from: number, count: number) => call('POST', `/wards/${w.id}/beds`, { from, count }); assert.equal((await add(9, 3)).status, 201); assert.equal((await add(11, 2)).status, 409); let [ward] = (await call('GET', '/wards', undefined, nurse)).body; assert.deepEqual(ward.beds.map((b: any) => b.number), ['9', '10', '11'], 'all or none');
+    const [a, b] = ward.beds; const state = (id: string, status: string, who = boss) => call('PATCH', `/beds/${id}`, { status }, who); assert.deepEqual([(await state(a.id, 'CLEANING')).status, (await state(a.id, 'OCCUPIED')).status, (await state(a.id, 'AVAILABLE', nurse)).status, (await state(none, 'CLEANING')).status], [204, 400, 403, 404]);
+    await t.models.Beds.updateOne({ _id: b.id }, { status: 'OCCUPIED' }); assert.deepEqual([(await state(b.id, 'AVAILABLE')).status, (await call('DELETE', `/beds/${b.id}`)).status, (await call('PATCH', `/wards/${w.id}`, { active: false })).status], [409, 404, 409]);
+    assert.deepEqual((await call('GET', '/dashboard')).body.beds, { total: 3, available: 1, occupied: 1, cleaning: 1, maintenance: 0 }); const id = () => new (t.models.Beds.base.Types.ObjectId)(); await t.models.BedStays.create({ admissionId: id(), bedId: a.id, wardId: w.id, from: new Date(), open: false, dailyRatePaise: 1, movedBy: id() }); assert.equal((await call('DELETE', `/beds/${a.id}`)).status, 409, 'used beds stay'); assert.equal((await call('DELETE', `/beds/${ward.beds[2].id}`)).status, 204);
+  });
+  test('services: whole paise, unique code, the old price is kept in the audit log', async () => {
+    const s = { code: 'CONS-CARD', name: 'Consultation (cardiology)', kind: 'CONSULTATION', pricePaise: 80000 }; const x = (await call('POST', '/services', s)).body; assert.deepEqual([(await call('POST', '/services', s)).status, (await call('POST', '/services', { ...s, code: 'X1', pricePaise: 10.5 })).status, (await call('POST', '/services', { ...s, code: 'X2', pricePaise: -1 })).status], [409, 400, 400]);
+    await call('PATCH', `/services/${x.id}`, { pricePaise: 90000 }); assert.deepEqual((await call('GET', '/audit-logs?action=service.change')).body.items[0].data, { before: { pricePaise: 80000 }, after: { pricePaise: 90000 } }); const find = async (q: string) => (await call('GET', `/services?q=${encodeURIComponent(q)}`)).body.total; assert.deepEqual([await find('cons'), await find('(cardio'), await find('.*')], [1, 1, 0]);
+  });
+  test('hours, facilities and holidays are public; impossible dates are refused', async () => {
+    const s = (await call('GET', '/settings')).body; assert.equal((await call('PUT', '/settings', { name: s.name, uhidPrefix: s.uhidPrefix, consentNoticeVersion: '1', facilities: ['Ambulance', 'Parking'], hours: [{ weekday: 1, fromMinute: 480, toMinute: 1200 }], website: 'https://city.example' })).status, 200); const next = new Date().getFullYear() + 1; assert.deepEqual([(await call('POST', '/holidays', { day: `${next}-01-26`, name: 'Republic Day' })).status, (await call('POST', '/holidays', { day: `${next}-01-26`, name: 'Again' })).status, (await call('POST', '/holidays', { day: '2027-02-30', name: 'x' })).status], [201, 409, 400]);
+    const h = (await t.call('GET', '/hospital')).body; assert.deepEqual([h.facilities, h.hours.length, h.holidays], [['Ambulance', 'Parking'], 1, [{ day: `${next}-01-26`, name: 'Republic Day' }]]); assert.ok(!('gstin' in h));
+  });
+  test('an update gives new rights to the roles of an older installation, and respects what was taken away', async () => {
+    const { Permissions, Roles } = t.models; const { connect } = await import('../src/app.js'); await Permissions.deleteOne({ _id: 'services.manage' }); await Roles.updateOne({ _id: 'HOSPITAL_ADMIN' }, { $pull: { permissions: { $in: ['services.manage', 'beds.manage'] } } }); await connect(); const p = (await Roles.findById('HOSPITAL_ADMIN').lean() as any).permissions; assert.deepEqual([p.includes('services.manage'), p.includes('beds.manage')], [true, false]);
+  });
+});
