@@ -1,2 +1,3 @@
 import { T } from '../ui';
-export const Camera = (_: { found: (text: string) => void }) => <T>Scanning works in the app on a phone. Please type the number.</T>;
+import { TEXT } from '../text/staff-Camera-web';
+export const Camera = (_: { found: (text: string) => void }) => <T>{TEXT.scanningWorksInTheAppOn}</T>;

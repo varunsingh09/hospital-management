@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { after, before, describe, test } from 'node:test';
-import { boot } from './setup.js';
+import { boot, everyOrder } from './setup.js';
 let t: Awaited<ReturnType<typeof boot>>; let T: typeof import('../src/common/time.js'); let M: any; let boss: any, desk: any, bill: any, acc: any, acc2: any, doc: any, doc2: any, lab: any, nurse: any, chem: any, hr: any; let d: any, dept: any, xray: any, cbc: any, scan: any;
 const real = globalThis.fetch; const HOOK = 'hook-secret'; const orders: any[] = []; let failRefund = false;
 const call = (m: string, p: string, b?: unknown, who = bill, h?: Record<string, string>) => t.call(m, p, b, who?.token, h);
@@ -108,3 +108,5 @@ describe('insurance, operations, staff, accounts', () => {
   });
   test('feedback once for each visit, answered by the hospital', async () => { const u = await t.patientLogin(); const p = (await t.call('POST', '/my/patients', { name: 'Feed Back', gender: 'MALE', dateOfBirth: '1990-01-01', relation: 'Self', consent: true }, u.token)).body; const encounterId = await visit(p); const give = (x: object = {}, who = u) => call('POST', '/my/feedback', { patientId: p.id, encounterId, rating: 4, comment: 'Kind', ...x }, who); assert.deepEqual([(await give({ rating: 6 })).status, (await give()).status, (await give()).status, (await give({}, await t.patientLogin())).status], [400, 201, 409, 404]); const l = (await call('GET', '/feedback', undefined, boss)).body; assert.deepEqual([l.total, l.average], [1, 4]); await call('POST', `/feedback/${l.items[0].id}`, { status: 'CLOSED', reply: 'Thank you' }, boss); assert.equal((await call('GET', '/my/feedback', undefined, u)).body[0].reply, 'Thank you'); });
 });
+
+test('all lists can be sorted, with real rows in them', async () => { await everyOrder((p) => call('GET', p, undefined, boss), (await call('GET', '/patients', undefined, desk)).body.items[0].id); });

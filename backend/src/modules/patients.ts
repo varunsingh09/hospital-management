@@ -3,6 +3,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { ClientSession } from 'mongoose';
 import { blindIndex, encrypt } from '../common/crypto.js';
 import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs, When } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me, PatientOnly, startsWith } from '../common/http.js';
 import { mayOpen, mustWrite, openMedical } from './access.js';
 import { notify, patientTarget, staffTarget } from './notifications.js';
@@ -87,7 +88,7 @@ export class PatientsController {
     if (q.from || q.to) filter.createdAt = { ...(q.from ? { $gte: new Date(q.from) } : {}), ...(q.to ? { $lte: new Date(q.to) } : {}) };
     const text = q.q?.trim().toLowerCase();
     if (text) { const digits = text.replace(/^\+91|\s/g, ''); const parts = /^\d{4,}$/.test(digits) ? [digits] : /^[a-z]+\d\d-/.test(text) ? [text] : words(text); filter.$and = parts.map((w) => ({ search: startsWith(w) })); }
-    const [items, total] = await Promise.all([Patients.find(filter, LIST).sort({ createdAt: -1, _id: -1 }).skip(q.offset).limit(q.limit).lean(), Patients.countDocuments(filter)]);
+    const [items, total] = await Promise.all([sorted(Patients, filter, q, { uhid: 'uhid', name: 'name', age: { value: { $subtract: [0, { $toLong: '$dateOfBirth' }] } }, gender: 'gender', city: { value: '$address.city' }, createdAt: 'createdAt', status: 'status' }, () => Patients.find(filter, LIST).sort({ createdAt: -1, _id: -1 }).skip(q.offset).limit(q.limit).lean(), LIST), Patients.countDocuments(filter)]);
     return { items: out(items), total };
   }
 
@@ -174,7 +175,7 @@ export class PatientsController {
   }
   @Can('audit.read') @Get(':id/access-log') @ApiOperation({ summary: 'Who opened or changed this record' })
   async log(@IdParam() id: string, @Query() q: PageQuery) {
-    const rows: any[] = await AuditLogs.find({ patientId: id }).sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean();
+    const rows = await sorted(AuditLogs, { patientId: id }, q, { createdAt: 'createdAt', actorRole: 'actorRole', action: 'action' }, () => AuditLogs.find({ patientId: id }).sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean());
     const names = new Map((await Users.find({ _id: { $in: rows.map((r) => r.actorId) } }, 'name mobile').lean()).map((u: any) => [String(u._id), u.name ?? u.mobile]));
     return { items: rows.map((r) => ({ ...out(r), actor: names.get(String(r.actorId)) ?? '' })), total: await AuditLogs.countDocuments({ patientId: id }) };
   }

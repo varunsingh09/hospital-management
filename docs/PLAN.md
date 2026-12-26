@@ -32,7 +32,6 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Laboratory and radiology: orders, samples, results with limits, critical values, release, report as PDF
 - [x] Pharmacy: stock by batch, first to expire is given first, purchases with approval, vendors, warnings
 - [x] Operations with safety checklist
-- [x] Own roles; add, change and delete can be limited for each right
 - [x] Ambulance: vehicles, calls, trips, price on the bill
 - [x] Billing: automatic charges, GST, invoices as PDF, advance, refunds with a second person, insurance claims
 - [x] HR, attendance, leave, expenses, dashboard figures, reports for Excel, feedback
@@ -51,9 +50,11 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [ ] Firebase project of the hospital, stores
 
 ## Step 6: ready for production
+- [x] Own roles; add, change and delete can be limited for each right; the last super admin always stays
 - [x] Staff attendance with check-in, register and corrections
 - [x] Payment gateways connected in the panel
 - [x] Backup every night, restore in the panel
+- [ ] A backup restored on a second computer, tried by you
 - [ ] Docker, CI/CD, AWS, S3
 - [ ] Load test, outside security test
 - [ ] Legal, security and medical review

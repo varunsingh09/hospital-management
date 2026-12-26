@@ -106,8 +106,8 @@ export function requestLog(req: Request, res: Response, next: NextFunction) {
   });
 }
 
-/** Newest first, for the panel. Reads at most the last 20 MB of the day. */
-export async function readLog(day: string, o: { level: Level; q?: string; area?: string; limit: number; offset: number }) {
+/** Newest first, for the panel, or with sort=time the oldest first. Reads at most the last 20 MB of the day. */
+export async function readLog(day: string, o: { level: Level; q?: string; area?: string; limit: number; offset: number; sort?: string }) {
   if (!logDays().includes(day)) return { items: [], total: 0 };
   const f = await open(join(config.log.dir!, `server-${day}.log`));
   try {
@@ -119,6 +119,7 @@ export async function readLog(day: string, o: { level: Level; q?: string; area?:
       let x: any; try { x = JSON.parse(line); } catch { continue; }
       if (LEVELS.indexOf(x.level) >= min && (!o.area || (o.area.startsWith('-') ? x.area !== o.area.slice(1) : x.area === o.area))) found.push(x);
     }
+    if (o.sort === 'time') found.reverse();
     return { items: found.slice(o.offset, o.offset + o.limit).map((x, i) => ({ id: `${o.offset + i}`, ...x })), total: found.length };
   } finally { await f.close(); }
 }

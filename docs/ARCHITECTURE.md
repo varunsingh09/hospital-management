@@ -8,6 +8,7 @@ flowchart LR
     B --> R[(Redis<br/>limits)]
     B --> Z[Razorpay, Cashfree]
     B --> N[SMS, email, WhatsApp]
+    B --> K[Encrypted backups<br/>every night]
   end
   W[Public website<br/>React on the server] --> B
   A[Patient app<br/>React Native] --> B
@@ -24,9 +25,9 @@ Dotted parts come in later steps. The backend is one program with modules, not m
 | | |
 |---|---|
 | `backend/data/india-places.json.gz` | States, cities and PIN codes of India, from the India Post directory (taken from the npm package `india-pincode` 2.5.9, MIT). The server fills the collection `places` from it |
-| `backend/src/common` | Permissions, login check, limits, input rules, encryption, server log (`log.ts`, `bodies.ts`, `queries.ts`), colour and logo, places, Swagger |
+| `backend/src/common` | Permissions, login check, limits, input rules, encryption, server log (`log.ts`, `bodies.ts`, `queries.ts`), payment gateways (`gateways.ts`), backup files (`backup.ts`), the pause during a restore (`maintenance.ts`), what a request does with the data (`operations.ts`), colour and logo, places, Swagger |
 | `backend/src/models` | All collections with rules and indexes |
-| `backend/src/modules` | One file per area |
+| `backend/src/modules` | One file per area, such as `billing.ts`, `ambulance.ts`, `attendance.ts`, `backup.ts` |
 | `admin/src` | Panel. React Query holds server data, Redux Toolkit the login state and filters |
 | `admin/src/theme.tsx`, `styles.css` | Look of the panel. Every shade is mixed from the one colour in the settings, for light and dark |
 | `website/src` | Public website; `website/app` is the built patient app |
@@ -55,11 +56,17 @@ erDiagram
   payments ||--o{ refunds : "returned by"
   medicines ||--o{ stock_batches : "stored as"
   stock_batches ||--o{ stock_movements : changes
+  roles ||--o{ users : "rights of"
+  users ||--o| employees : "login of"
+  employees ||--o{ attendance : "one a day"
+  employees ||--o{ duties : planned
+  ambulances ||--o{ ambulance_trips : makes
+  patients ||--o{ ambulance_trips : "brought by"
 ```
 
 All fields: [DATABASE](DATABASE.md).
 
-## Two flows
+## Three flows
 
 ```mermaid
 sequenceDiagram
@@ -115,27 +122,48 @@ sequenceDiagram
 - Refunds, purchases, expenses and leave are decided by somebody else than the person who asked.
 - An open bill never stops a discharge.
 
+- Payment keys are entered in the panel, tried, and stored encrypted; `.env` is the second choice. Each online payment notes which account took it, so refunds go back through that account after a change of keys.
+
+## Roles and rights
+
+A role is a list of rights, such as `patients.write`. Each request names the right it needs, and the backend reads the role again at every request, so a change counts at once. From a right, adding, changing or deleting can be taken out (`appointments.write:delete`); which of these a request does follows from its method and address. A role "works as" doctor, nurse or other, so own roles get the queue of a doctor or the ward access of a nurse. Three rights belong to the super admin alone: roles, backups and payment keys. The last active super admin cannot be removed.
+
+## Attendance
+
+One document for each person and day, with every time in the house. The day of a night shift is the one on which it begins. Leave, holidays and days off are not written into it; the register works them out from the leave requests, the holidays and the duty plan, so a later change is right by itself. A lock on the employee makes two check-ins at the same moment impossible.
+
+## Backup and restore
+
+- **Backup:** every collection is read as it was at one moment (a snapshot), while people go on working; then packed, encrypted with AES-256-GCM and a key made from `DATA_KEY`, and written under another name until it is complete. One server at a time, by a unique entry in the database.
+- **Restore:** the file is read completely and its signature checked; the program closes for everybody (`503`), saves the present data, and loads the backup beside it with all indexes. Only then the collections are exchanged, one by one. If the computer fails during the exchange, the next start finishes it; before that, nothing has changed.
+- **Not taken back:** numbers of bills and patients, the audit log, and the list of backups. Waiting messages of that time are not sent.
+
 ## Security
 
 | | |
 |---|---|
 | Passwords | scrypt; lock after five wrong tries; the same answer for unknown logins |
-| Two-step login | Each code once; recovery codes stored as hashes; required for administrators in production |
+| Two-step login | Each code once; recovery codes stored as hashes; required for administrators in production, and for each role on which the super admin switches it on |
 | Login tokens | 15 minutes; the refresh token changes at each use, and a copied old one ends the login |
 | Rights | Checked by the backend at every request; a test tries every role on every request |
-| Stored data | ABHA numbers and two-step secrets encrypted with AES-256-GCM; the disk by Atlas. A MongoDB on your own computer does not encrypt its files |
+| Stored data | ABHA numbers, two-step secrets, payment keys and backups encrypted with AES-256-GCM; the disk by Atlas. A MongoDB on your own computer does not encrypt its files |
 | Input | Unknown fields refused; searches treated as plain text; database operators refused |
 | Limits | Per login and per address |
 | Audit log | Every change, and every opening of a patient record; can only be added to |
 | Server log | One line per request with a number, what it brought and got back; deleted after 3 days. No secrets; no patient data with `LOG_BODIES=safe`, and production refuses `full`. [How it works](INSTALL.md#server-log) |
 | Settings | Production refuses test values |
+| Dangerous steps | A restore and new payment keys need the own password again |
 
 Live updates: the backend tells open panels over Socket.IO only *that* a list changed; each panel then asks the API with its own rights. With several servers, panels at another server see the change after at most 30 seconds.
+
+Text: every word that the panel, the website and the apps show stands in `admin/src/text`, `website/src/text` and `mobile/src/text`, one file per page and `common.ts` for words that several pages share. Change the words there, not the names on the left; `npm start` shows the new text in the panel and on the website; for the patient app on the website run `npm --prefix mobile run website` first. Texts from the server (error messages, message templates, bills) stay in the backend.
+
+Tables: every list of the panel uses `admin/src/grid.tsx`. Long lists are paged and sorted by MongoDB (`limit`, `offset`, `sort`); `backend/src/common/sorting.ts` accepts only the columns that a list names. Short lists arrive whole and are sorted and paged in the panel.
 
 Known limits: the refresh token is kept in the browser tab's session storage, so a script injected into the panel could read it; an httpOnly cookie is planned for step 6. No outside security test has been done.
 
 ## Tests
 
-Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock and bills. Backend: 98 tests, website: 8, browser: 14.
+Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock, bills, roles, attendance, backup with restore, and every page of the menu as every role. Backend: 134 tests, website: 8, browser: 32.
 
 Moving the data into an installed MongoDB was tried with 15,523 records; the installation from the MongoDB packages was not tried.

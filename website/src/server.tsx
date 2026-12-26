@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { API, bookable, day, Doctor, get, next, slots } from './data.js';
 import { About, brandOf, Contact, DepartmentPage, Departments, Document, DoctorPage, Doctors, Home, item, listing, Missing, Site, Trouble, View } from './pages.js';
+import { TEXT } from './text/server.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url)); const url = (process.env.WEBSITE_URL || `http://localhost:${process.env.WEBSITE_PORT || 5190}`).replace(/\/$/, '');
 const TYPES: Record<string, string> = { '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp' };
@@ -35,12 +36,12 @@ function file(res: ServerResponse, folder: string, path: string, headers: Record
 /** The patient app speaks to the backend through the same address. */
 function pass(req: IncomingMessage, res: ServerResponse) {
   const to = new URL(API); const from = [req.headers['x-forwarded-for'], req.socket.remoteAddress].filter(Boolean).join(', '); const p = (to.protocol === 'https:' ? secure : request)({ protocol: to.protocol, hostname: to.hostname, port: to.port, method: req.method, path: req.url, headers: { ...req.headers, host: to.host, 'x-forwarded-for': from } }, (r) => { res.writeHead(r.statusCode ?? 502, r.headers); r.pipe(res); });
-  p.on('error', () => { if (!res.headersSent) res.writeHead(502, { 'content-type': 'application/json' }); res.end('{"statusCode":502,"message":"The hospital server cannot be reached. Please try again"}'); }); req.pipe(p);
+  p.on('error', () => { if (!res.headersSent) res.writeHead(502, { 'content-type': 'application/json' }); res.end(TEXT.statuscode502MessageTheHospitalServer); }); req.pipe(p);
 }
 export const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? '/', 'http://x'); let path = u.pathname; if (path.startsWith('/api/v1/')) return pass(req, res); if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, BASE).end(); return; } try { path = decodeURIComponent(path); } catch { path = '/404/x/x'; }
   if (path === '/app') { res.writeHead(308, { location: `/app/${u.search}` }).end(); return; }
-  if (path.startsWith('/app/')) { if (!file(res, 'app', path.slice(5) || 'index.html', { 'content-security-policy': APP, 'referrer-policy': 'no-referrer' }, true)) res.writeHead(404, { ...BASE, 'content-type': 'text/plain' }).end('Not found'); return; }
+  if (path.startsWith('/app/')) { if (!file(res, 'app', path.slice(5) || 'index.html', { 'content-security-policy': APP, 'referrer-policy': 'no-referrer' }, true)) res.writeHead(404, { ...BASE, 'content-type': 'text/plain' }).end(TEXT.notFound); return; }
   if (path.startsWith('/static/')) { if (!file(res, 'static', path.slice(8), {})) res.writeHead(404, BASE).end(); return; }
   if (path.length > 1 && path.endsWith('/')) { res.writeHead(308, { ...BASE, location: `/${path.replace(/^\/+|\/+$/g, '')}${u.search}` }).end(); return; }
   if (path === '/robots.txt') { res.writeHead(200, { ...BASE, 'content-type': 'text/plain' }).end(`User-agent: *\nDisallow: /app/\nDisallow: /api/\nSitemap: ${url}/sitemap.xml\n`); return; }
@@ -49,4 +50,4 @@ export const server = createServer(async (req, res) => {
   catch (e: any) { console.error(`${new Date().toISOString()} ${path}: ${e.message}`); site = { hospital: { name: process.env.PUBLIC_PRODUCT_NAME || 'Hospital' }, pages: [], departments: [], url }; v = Trouble(); }
   res.writeHead(v.status ?? 200, { ...BASE, 'content-type': 'text/html; charset=utf-8', 'content-security-policy': SITE, 'cache-control': v.status ? 'no-store' : 'public, max-age=30' }); res.end(`<!doctype html>${renderToStaticMarkup(<Document site={site} view={v} />)}`);
 });
-if (process.argv[1] === fileURLToPath(import.meta.url)) { const port = Number(process.env.WEBSITE_PORT || 5190); server.listen(port, () => console.log(`Website on port ${port}`)); for (const s of ['SIGTERM', 'SIGINT'] as const) process.once(s, () => server.close(() => process.exit(0)).closeAllConnections()); }
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const port = Number(process.env.WEBSITE_PORT || 5190); server.listen(port, () => console.log(TEXT.websiteOnPort(port))); for (const s of ['SIGTERM', 'SIGINT'] as const) process.once(s, () => server.close(() => process.exit(0)).closeAllConnections()); }

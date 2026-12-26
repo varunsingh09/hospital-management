@@ -63,3 +63,5 @@ A push message has the same text as the notification in the app and never names 
 ## What has been tested
 
 Both apps were tested in a browser with the real backend, and both bundle for Android and iOS without errors. They have **not** been run on a real phone yet. Not tried: the camera, the safe storage of the phone, Razorpay and Cashfree with a real account, and Firebase.
+
+Which payment gateways the patient app offers, and the text on the button, are set in the panel under Money, Online payments. In the phone app only Razorpay works, on the website both. The staff app has check-in and check-out under "Me".

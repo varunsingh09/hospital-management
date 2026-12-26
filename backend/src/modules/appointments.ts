@@ -3,6 +3,7 @@ import { BadRequestException, Body, ConflictException, Controller, Delete, Forbi
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { ClientSession } from 'mongoose';
 import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me, PatientOnly, Public } from '../common/http.js';
 import { changed } from '../common/live.js';
 import { dateText, dayOf, isDay, plusDays, start, timeText, today, weekday } from '../common/time.js';
@@ -101,7 +102,7 @@ export class AppointmentsController {
   async list(@Me() me: Caller, @Query() q: AppointmentSearch) {
     if (q.day && !isDay(q.day)) throw new BadRequestException('This date does not exist'); const filter: any = { ...(q.doctorId ? { doctorId: q.doctorId } : {}), ...(q.patientId ? { patientId: q.patientId } : {}), ...(q.status ? { status: q.status } : {}), ...(q.day ? { startsAt: { $gte: start(q.day), $lt: start(plusDays(q.day, 1)) } } : {}) };
     if (q.mine) filter.doctorId = ((await Doctors.findOne({ userId: me.id }, '_id').lean()) as any)?._id ?? null;
-    const [items, total] = await Promise.all([Appointments.find(filter).sort({ startsAt: q.patientId ? -1 : 1 }).skip(q.offset).limit(q.limit).lean(), Appointments.countDocuments(filter)]); return { items: await view(items), total };
+    const [items, total] = await Promise.all([sorted(Appointments, filter, q, { token: { value: '$token' }, startsAt: 'startsAt', patient: { through: [[Patients, 'patientId']], field: 'name' }, doctor: { through: [[Doctors, 'doctorId'], [Users, 'userId']], field: 'name' }, kind: 'kind', status: 'status' }, () => Appointments.find(filter).sort({ startsAt: q.patientId ? -1 : 1 }).skip(q.offset).limit(q.limit).lean()), Appointments.countDocuments(filter)]); return { items: await view(items), total };
   }
   @Can('appointments.write') @Post() @ApiOperation({ summary: 'Book a free time' }) async add(@Me() me: Caller, @Body() b: NewAppointment) { return (await view([(await book(me, await patientOr404(b.patientId), await activeDoctor(b.doctorId), b)).toObject()]))[0]; }
   private async one(id: string) { const a: any = await Appointments.findById(id).lean(); if (!a) throw new NotFoundException('Appointment not found'); return a; }

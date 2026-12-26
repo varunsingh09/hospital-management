@@ -7,6 +7,7 @@ import type { ClientSession } from 'mongoose';
 import { closeMail, deliver, isOn, mayReach, Outside, provider, SendError } from '../common/channels.js';
 import { sha256 } from '../common/crypto.js';
 import { Bool, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Limit, Me, Public } from '../common/http.js';
 import { Channel, CHANNELS, COMMON, emailHtml, EventCode, EventDef, EVENTS, fill, varsIn } from '../common/messages.js';
 import { changed } from '../common/live.js';
@@ -102,20 +103,21 @@ export class NotificationsController {
   @Get() @ApiOperation({ summary: 'My notifications, newest first. For staff and patients' })
   async mine(@Me() me: Caller, @Query() q: Mine) {
     const own = { userId: me.id, channel: 'IN_APP', status: { $in: ['SENT', 'READ'] } }; const filter = { ...own, ...(q.unread === 'true' ? { status: 'SENT' } : {}) };
-    const [items, total, unread] = await Promise.all([Notifications.find(filter, 'event title body link status createdAt readAt').sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), Notifications.countDocuments(filter), Notifications.countDocuments({ ...own, status: 'SENT' })]);
+    const [items, total, unread] = await Promise.all([sorted(Notifications, filter, q, { createdAt: 'createdAt', title: 'title' }, () => Notifications.find(filter, 'event title body link status createdAt readAt').sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), 'event title body link status createdAt readAt'), Notifications.countDocuments(filter), Notifications.countDocuments({ ...own, status: 'SENT' })]);
     return { items: items.map((n: any) => { const { status, ...x } = out(n); return { ...x, read: status === 'READ' }; }), total, unread };
   }
   @Post('read') @HttpCode(204) @ApiOperation({ summary: 'Mark mine as read' })
   async read(@Me() me: Caller, @Body() b: ReadIds) { if (b.ids?.some((x) => !/^[0-9a-f]{24}$/.test(x))) throw new BadRequestException('Not a valid id'); await Notifications.updateMany({ userId: me.id, channel: 'IN_APP', status: 'SENT', ...(b.ids?.length ? { _id: { $in: b.ids } } : {}) }, { status: 'READ', readAt: new Date() }); }
 }
 
+const SENT = 'event channel to title body status attempts error sentAt sendAfter createdAt';
 const hide = (to?: string) => (!to ? '' : to.length > 60 ? 'a phone' : to.includes('@') ? to.replace(/^(.{1,2})[^@]*/, '$1...') : `${to.slice(0, 5)}...${to.slice(-4)}`);
 @ApiTags('Messages') @ApiBearerAuth() @Controller()
 export class MessagesController {
   @Can('notifications.manage') @Get('messages') @ApiOperation({ summary: 'What was sent by email, SMS, WhatsApp and push' })
   async sent(@Query() q: SentSearch) {
     const filter: any = { channel: q.channel ?? { $ne: 'IN_APP' }, ...(q.status ? { status: q.status } : {}), ...(q.event ? { event: q.event } : {}) };
-    const [items, total] = await Promise.all([Notifications.find(filter, 'event channel to title body status attempts error sentAt sendAfter createdAt').sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), Notifications.countDocuments(filter)]);
+    const [items, total] = await Promise.all([sorted(Notifications, filter, q, { createdAt: 'createdAt', channel: 'channel', title: 'title', status: 'status' }, () => Notifications.find(filter, SENT).sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), SENT), Notifications.countDocuments(filter)]);
     return { items: items.map((n: any) => ({ ...out(n), to: hide(n.to) })), total };
   }
   @Can('notifications.manage') @Post('messages/:id/retry') @HttpCode(204) @ApiOperation({ summary: 'Try a failed message again' })

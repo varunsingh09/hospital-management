@@ -2,6 +2,7 @@
 import { BadRequestException, Body, ConflictException, Controller, Delete, Get, HttpCode, NotFoundException, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { today } from '../common/time.js';
 import { audit, Caller, Can, IdParam, Me, Public, startsWith } from '../common/http.js';
 import { Beds, BedStays, Departments, Holidays, out, Services, tx, Users, Wards } from '../models/index.js';
@@ -110,7 +111,7 @@ export class FacilityController {
   @ApiBearerAuth() @Can('services.manage') @Get('services') @ApiOperation({ summary: 'Services with prices' })
   async services(@Query() q: ServiceSearch) {
     const filter: any = { ...(q.departmentId ? { departmentId: q.departmentId } : {}), ...(q.active ? { active: q.active === 'true' } : {}) }; if (q.q) filter.$or = [{ code: startsWith(q.q.toUpperCase()) }, { name: new RegExp(startsWith(q.q).source.slice(1), 'i') }];
-    const [items, total] = await Promise.all([Services.find(filter).sort({ active: -1, name: 1 }).skip(q.offset).limit(q.limit).lean(), Services.countDocuments(filter)]); return { items: out(items), total };
+    const [items, total] = await Promise.all([sorted(Services, filter, q, { code: 'code', name: 'name', kind: 'kind', price: 'pricePaise', gst: 'gstBps', active: 'active' }, () => Services.find(filter).sort({ active: -1, name: 1 }).skip(q.offset).limit(q.limit).lean()), Services.countDocuments(filter)]); return { items: out(items), total };
   }
   @ApiBearerAuth() @Can('services.manage') @Post('services') @ApiOperation({ summary: 'Add a service' })
   async addService(@Me() me: Caller, @Body() b: NewService) { await this.checkDepartment(b.departmentId); const s = await Services.create({ ...b }); await audit(me, 'service.create', { targetId: s._id, data: b }); return out(s.toObject()); }

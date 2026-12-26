@@ -5,6 +5,7 @@ import { randomUUID } from 'node:crypto';
 import type { ClientSession } from 'mongoose';
 import { conflicts } from '../common/allergy.js';
 import { Int, Nested, Num, OneOf, PageQuery, Str } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me, PatientOnly } from '../common/http.js';
 import { changed } from '../common/live.js';
 import { dateText, isDay, start, today } from '../common/time.js';
@@ -115,7 +116,7 @@ export class AdmissionsController {
   @Can('admissions.read') @Get() @ApiOperation({ summary: 'Inpatients' })
   async list(@Query() q: AdmissionSearch) {
     const filter: any = { ...(q.open ? { open: true } : {}), ...(q.status ? { status: q.status } : {}), ...(q.patientId ? { patientId: q.patientId } : {}) }; if (q.wardId) filter._id = { $in: (await BedStays.find({ wardId: q.wardId, open: true }, 'admissionId').lean()).map((x: any) => x.admissionId) };
-    const [items, total] = await Promise.all([Admissions.find(filter).sort({ open: -1, admittedAt: -1 }).skip(q.offset).limit(q.limit).lean(), Admissions.countDocuments(filter)]); return { items: await admissionView(items), total };
+    const [items, total] = await Promise.all([sorted(Admissions, filter, q, { number: 'number', patient: { through: [[Patients, 'patientId']], field: 'name' }, doctor: { through: [[Doctors, 'doctorId'], [Users, 'userId']], field: 'name' }, admittedAt: 'admittedAt', status: 'status' }, () => Admissions.find(filter).sort({ open: -1, admittedAt: -1 }).skip(q.offset).limit(q.limit).lean()), Admissions.countDocuments(filter)]); return { items: await admissionView(items), total };
   }
   private async get(id: string) { const a: any = await Admissions.findById(id).lean(); if (!a) throw new NotFoundException('Admission not found'); return a; }
   @Can('admissions.read') @Get(':id') @ApiOperation({ summary: 'One admission with all beds' }) async one(@IdParam() id: string) { return (await admissionView([await this.get(id)]))[0]; }

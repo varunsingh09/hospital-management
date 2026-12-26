@@ -1,0 +1,25 @@
+/** Every text of src/pages/login.tsx. Change the words here; the names on the left stay. */
+import type { Part } from './common';
+export const TEXT = {
+  ashaRao: 'Asha Rao',
+  secondStep: 'Second step',
+  almostDone: 'Almost done',
+  logInToTheAdministration: 'Log in to the administration',
+  theDataOfIsRestoredPlease: (restored: Part) => `The data of ${restored} is restored. Please log in again.`,
+  twoStepLoginIsOnKeep: 'Two-step login is on. Keep these recovery codes in a safe place. Each works once if you lose your phone. They are not shown again.',
+  iHaveSavedTheCodes: 'I have saved the codes',
+  yourRoleNeedsTwoStepLogin: 'Your role needs two-step login. Scan this code with an authenticator app on your phone, then enter the 6 digits it shows.',
+  orTypeThisKey: 'Or type this key:',
+  codeFromTheApp: 'Code from the app',
+  codeFromYourAuthenticatorAppOr: 'Code from your authenticator app, or a recovery code',
+  enterTheCode: 'Enter the code',
+  enterYourEmail: 'Enter your email',
+  password: 'Password',
+  logIn: 'Log in',
+  itIsOnSaveTheseRecovery: 'It is on. Save these recovery codes; they are not shown again.',
+  onAfterALostPhoneUse: 'On. After a lost phone, use a recovery code or ask an administrator to reset it.',
+  digits6: '6 digits',
+  turnOn: 'Turn on',
+  offWithItAStolenPassword: 'Off. With it, a stolen password alone is not enough to get in.',
+  setUpTwoStepLogin: 'Set up two-step login',
+};

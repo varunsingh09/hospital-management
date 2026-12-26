@@ -1,4 +1,5 @@
 /** A real MongoDB replica set for every run, real HTTP. Set TEST_MONGODB_URL to use your own; its database is dropped. */
+import assert from 'node:assert/strict';
 import { MongoMemoryReplSet } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
 import { AddressInfo } from 'node:net';
@@ -30,4 +31,12 @@ export async function boot(extra: Record<string, string> = {}) {
   async function patientLogin(mobile = `+9199000${String(10_000 + ++n)}`) { await call('POST', '/auth/patient/code', { mobile }); const r = await call('POST', '/auth/patient/login', { mobile, code: code(mobile) }); return { mobile, token: r.body.accessToken as string, id: r.body.user.id as string }; }
   const person = (x: object = {}) => ({ name: 'Asha Rao', gender: 'FEMALE', dateOfBirth: '1988-04-12', mobile: `+9198000${String(10_000 + ++n)}`, consent: true, ...x });
   return { app, base, call, staff, code, patientLogin, person, models, PASSWORD, close: async () => { if (!own) await mongoose.connection.dropDatabase(); await app.close(); await own?.stop(); } };
+}
+/** Sorts every list by each of its columns, both ways: the rows stay the same ones. */
+export async function everyOrder(get: (path: string) => Promise<{ status: number; body: any }>, p: string) {
+  for (const path of ['/patients', `/patients/${p}/access-log`, '/staff', '/audit-logs', '/server-logs', '/ambulance-trips', '/invoices', '/refunds', '/claims', '/leaves', '/expenses', '/feedback', '/services', '/appointments', '/admissions', '/lab/orders', '/medicines', '/purchase-orders', '/pharmacy/queue', '/notifications', '/messages']) {
+    const wrong = await get(`${path}?sort=password`); if (wrong.status === 404) assert.fail(path); assert.equal(wrong.status, 400, path); const columns = wrong.body.message.split(': ')[1].split(', ');
+    const all = (await get(`${path}?limit=100`)).body.items.map((x: any) => x.id).sort();
+    for (const c of columns) for (const s of [c, `-${c}`]) { const r = await get(`${path}?limit=100&sort=${s}`); assert.equal(r.status, 200, `${path} ${s} ${JSON.stringify(r.body)}`); if (!path.includes('log')) assert.deepEqual(r.body.items.map((x: any) => x.id).sort(), all, `${path} ${s}`); }
+  }
 }

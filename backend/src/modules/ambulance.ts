@@ -2,6 +2,7 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, HttpCode, NotFoundException, Patch, Post, Query } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Bool, Int, Num, OneOf, PageQuery, Str, When } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me } from '../common/http.js';
 import { changed } from '../common/live.js';
 import { isDay, plusDays, start, today } from '../common/time.js';
@@ -48,7 +49,7 @@ export class AmbulanceController {
   @Can('ambulance.read') @Get('ambulance-trips') @ApiOperation({ summary: 'Calls and trips. Open ones: urgent first, then the oldest; otherwise the newest first' })
   async trips(@Query() q: TripSearch) {
     if (q.day && !isDay(q.day)) throw new BadRequestException('This date does not exist'); const f: any = { ...(q.open ? { open: q.open === 'true' } : {}), ...(q.ambulanceId ? { ambulanceId: q.ambulanceId } : {}), ...(q.day ? { createdAt: { $gte: start(q.day), $lt: start(plusDays(q.day, 1)) } } : {}) };
-    const [l, total]: any[] = await Promise.all([AmbulanceTrips.find(f).sort(q.open === 'true' ? { urgent: -1, createdAt: 1 } : { createdAt: -1 }).skip(q.offset).limit(q.limit).lean(), AmbulanceTrips.countDocuments(f)]);
+    const [l, total]: any[] = await Promise.all([sorted(AmbulanceTrips, f, q, { createdAt: 'createdAt', patient: { through: [[Patients, 'patientId']], field: 'name', otherwise: '$patientName' }, kind: 'kind', ambulance: { through: [[Ambulances, 'ambulanceId']], field: 'name' }, km: { value: '$km' }, price: { value: '$farePaise' }, status: 'status' }, () => AmbulanceTrips.find(f).sort(q.open === 'true' ? { urgent: -1, createdAt: 1 } : { createdAt: -1 }).skip(q.offset).limit(q.limit).lean()), AmbulanceTrips.countDocuments(f)]);
     const [a, p]: any[] = await Promise.all([Ambulances.find({ _id: { $in: l.map((t: any) => t.ambulanceId).filter(Boolean) } }, 'plate name').lean(), Patients.find({ _id: { $in: l.map((t: any) => t.patientId).filter(Boolean) } }, 'name uhid gender dateOfBirth').lean()]); const one = (list: any[], id: unknown) => { const x = list.find((y) => String(y._id) === String(id)); return x ? out(x) : null; };
     return { items: l.map((t: any) => ({ ...out(t), ambulance: one(a, t.ambulanceId), patient: one(p, t.patientId), next: NEXT[t.status] })), total };
   }

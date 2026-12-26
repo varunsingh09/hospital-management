@@ -22,6 +22,7 @@ export const Strs = (o: Opt & { many?: number } = {}) => field(o, { type: [Strin
 export class PageQuery {
   @Int({ optional: true, min: 1, max: 100, example: 20, description: 'How many; default 20' }) limit = 20;
   @Int({ optional: true, max: 100_000, example: 0, description: 'How many to leave out from the start; default 0' }) offset = 0;
+  @Str({ optional: true, max: 40, pattern: /^-?[A-Za-z]+$/, description: 'Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones' }) sort?: string;
 }
 /** An object, or a list of them, each checked by its own rules. */
 export const Nested = (of: () => any, many = false) => (target: object, key: string) => {

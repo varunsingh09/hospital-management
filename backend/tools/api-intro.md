@@ -42,7 +42,7 @@ Other variables, such as `$STAFF` or `$NEW_DEPARTMENT`, are the `id` from the an
 - **Format:** JSON. Unknown fields are refused.
 - **Times** are ISO 8601. Answers are in UTC; send any time zone, such as `+05:30`. A date of birth is `YYYY-MM-DD`.
 - **Mobile numbers** are written `+919812345678`.
-- **Lists** take `limit` (up to 100) and `offset`, and answer `{ "items": [...], "total": 128 }`.
+- **Lists** take `limit` (up to 100) and `offset`, and answer `{ "items": [...], "total": 128 }`. `sort=name` sorts over all pages, `sort=-name` the other way round; a name that a list does not know is answered with the possible ones.
 - **`version`:** a patient record and its medical summary carry one. Send the one you have seen when you change something, so that nobody overwrites the work of somebody else.
 - **`X-Request-Id`:** every answer has one. Send your own (8 to 64 letters, digits, `-`, `_`) to follow a request through several systems.
 - **Requests per minute:** 300 per login, and fewer for logging in. The limits are set in `.env`.

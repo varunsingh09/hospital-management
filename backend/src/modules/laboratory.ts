@@ -4,6 +4,7 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import type { Response } from 'express';
 import PDFDocument from 'pdfkit';
 import { Bool, Int, Nested, Num, OneOf, PageQuery, Str, Strs } from '../common/fields.js';
+import { sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me, PatientOnly } from '../common/http.js';
 import { letterhead } from '../common/brand.js';
 import { sha256 } from '../common/crypto.js';
@@ -51,7 +52,7 @@ export class LaboratoryController {
   }
   @Can('lab.read') @Get('orders') @ApiOperation({ summary: 'Orders, most urgent first' })
   async orders(@Query() q: OrderSearch) {
-    const f: any = { ...(q.status === 'OPEN' ? { status: { $nin: ['RELEASED', 'CANCELLED'] } } : q.status ? { status: q.status } : {}), ...(q.patientId ? { patientId: q.patientId } : {}), ...(q.q ? { number: q.q.trim().toUpperCase() } : {}) }; const oid = q.patientId && LabOrders.base.Types.ObjectId.createFromHexString(q.patientId); const [items, total]: any = await Promise.all([LabOrders.aggregate([{ $match: { ...f, ...(oid ? { patientId: oid } : {}) } }, { $addFields: { w: q.status === 'OPEN' ? { $indexOfArray: [['STAT', 'URGENT', 'ROUTINE'], '$priority'] } : 0 } }, { $sort: { w: 1, createdAt: q.status === 'OPEN' ? 1 : -1 } }, { $skip: q.offset }, { $limit: q.limit }, { $project: { w: 0 } }]), LabOrders.countDocuments(f)]);
+    const f: any = { ...(q.status === 'OPEN' ? { status: { $nin: ['RELEASED', 'CANCELLED'] } } : q.status ? { status: q.status } : {}), ...(q.patientId ? { patientId: q.patientId } : {}), ...(q.q ? { number: q.q.trim().toUpperCase() } : {}) }; const oid = q.patientId && LabOrders.base.Types.ObjectId.createFromHexString(q.patientId); const [items, total]: any = await Promise.all([sorted(LabOrders, f, q, { createdAt: 'createdAt', patient: { through: [[Patients, 'patientId']], field: 'name' }, orderedBy: { through: [[Users, 'orderedBy']], field: 'name' }, status: 'status' }, () => LabOrders.aggregate([{ $match: { ...f, ...(oid ? { patientId: oid } : {}) } }, { $addFields: { w: q.status === 'OPEN' ? { $indexOfArray: [['STAT', 'URGENT', 'ROUTINE'], '$priority'] } : 0 } }, { $sort: { w: 1, createdAt: q.status === 'OPEN' ? 1 : -1 } }, { $skip: q.offset }, { $limit: q.limit }, { $project: { w: 0 } }])), LabOrders.countDocuments(f)]);
     const [p, u, t]: any[] = await Promise.all([Patients.find({ _id: { $in: items.map((o: any) => o.patientId) } }, 'name uhid gender dateOfBirth').lean(), Users.find({ _id: { $in: items.map((o: any) => o.orderedBy) } }, 'name').lean(), LabTests.find({ _id: { $in: items.flatMap((o: any) => o.tests.map((x: any) => x.testId)) } }, 'sample section').lean()]); const [pm, um, tm] = [p, u, t].map((l: any[]) => new Map(l.map((x) => [String(x._id), out(x)])));
     return { items: items.map((o: any) => ({ ...out(o), patient: pm.get(String(o.patientId)), orderedByName: um.get(String(o.orderedBy))?.name, tests: o.tests.map((x: any) => ({ ...out(x), sample: tm.get(String(x.testId))?.sample ?? null })) })), total };
   }

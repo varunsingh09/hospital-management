@@ -50,6 +50,13 @@ On a phone or a narrow window the menu is hidden; open it with the button at the
 
 Every date field in the panel, on the website and in the apps opens a calendar. You can also type the date, such as 12/04/1988. Select the month or the year at the top of the calendar to jump further.
 
+### Tables
+
+![Patients, sorted by name](images/tables.png)
+
+- **Sort:** select the name of a column. The first time sorts upwards, the second downwards, the third brings back the usual order. An arrow shows which column counts. Long lists are sorted over all pages, not only the one you see; empty fields stand last. Columns without arrows cannot be sorted.
+- **Pages:** the bar below shows which rows you see and how many there are. Choose 10, 25, 50 or 100 rows at its right end; this browser remembers it for every table. Short tables of up to 10 rows inside a page have no bar.
+
 ### Search
 
 ![Search](images/search.png)
@@ -151,6 +158,8 @@ This is the state after installation; the super admin can change it. Everybody c
 ![Login](images/login.png)
 
 Enter your email and password. After five wrong passwords the login is locked for 15 minutes.
+
+On the start page, select "Check in" when you begin to work and "Check out" when you go (see [Attendance](#attendance)). If you do not see it, your login is not connected with an employee yet; ask HR.
 
 If your role needs two-step login, you set it up at the first login:
 
@@ -390,7 +399,7 @@ Employees are all people who work here; Staff are the logins. Connect the two un
 
 ![Start page of the owner](images/dashboard.png)
 
-The upper part is about today: appointments by the hour, emergency, beds, income. "Needs attention" leads to open tests, medicines that run low, refunds to decide and new feedback. Below, "How the hospital is doing" compares a period of your choice with the same number of days before it.
+The upper part is about today: appointments by the hour, emergency, beds, income. "Needs attention" leads to open tests, medicines that run low, refunds to decide, new feedback, calls that wait for an ambulance, and for the super admin a missing backup. Below, "How the hospital is doing" compares a period of your choice with the same number of days before it.
 
 ### Feedback
 
@@ -549,7 +558,7 @@ For doctors and nurses on their way through the house. The login is the same as 
 
 | ![Wards](images/staff-wards.png) | ![Me](images/staff-me.png) |
 |---|---|
-| Inpatients by bed | Duty plan, leave, notifications |
+| Inpatients by bed | Check in and out, duty plan, leave, notifications |
 
 The days of a leave can be typed or chosen from the calendar. When you finish a visit, "On a date" opens the calendar for the follow-up.
 
@@ -559,7 +568,7 @@ The days of a leave can be typed or chosen from the calendar. When you finish a 
 
 ![My login](images/me.png)
 
-Change your password, set up two-step login, and end logins on other devices. Always log out on a shared computer.
+See your attendance and ask for a correction, ask for leave, change your password, set up two-step login, and end logins on other devices. Always log out on a shared computer.
 
 ![On a phone](images/phone.png)
 
@@ -576,5 +585,10 @@ Change your password, set up two-step login, and end logins on other devices. Al
 | This is more than what is still to be paid | Somebody else took a payment in the meantime. Reload the page |
 | Only ... in stock | Give less, or enter the goods that have arrived |
 | Somebody else has to decide about your own request | Ask a colleague with the same right |
+| Your login is not connected with an employee record | Ask HR to choose your login under Employees |
+| Checked in already; Not checked in | Reload the page. For a forgotten time ask for a correction under "My login" |
+| You can check in and out only in the hospital network | Use the WLAN of the hospital |
+| Your role may not delete or cancel this | The super admin has taken this out of your role |
+| The data of the hospital is being restored | Wait a few minutes, then log in again |
 | Something went wrong on our side. Request number: ... | Give the number to your administrator |
 | The server cannot be reached | Check the network; then ask your administrator |

@@ -5,6 +5,7 @@ import type { ClientSession } from 'mongoose';
 import { BRAND, contrastWithWhite, readLogo } from '../common/brand.js';
 import { hashPassword } from '../common/crypto.js';
 import { Bool, Nested, OneOf, PageQuery, Str, Strs, When } from '../common/fields.js';
+import { direction, sorted } from '../common/sorting.js';
 import { audit, Caller, Can, IdParam, Me, Public, startsWith } from '../common/http.js';
 import { LEVELS, logDays, readLog } from '../common/log.js';
 import { LIMITABLE, operationsOf } from '../common/operations.js';
@@ -53,7 +54,7 @@ export class HospitalController {
   async setSettings(@Me() me: Caller, @Body() b: SettingsChange) { checkHours(b.hours); if (b.brandColor && contrastWithWhite(b.brandColor) < 4.5) throw new BadRequestException('White text on this colour is hard to read. Please choose a darker one'); const s = await HospitalSettings.findByIdAndUpdate('hospital', b, { returnDocument: 'after' }).lean(); await audit(me, 'settings.change', { data: b }); return out(s); }
 
   @ApiBearerAuth() @Can('logs.read') @Get('server-logs') @ApiOperation({ summary: 'Log of this server, newest first' })
-  async serverLogs(@Query() q: ServerLogSearch) { const days = logDays(); return { on: !!config.log.dir && config.log.level !== 'off', days, ...(await readLog(q.day ?? days[0] ?? '', q)) }; }
+  async serverLogs(@Query() q: ServerLogSearch) { direction(q, ['time']); const days = logDays(); return { on: !!config.log.dir && config.log.level !== 'off', days, ...(await readLog(q.day ?? days[0] ?? '', q)) }; }
 
   @ApiBearerAuth() @Can('reports.read') @Get('dashboard') @ApiOperation({ summary: 'Key figures of the modules that exist; default: last 30 days' })
   async dashboard(@Query() q: Period) {
@@ -73,13 +74,14 @@ export class HospitalController {
   }
 }
 
+const STAFF = 'name email mobile role status departmentId mfa.enabledAt createdAt';
 @ApiTags('Staff and roles') @ApiBearerAuth() @Controller()
 export class StaffController {
   @Can('staff.read') @Get('staff') @ApiOperation({ summary: 'Staff logins' })
   async list(@Query() q: StaffSearch) {
     const filter: any = { role: q.worksAs ? { $in: (await rolesThatAre(q.worksAs)).filter((r) => r !== 'PATIENT' && (!q.role || r === q.role)) } : { ...(q.role ? { $eq: q.role } : {}), $ne: 'PATIENT' }, ...(q.status ? { status: q.status } : {}) };
     if (q.q) filter.$or = [{ email: startsWith(q.q.toLowerCase()) }, { name: new RegExp(startsWith(q.q).source.replace('^', '(^|\\s)'), 'i') }];
-    const [items, total] = await Promise.all([Users.find(filter, 'name email mobile role status departmentId mfa.enabledAt createdAt').sort({ name: 1 }).skip(q.offset).limit(q.limit).lean(), Users.countDocuments(filter)]);
+    const [items, total] = await Promise.all([sorted(Users, filter, q, { name: 'name', role: 'role', department: { through: [[Departments, 'departmentId']], field: 'name' }, email: { value: '$email' }, twoStep: { value: { $ne: [{ $ifNull: ['$mfa.enabledAt', null] }, null] } }, status: 'status' }, () => Users.find(filter, STAFF).sort({ name: 1 }).skip(q.offset).limit(q.limit).lean(), STAFF), Users.countDocuments(filter)]);
     return { items: items.map((u: any) => ({ ...out(u), mfaOn: !!u.mfa?.enabledAt })), total };
   }
   /** For choosing a care team: names only, for those who may choose. */
@@ -176,7 +178,7 @@ export class StaffController {
   @Can('audit.read') @Get('audit-logs') @ApiOperation({ summary: 'Who did what' })
   async logs(@Query() q: LogSearch) {
     const filter: any = { ...(q.action ? { action: startsWith(q.action) } : {}), ...(q.from || q.to ? { createdAt: { ...(q.from ? { $gte: new Date(q.from) } : {}), ...(q.to ? { $lte: new Date(q.to) } : {}) } } : {}) };
-    const [rows, total] = await Promise.all([AuditLogs.find(filter).sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean() as any, AuditLogs.countDocuments(filter)]);
+    const [rows, total] = await Promise.all([sorted(AuditLogs, filter, q, { createdAt: 'createdAt', actorRole: 'actorRole', action: 'action', ip: 'ip' }, () => AuditLogs.find(filter).sort({ createdAt: -1 }).skip(q.offset).limit(q.limit).lean()), AuditLogs.countDocuments(filter)]);
     const [people, patients] = await Promise.all([Users.find({ _id: { $in: rows.map((r: any) => r.actorId) } }, 'name mobile').lean(), Patients.find({ _id: { $in: rows.map((r: any) => r.patientId).filter(Boolean) } }, 'uhid').lean()]);
     const name = new Map(people.map((u: any) => [String(u._id), u.name ?? u.mobile])); const uhid = new Map(patients.map((p: any) => [String(p._id), p.uhid]));
     return { items: rows.map((r: any) => ({ ...out(r), actor: name.get(String(r.actorId)) ?? '', uhid: uhid.get(String(r.patientId)) ?? null })), total };

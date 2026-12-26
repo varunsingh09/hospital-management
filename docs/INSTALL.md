@@ -1,34 +1,127 @@
-# Installation guide
+# Prerequisites and installation
 
-## Contents
+One guide in four separate parts. For a first try you need only parts 1 and 2.
 
-- [What you need](#what-you-need)
-- [Install in one step](#install-in-one-step)
-- [First login](#first-login)
-- [Start and stop](#start-and-stop)
-- [Settings](#settings)
-- [Database](#database)
-- [Email, SMS and WhatsApp](#email-sms-and-whatsapp)
-- [Online payments](#online-payments)
-- [Swagger](#swagger)
-- [Backup and restore](#backup-and-restore)
-- [Server log](#server-log)
-- [Tests](#tests)
-- [Problems](#problems)
-- [Before production](#before-production)
+| Part | What it is for | Chapters |
+|---|---|---|
+| [Part 1: Prerequisites](#part-1-prerequisites) | What must be there **before** you install | [The computer](#the-computer), [Software](#software), [Ports and internet](#ports-and-internet), [Accounts and keys](#accounts-and-keys), [Information from the hospital](#information-from-the-hospital), [Check that everything is ready](#check-that-everything-is-ready) |
+| [Part 2: Installation](#part-2-installation) | Install, log in, first steps, update | [Install in one step](#install-in-one-step), [First login](#first-login), [First steps after the installation](#first-steps-after-the-installation), [MongoDB on Ubuntu 24.04](#mongodb-on-ubuntu-2404), [Start and stop](#start-and-stop), [Update](#update), [Move to another computer, or remove](#move-to-another-computer-or-remove) |
+| [Part 3: Settings](#part-3-settings) | Database, messages, payments, backup, logs | [Settings](#settings), [Database](#database), [Email, SMS and WhatsApp](#email-sms-and-whatsapp), [Online payments](#online-payments), [Swagger](#swagger), [Backup and restore](#backup-and-restore), [Server log](#server-log) |
+| [Part 4: Help](#part-4-help) | Tests, problems, before production | [Tests](#tests), [Problems](#problems), [Before production](#before-production) |
 
-## What you need
+# Part 1: Prerequisites
 
-| | |
+Nothing in this part changes the hospital program. Work through it once, then go to [part 2](#part-2-installation).
+
+## The computer
+
+| | Needed | Better |
+|---|---|---|
+| System | Ubuntu 22.04 or 24.04, or another Linux of the same age | Ubuntu 24.04 |
+| Processor | 64 bit with AVX (MongoDB needs it; nearly every PC since 2011 has it) | 4 cores |
+| Memory | 2 GB free. The program itself uses about 800 MB | 8 GB in the computer |
+| Disk | 2 GB free, 3 GB with the phone apps, and room for backups | An SSD, and a second disk for copies of the backups |
+| Always on | Only for a real hospital: the nightly backup runs between 2 and 4 | A battery (UPS) |
+
+The program was tested on Linux. It is written so that it should also run on macOS and on Windows, but nobody has tried that; on Windows use WSL with Ubuntu.
+
+## Software
+
+**Always needed**
+
+| Software | Version | Check | Install |
+|---|---|---|---|
+| Node.js with npm | 22.9 or newer | `node -v` | See below |
+
+The Node.js of Ubuntu itself (`apt install nodejs`) is too old. Install it with nvm:
+
+```
+sudo apt-get install -y curl
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
+```
+
+Close the terminal, open a new one, then:
+
+```
+nvm install 22
+node -v
+```
+
+Or download it from https://nodejs.org.
+
+**Only for some things**
+
+| Software | Needed for |
 |---|---|
-| Node.js | 22.9 or newer, with npm. Check with `node -v` |
-| Internet | For the first installation |
-| Free ports | 4000 (backend), 5180 (panel), 5190 (website), 27027 (MongoDB of the project) |
-| Free space | About 2 GB with all packages |
+| MongoDB 8.0 | An own database on this computer instead of the one that comes with the project. See [MongoDB on Ubuntu](#mongodb-on-ubuntu-2404). A first try does not need it |
+| Redis | Only production, for limits that several servers share |
+| Android Studio; Xcode on a Mac | Only to build the [phone apps](APPS.md#build-for-phones) |
+| Chromium | Only for the browser tests; the command in [Tests](#tests) installs it |
+| `jq` | Only for the examples in the [API reference](API.md) |
 
-If Node.js is missing or older: download it from https://nodejs.org, or with nvm run `nvm install 22`.
+You do **not** need Docker, a web server, PHP or a mail server.
 
-You do **not** need to install MongoDB or Redis: a MongoDB for this project is downloaded. If you prefer an installed one, see [Database](#database).
+## Ports and internet
+
+These ports must be free. Each can be changed in `.env`.
+
+| Port | Used by | Setting |
+|---|---|---|
+| 4000 | Backend | `PORT` |
+| 5180 | Admin panel | `ADMIN_PORT` |
+| 5190 | Website and patient app | `WEBSITE_PORT` |
+| 27027 | Database that comes with the project | `MONGODB_LOCAL_PORT` |
+| 27017 | Only if you install MongoDB yourself | In `MONGODB_URL` |
+
+The first installation needs the internet: `registry.npmjs.org` for the packages and `fastdl.mongodb.org` for the database, together a few hundred MB. Afterwards the program runs without it, except for SMS, email, WhatsApp, push messages and online payments.
+
+## Accounts and keys
+
+**None is needed for a first try:** messages appear on the screen, and a test payment is built in. For real use, order them early; some take weeks.
+
+| For | You need | Where to enter it |
+|---|---|---|
+| Online payments | Razorpay or Cashfree account with key id and secret | Panel, Money, Online payments |
+| SMS in India | MSG91 account, DLT registration, and an approved template for each text. Or Twilio | `.env` |
+| Email | A mail server: Gmail with an app password, Zoho, Amazon SES | `.env` |
+| WhatsApp | WhatsApp Business account at Meta, and approved templates | `.env` |
+| Push messages of the apps | Firebase project | `.env`, see [Website and apps](APPS.md#push-messages) |
+| Apps in the stores | Google Play and Apple Developer accounts | At Google and Apple |
+| Reports of gateways and of WhatsApp | A server on the internet with a domain and https | `PUBLIC_API_URL` |
+
+Never send keys or passwords by chat or email, and never put them into git.
+
+## Information from the hospital
+
+The program comes with invented examples. Have the real ones ready:
+
+- Name, address, phone, emergency number, GSTIN, registration number, colour and logo (PNG or JPEG, at most 120 KB)
+- Departments, wards and beds with prices, services with prices and GST
+- Doctors with registration number, fee and consulting hours
+- Laboratory tests with units and limits, **set by your laboratory**; medicines with stock
+- Staff with role, department and shift; weekly days off and holidays
+- Ambulances with number plates, prices and the dates of their papers
+
+## Check that everything is ready
+
+```
+node -v
+npm -v
+free -h
+df -h .
+command -v ss >/dev/null && ! ss -ltn | grep -E ':(4000|5180|5190|27027) ' && echo "ports are free"
+grep -q avx /proc/cpuinfo && echo "processor is fine"
+```
+
+- [ ] `node -v` shows v22.9 or newer
+- [ ] At least 2 GB of memory and 2 GB of disk are free
+- [ ] The line "ports are free" appears. Otherwise another program, or this one, uses the port that is shown
+- [ ] The line "processor is fine" appears
+- [ ] The project folder is on this computer and you may write into it
+
+# Part 2: Installation
+
+Everything from [part 1](#part-1-prerequisites) is ready.
 
 ## Install in one step
 
@@ -69,56 +162,23 @@ Open http://localhost:5180.
 
 Patients log in on the website under "Patient login" with any mobile number and the code `TEST_LOGIN_CODE`.
 
-The [user guide](USER_GUIDE.md) explains the panel. The phone apps are explained in [Website and apps](APPS.md).
+The [user guide](USER_GUIDE.md) explains the panel, the [super admin guide](SUPER_ADMIN.md) the control of the whole system. The phone apps are explained in [Website and apps](APPS.md).
 
-## Start and stop
+## First steps after the installation
 
-| | |
-|---|---|
-| Start | `npm start` |
-| Stop | Ctrl+C. The data stays |
-| After an update of the code | `npm run setup`, then `npm start` |
-| Look into the database | `npm run db`, see [Look at the records](#look-at-the-records) |
-| Fresh example data | With `MONGODB_URL=local`: stop, delete the folder `.data/mongodb`, `npm run setup`. **This deletes all data** |
+As super admin, in the panel:
 
-## Settings
+1. **My login** (your name, bottom left): change the password and turn on two-step login.
+2. **System, Hospital settings:** name, address, colour and logo.
+3. **System, Backup and restore:** select "Back up now", then "Check". If the computer is off at night, change the settings there.
+4. **Copy `.env` to a safe place.** Without its `DATA_KEY` no backup can be opened.
+5. **People, Staff logins:** give everybody an own login, and suspend the test logins that you do not need.
+6. **People, Employees:** choose the login of each person, so that check-in and leave work.
+7. **Money, Online payments:** connect a gateway, and switch the "Test payment" off before real patients pay.
 
-All settings are in `.env` and explained there line by line. After a change, stop and start again. Never commit `.env`.
+## MongoDB on Ubuntu 24.04
 
-| Group | Settings |
-|---|---|
-| Names | `PUBLIC_PRODUCT_NAME`, used until a name is entered in the panel |
-| Addresses | `PORT`, `ADMIN_PORT`, `CORS_ORIGINS`, `TRUST_PROXY_HOPS` |
-| Database | `MONGODB_URL`, `MONGODB_LOCAL_PORT`, `REDIS_URL` |
-| Test logins | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `TEST_STAFF_PASSWORD`, `TEST_LOGIN_CODE` |
-| Login | `JWT_SECRET`, `DATA_KEY`, `MFA_ROLES` |
-| How long logins last | `ACCESS_TOKEN_MINUTES`, `STAFF_SESSION_HOURS`, `PATIENT_SESSION_DAYS` |
-| Lock after wrong tries | `MAX_FAILED_LOGINS`, `LOCK_MINUTES` |
-| Limits | `RATE_PER_LOGIN`, `RATE_PER_ADDRESS` |
-| [Messages](#email-sms-and-whatsapp) | `EMAIL_PROVIDER`, `SMS_PROVIDER`, `WHATSAPP_PROVIDER`, `MESSAGES_...`, `PANEL_URL` |
-| [Website and apps](APPS.md) | `WEBSITE_...`, `PUBLIC_API_URL`, `APP_ID`, `APP_VERSION` |
-| [Online payments](#online-payments) | `TEST_PAYMENTS`, `RAZORPAY_...`, `CASHFREE_...` |
-| [Swagger](#swagger) | `SWAGGER_...` |
-| [Backup](#backup-and-restore) | `BACKUP_DIR`, `BACKUP_COPY_DIR` |
-| [Server log](#server-log) | `LOG_...` |
-
-**Two-step login** is off in the test settings. `MFA_ROLES=SUPER_ADMIN,HOSPITAL_ADMIN` turns it on for these roles.
-
-**`DATA_KEY`** encrypts ABHA numbers and two-step secrets. Keep a copy in a safe place: without it neither they nor the backups can be read again.
-
-## Database
-
-There are three ways. `MONGODB_URL` in `.env` decides.
-
-| `MONGODB_URL` | Where the data is |
-|---|---|
-| `local` | A MongoDB that runs only together with this project, on port 27027. Data in `.data/mongodb`. This is the state after installation |
-| `mongodb://127.0.0.1:27017/hms?replicaSet=hms` | A MongoDB installed on this computer. `npm run mongodb` enters this for you |
-| `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/hms` | MongoDB Atlas |
-
-MongoDB must run as a replica set, because registration, bills and stock use transactions. The first way and Atlas always do; `npm run mongodb` sets it up.
-
-### MongoDB on Ubuntu 24.04
+Not needed for a first try. Choose this if the data should be in a database of its own on this computer.
 
 **1. Install it.** The first line removes older MongoDB sources; one for another Ubuntu leads to "unmet dependencies".
 
@@ -153,6 +213,71 @@ If MongoDB is not installed yet, `npm run mongodb` tries to install it as well (
 | Is it running? | `systemctl status mongod` |
 | Start it | `sudo systemctl start mongod` |
 | Its own log | `sudo journalctl -u mongod -n 50` |
+
+## Start and stop
+
+| | |
+|---|---|
+| Start | `npm start` |
+| Stop | Ctrl+C. The data stays |
+| Look into the database | `npm run db`, see [Look at the records](#look-at-the-records) |
+| Fresh example data | With `MONGODB_URL=local`: stop, delete the folder `.data/mongodb`, `npm run setup`. **This deletes all data**; the backups in `.data/backups` stay |
+
+## Update
+
+1. In the panel, "Back up now".
+2. Stop with Ctrl+C and copy the new files over the old ones. `.env` and `.data` stay as they are.
+3. `npm run setup` installs new packages and adds new settings to `.env`. Your values and data stay.
+4. `npm start`. New collections, and new rights for the roles that came with the program, are added by themselves. For your own roles tick new rights yourself.
+
+## Move to another computer, or remove
+
+**Move:** install on the new computer, put the `DATA_KEY` of the old `.env` into the new one, start once, copy the newest file from `.data/backups` into the same folder there, and restore it in the panel. Then enter the other settings of the old `.env`.
+
+**Remove:** stop the program and delete the project folder. This also deletes `.data` with the database of the project **and the backups**; copy them first if you may need them. A MongoDB that you installed yourself, and the data in it, stays.
+
+# Part 3: Settings
+
+## Settings
+
+All settings are in `.env` and explained there line by line. After a change, stop and start again. Never commit `.env`.
+
+| Group | Settings |
+|---|---|
+| Kind of system | `NODE_ENV`: `development` for testing, `production` for real use, see [Before production](#before-production) |
+| Names | `PUBLIC_PRODUCT_NAME`, used until a name is entered in the panel |
+| Addresses | `PORT`, `ADMIN_PORT`, `CORS_ORIGINS`, `TRUST_PROXY_HOPS` |
+| Database | `MONGODB_URL`, `MONGODB_LOCAL_PORT`, `REDIS_URL` |
+| Test logins | `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `TEST_STAFF_PASSWORD`, `TEST_LOGIN_CODE` |
+| Login | `JWT_SECRET`, `DATA_KEY`, `MFA_ROLES` |
+| How long logins last | `ACCESS_TOKEN_MINUTES`, `STAFF_SESSION_HOURS`, `PATIENT_SESSION_DAYS` |
+| Lock after wrong tries | `MAX_FAILED_LOGINS`, `LOCK_MINUTES` |
+| Limits | `RATE_PER_LOGIN`, `RATE_PER_ADDRESS` |
+| [Messages](#email-sms-and-whatsapp) | `EMAIL_PROVIDER`, `SMS_PROVIDER`, `WHATSAPP_PROVIDER`, `MESSAGES_...`, `PANEL_URL` |
+| [Website and apps](APPS.md) | `WEBSITE_PORT`, `WEBSITE_URL`, `PUBLIC_API_URL`, `APP_ID`, `APP_VERSION` |
+| [Push messages](APPS.md#push-messages) | `PUSH_PROVIDER`, `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY` |
+| [Online payments](#online-payments) | `TEST_PAYMENTS`, `RAZORPAY_...`, `CASHFREE_...` |
+| [Swagger](#swagger) | `SWAGGER_...` |
+| [Backup](#backup-and-restore) | `BACKUP_DIR`, `BACKUP_COPY_DIR` |
+| [Server log](#server-log) | `LOG_...` |
+
+**Two-step login** is off in the test settings. `MFA_ROLES=SUPER_ADMIN,HOSPITAL_ADMIN` turns it on for these roles. For a single role, also one of your own, the super admin can switch it on in the panel.
+
+**`DATA_KEY`** encrypts ABHA numbers, two-step secrets, the keys of the payment gateways and the backups. Keep a copy in a safe place: without it none of these can be read again.
+
+**Set in the panel, not here:** name, colour and logo of the hospital, opening hours, roles, prices, texts of messages, payment gateways, times of the backup, and shifts and rules of the attendance.
+
+## Database
+
+There are three ways. `MONGODB_URL` in `.env` decides.
+
+| `MONGODB_URL` | Where the data is |
+|---|---|
+| `local` | A MongoDB that runs only together with this project, on port 27027. Data in `.data/mongodb`. This is the state after installation |
+| `mongodb://127.0.0.1:27017/hms?replicaSet=hms` | A MongoDB installed on this computer. `npm run mongodb` enters this for you, see [MongoDB on Ubuntu](#mongodb-on-ubuntu-2404) |
+| `mongodb+srv://USER:PASSWORD@CLUSTER.mongodb.net/hms` | MongoDB Atlas |
+
+MongoDB must run as a replica set, because registration, bills and stock use transactions. The first way and Atlas always do; `npm run mongodb` sets it up.
 
 ### Atlas
 
@@ -310,13 +435,15 @@ In the panel choose "Database queries" in the Server log. Its values follow `LOG
 
 Passwords, tokens, login codes, keys and signatures are hidden with every setting. Of lists, the first five entries are kept. The test settings use `LOG_BODIES=full`; **before real patients are entered, set `safe` or `off`**. Production refuses `full`. Mobile numbers, emails and long numbers in error texts are masked. After a change in `.env`, start the server again. The audit log is separate and is not deleted. In development, test login codes appear on the console, but not in the file. Who opened which patient record is in the audit log, not here.
 
+# Part 4: Help
+
 ## Tests
 
 ```
 npm test
 ```
 
-runs the tests of backend and website on their own throw-away database; your data is not touched. The panel is tested in a browser:
+runs the 134 tests of the backend and 8 of the website on their own throw-away database; your data is not touched. Panel, website and apps are tested in a browser with 32 more:
 
 ```
 cd e2e && npm install && npx playwright install chromium && npm test
@@ -328,7 +455,7 @@ After a change to the API, `npm --prefix backend run document-api` runs every re
 
 | What you see | What to do |
 |---|---|
-| Node.js 22.9 or newer is needed | Install it, see [What you need](#what-you-need) |
+| Node.js 22.9 or newer is needed | Install it, see [Software](#software) |
 | MongoDB cannot be downloaded | Use an installed one or Atlas, see [Database](#database) |
 | mongosh: command not found | MongoDB is not installed on this computer. `npm run db` works without it |
 | Unable to locate package mongodb-org | The MongoDB source is missing, see [MongoDB on Ubuntu](#mongodb-on-ubuntu-2404), step 1 |
@@ -338,10 +465,13 @@ After a change to the API, `npm --prefix backend run document-api` runs every re
 | MongoDB must run as a replica set | `npm run mongodb` sets it up; or use `MONGODB_URL=local` or Atlas |
 | Port is in use already | Change `PORT` or `ADMIN_PORT` in `.env`; `CORS_ORIGINS` must name the port of the panel |
 | A setting is missing or not valid | The message names it; compare with `.env.example`, or run `npm run setup` |
+| Backup and restore: the program may not write into the folder | Check the rights of the folder in `BACKUP_DIR` or `BACKUP_COPY_DIR` |
+| This backup was made with another DATA_KEY | Put the `DATA_KEY` of that time into `.env` and start again |
+| Your login is not connected with an employee record | People, Employees, "Edit", field "Login" |
 | Something went wrong on our side | Search for the request number in the [server log](#server-log) |
 
 ## Before production
 
 - The website passes the address of each visitor on. Count it in `TRUST_PROXY_HOPS`: 1 for the website, one more for each proxy before it. Otherwise all visitors share one limit.
 
-This version is for testing. With `NODE_ENV=production` the server refuses to start with a test value, without Redis, without two-step login for both administrator roles, or with an open Swagger page. It also refuses `MONGODB_URL=local` and `LOG_BODIES=full`. Docker, AWS and backups follow in step 6 of the [plan](PLAN.md). A legal, security and medical review is needed before use with real patients.
+This version is for testing. With `NODE_ENV=production` the server refuses to start with a test value, without `REDIS_URL`, without two-step login for both administrator roles, or with an open Swagger page. It also refuses `MONGODB_URL=local` and `LOG_BODIES=full`. Docker and AWS follow in step 6 of the [plan](PLAN.md). A legal, security and medical review is needed before use with real patients.

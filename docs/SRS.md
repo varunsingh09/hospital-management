@@ -15,7 +15,8 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Module | What it must do | Rules that must never break | Status |
 |---|---|---|---|
 | Login | Password for staff, code by SMS for patients, two-step login, recovery codes, list of logins | Lock after wrong tries; a stolen refresh token ends the login | built (MSG91 and Twilio not yet tried with real accounts) |
-| Roles | Rights per role, changeable | The backend checks every request; nobody can give a higher role than allowed | built |
+| Roles | Rights per role; own roles can be added, changed and deleted; adding, changing and deleting can be limited for each right | The backend checks every request; nobody can give a higher role than allowed; one super admin always stays | built |
+| Backup and restore | Every night and by hand, encrypted; check, download, restore | Only the super admin; a damaged file changes nothing; the present data is saved before a restore | built |
 | Patients, UHID | Register, search, change, consent, family in the app; gender, state, city and PIN code from lists | One UHID each, no gaps; similar patients are shown first | built |
 | Medical summary | Blood group, allergies, conditions, medicines | Care team only; emergency needs a reason; versions stay | built |
 | Departments, staff, settings, audit log | Manage, search; colour and logo for panel, website, apps and prints | Audit log can only be added to | built |
@@ -28,7 +29,7 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Pharmacy, stock, purchases | Dispense, batches, expiry, vendors, orders | Stock never below zero; expired batches are refused | built |
 | Ambulance | Vehicles, papers, calls, trips, price | One trip per ambulance at a time; the server works out the price | built (no tracking on a map) |
 | Operations | Plan, checklist, operation note | One operation per theatre and time | built (items used are charged by hand) |
-| Billing, payments, refunds | Bill from all modules, GST, advance, Razorpay, Cashfree | Amounts from the server only; signed webhooks; each payment counts once; final bills never change | built (gateways not yet tried with real accounts) |
+| Billing, payments, refunds | Bill from all modules, GST, advance; Razorpay and Cashfree connected and switched in the panel | Amounts from the server only; signed webhooks; each payment counts once; final bills never change; payment keys only by the super admin, never shown again | built (gateways not yet tried with real accounts) |
 | Insurance, TPA | Pre-authorisation, claim, settlement | Needs the patient's consent for sharing | built (documents are sent outside the system) |
 | Attendance | Check-in by staff, board, register, corrections, shifts | One entry per person and day; nobody corrects the own one | built (no fingerprint machine) |
 | HR, leave, accounts | Employees, leave, expenses, income and result | Nobody approves the own request | built (no payroll) |
