@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { io } from 'socket.io-client';
 import { accessToken, api } from './api';
-const KEYS: Record<string, string[]> = { appointments: ['/appointments', 'slots', 'encounter', 'dashboard'], admissions: ['/admissions', 'wards', 'admission', 'dashboard'], emergency: ['emergency', 'dashboard'], doctors: ['doctors'], notifications: ['/notifications'], prescriptions: ['/pharmacy/queue'], billing: ['/invoices', '/refunds', '/claims', 'account'], lab: ['/lab/orders', 'lab-order', 'critical'], stock: ['/medicines'], operations: ['operations'] };
+const KEYS: Record<string, string[]> = { appointments: ['/appointments', 'slots', 'encounter', 'dashboard'], admissions: ['/admissions', 'wards', 'admission', 'dashboard'], emergency: ['emergency', 'dashboard'], doctors: ['doctors'], notifications: ['/notifications'], prescriptions: ['/pharmacy/queue'], billing: ['/invoices', '/refunds', '/claims', 'account'], lab: ['/lab/orders', 'lab-order', 'critical'], stock: ['/medicines'], operations: ['operations'], ambulance: ['/ambulance-trips', 'ambulances', 'dashboard'] };
 export function useLive() {
   const client = useQueryClient();
   useEffect(() => {

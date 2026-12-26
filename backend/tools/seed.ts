@@ -2,7 +2,7 @@
 import mongoose from 'mongoose';
 import { connect } from '../src/app.js';
 import { hashPassword } from '../src/common/crypto.js';
-import { Appointments, Beds, Consents, Departments, Doctors, Employees, HospitalSettings, LabTests, Medicines, MedicalSummaries, nextNumber, Patients, Services, StockBatches, StockMovements, tx, Users, Vendors, Wards, WebsitePages } from '../src/models/index.js';
+import { Ambulances, Appointments, Beds, Consents, Departments, Doctors, Employees, HospitalSettings, LabTests, Medicines, MedicalSummaries, nextNumber, Patients, Services, StockBatches, StockMovements, tx, Users, Vendors, Wards, WebsitePages } from '../src/models/index.js';
 
 const env = process.env; const production = env.NODE_ENV === 'production';
 if (!env.ADMIN_EMAIL || (env.ADMIN_PASSWORD ?? '').length < 12) throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters)');
@@ -81,5 +81,8 @@ if (!production && !(await WebsitePages.exists({}))) {
   await WebsitePages.insertMany(texts.map(([kind, title, summary, body, pricePaise], order) => ({ kind, title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), summary, body, pricePaise, order, publishedAt: new Date() }))); console.log('example texts for the website');
 }
 if (!production && (await WebsitePages.exists({ title: 'Heart check', kind: 'PACKAGE' })) && !(await WebsitePages.exists({ kind: 'FAQ' }))) await WebsitePages.insertMany([['Do I need an appointment?', 'It is faster with one. Without one you get a token at the front desk and wait for a free time.'], ['What should I bring?', 'Earlier reports, a list of your medicines, and your patient number if you have one.'], ['How do I get my reports?', 'As soon as a doctor has released them you can read and download them under "Patient login", or collect them from the laboratory.'], ['How can I pay?', 'At the front desk, or online under "Patient login".']].map(([title, body], order) => ({ kind: 'FAQ', title, body, order, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, ''), publishedAt: new Date() })));
+if (!production && !(await Ambulances.exists({}))) { const { plusDays, today } = await import('../src/common/time.js'); await Ambulances.create([
+  { plate: 'KA01AA0001', name: 'Ambulance 1', kind: 'ADVANCED', driver: 'Suresh Example', driverMobile: '+919800020001', equipment: 'Ventilator, defibrillator, oxygen', baseFarePaise: 150000, freeKm: 10, perKmPaise: 4000, insuranceUntil: plusDays(today(), 200), fitnessUntil: plusDays(today(), 300), pollutionUntil: plusDays(today(), 20) },
+  { plate: 'KA01AA0002', name: 'Ambulance 2', kind: 'BASIC', driver: 'Mahesh Example', driverMobile: '+919800020002', equipment: 'Oxygen, stretcher', baseFarePaise: 80000, freeKm: 10, perKmPaise: 2500, insuranceUntil: plusDays(today(), 150), fitnessUntil: plusDays(today(), 250), pollutionUntil: plusDays(today(), 120) }]); console.log('two example ambulances (invented numbers and prices)'); }
 await mongoose.disconnect();
 console.log('Database is ready');

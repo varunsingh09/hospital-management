@@ -1,0 +1,12 @@
+import { collection, money, oneOf, ref } from './base.js';
+const DAY = /^\d{4}-\d\d-\d\d$/; const day = { type: String, match: DAY }; const phone = { type: String, match: /^\+91[6-9]\d{9}$/ };
+export const Ambulances = collection('ambulances', {
+  plate: { type: String, required: true, uppercase: true, match: /^[A-Z0-9 -]{4,15}$/ }, name: { type: String, required: true, maxlength: 60 }, kind: oneOf(['BASIC', 'ADVANCED', 'TRANSPORT', 'NEONATAL']), driver: { type: String, maxlength: 100 }, driverMobile: phone, equipment: { type: String, maxlength: 500 },
+  baseFarePaise: { ...money(), min: 0, default: 0 }, freeKm: { type: Number, required: true, default: 0, min: 0 }, perKmPaise: { ...money(), min: 0, default: 0 }, insuranceUntil: day, fitnessUntil: day, pollutionUntil: day, outOfService: { type: Boolean, default: false }, note: { type: String, maxlength: 300 }, active: { type: Boolean, default: true },
+}, [[{ plate: 1 }, { unique: true }]]);
+/** One call and the trip that follows. `ambulanceId` with `busy` is unique, so the database itself refuses two trips at the same time for one ambulance. */
+export const AmbulanceTrips = collection('ambulance_trips', {
+  number: { type: String, required: true }, kind: oneOf(['PICKUP', 'DROP', 'TRANSFER']), urgent: { type: Boolean, default: false }, callerName: { type: String, required: true, maxlength: 100 }, callerMobile: { ...phone, required: true }, patientId: ref('patients', false), patientName: { type: String, maxlength: 100 },
+  pickup: { type: String, required: true, maxlength: 300 }, destination: { type: String, required: true, maxlength: 300 }, plannedAt: Date, reason: { type: String, maxlength: 500 }, status: oneOf(['REQUESTED', 'ASSIGNED', 'ON_THE_WAY', 'PATIENT_ON_BOARD', 'COMPLETED', 'CANCELLED'], 'REQUESTED'), open: { type: Boolean, default: true }, busy: { type: Boolean, default: false },
+  ambulanceId: ref('ambulances', false), driver: { type: String, maxlength: 100 }, driverMobile: phone, attendant: { type: String, maxlength: 100 }, assignedAt: Date, leftAt: Date, onBoardAt: Date, endedAt: Date, km: { type: Number, min: 0, max: 3000 }, farePaise: { type: Number, min: 0 }, freeReason: { type: String, maxlength: 300 }, cancelReason: { type: String, maxlength: 300 }, takenBy: ref('users'),
+}, [[{ number: 1 }, { unique: true }], [{ ambulanceId: 1 }, { unique: true, partialFilterExpression: { busy: true } }], [{ open: 1, createdAt: -1 }], [{ createdAt: -1 }], [{ patientId: 1, createdAt: -1 }]]);

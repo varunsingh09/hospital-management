@@ -11,6 +11,7 @@ Try requests in the browser at http://localhost:4000/docs (address, login and on
 - [Errors](#errors)
 - [Login](#login)
 - [My login](#my-login)
+- [Ambulance](#ambulance)
 - [Places](#places)
 - [Hospital](#hospital)
 - [Departments and wards](#departments-and-wards)
@@ -117,10 +118,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ea630c1d5c1fe3d0eaaeb...",
+  "refreshToken": "6b2eb16d3128b61aa7929d7b...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ea62e17dba9900c84e295",
+    "id": "6b2eb16ac7bd657cc200286f",
     "role": "SUPER_ADMIN",
     "name": "Hospital owner",
     "email": "owner@test.local",
@@ -156,10 +157,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ea630c1d5c1fe3d0eaaf4...",
+  "refreshToken": "6b2eb16d3128b61aa7929d84...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ea62e17dba9900c84e295",
+    "id": "6b2eb16ac7bd657cc200286f",
     "role": "SUPER_ADMIN",
     "name": "Hospital owner",
     "email": "owner@test.local",
@@ -215,10 +216,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ea630c1d5c1fe3d0eaaf8...",
+  "refreshToken": "6b2eb16d3128b61aa7929d88...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ea630d2ba7245f7772359",
+    "id": "6b2eb16d98d156de58965edb",
     "role": "PATIENT",
     "name": null,
     "email": null,
@@ -252,10 +253,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ea630c1d5c1fe3d0eaaef...",
+  "refreshToken": "6b2eb16d3128b61aa7929d7f...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ea62e17dba9900c84e2c3",
+    "id": "6b2eb16bc7bd657cc200289d",
     "role": "RECEPTIONIST",
     "name": "Pooja Nair",
     "email": "reception@test.local",
@@ -292,7 +293,7 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ea62e17dba9900c84e2c3",
+  "id": "6b2eb16bc7bd657cc200289d",
   "role": "RECEPTIONIST",
   "name": "Pooja Nair",
   "email": "reception@test.local",
@@ -341,11 +342,11 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea630c1d5c1fe3d0eaaef",
+    "id": "6b2eb16d3128b61aa7929d7f",
     "device": "curl/8.5.0",
     "ip": "127.0.0.1",
-    "lastUsedAt": "2026-12-25T17:21:52.941Z",
-    "createdAt": "2026-12-25T17:21:52.746Z",
+    "lastUsedAt": "2026-12-25T18:09:49.495Z",
+    "createdAt": "2026-12-25T18:09:49.269Z",
     "current": true
   }
 ]
@@ -395,7 +396,7 @@ Answer: `200`, shortened
 
 ```json
 {
-  "secret": "QHSRGPH3PHGILMH2OM2LMZ5MNFDSJEF3",
+  "secret": "RVNNNQTWG5EU6ZGG5RJM66XRFNPNRXYP",
   "uri": "otpauth://totp/Hospital%..."
 }
 ```
@@ -426,13 +427,346 @@ Answer: `200`, shortened
 ```json
 {
   "recoveryCodes": [
-    "062d739e91",
-    "97bb6778aa",
-    "1531c5dd1c",
-    "aefa26f4f3"
+    "f78fadb340",
+    "684bd612be",
+    "c109ff6dd0",
+    "1780cff5a5"
   ]
 }
 ```
+
+## Ambulance
+
+Ambulances, calls, trips and what they cost.
+
+### GET /ambulances
+
+Ambulances, whether they are free, and papers that run out. Right: `ambulance.read` (see ambulances and trips). `state` is `FREE`, `ON_TRIP`, `OUT_OF_SERVICE` or `CLOSED`. `papers` lists what has run out or does so within 30 days.
+
+```bash
+curl "$API/ambulances" \
+  -H "Authorization: Bearer $DESK"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "6b2eb16bc7bd657cc20028f4",
+    "plate": "KA01AA0001",
+    "name": "Ambulance 1",
+    "kind": "ADVANCED",
+    "driver": "Suresh Example",
+    "driverMobile": "+919800020001",
+    "equipment": "Ventilator, defibrillator, oxygen",
+    "baseFarePaise": 150000,
+    "freeKm": 10,
+    "perKmPaise": 4000,
+    "insuranceUntil": "2027-07-13",
+    "fitnessUntil": "2027-10-21",
+    "pollutionUntil": "2027-01-14",
+    "outOfService": false,
+    "active": true,
+    "createdAt": "2026-12-25T18:09:47.488Z",
+    "updatedAt": "2026-12-25T18:09:47.488Z",
+    "state": "FREE",
+    "trip": null,
+    "papers": [
+      {
+        "paper": "pollution",
+        "until": "2027-01-14",
+        "over": false
+      }
+    ]
+  }
+]
+```
+
+### POST /ambulances
+
+Add an ambulance. Right: `ambulance.fleet` (add and change ambulances and their prices).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `driver` | text | no |  |
+| `driverMobile` | text | no |  |
+| `equipment` | text | no | What is on board |
+| `note` | text | no |  |
+| `baseFarePaise` | number | no | Price of a trip, in paise |
+| `freeKm` | number | no | Kilometres that the price of a trip includes. 0 to 1000 |
+| `perKmPaise` | number | no | Each further kilometre, in paise |
+| `insuranceUntil` | text | no |  |
+| `fitnessUntil` | text | no |  |
+| `pollutionUntil` | text | no |  |
+| `plate` | text | yes |  |
+| `name` | text | yes |  |
+| `kind` | text | yes | one of `BASIC`, `ADVANCED`, `TRANSPORT`, `NEONATAL` |
+
+```bash
+curl -X POST "$API/ambulances" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"plate":"KA05MH2020","name":"Ambulance 3","kind":"BASIC","driver":"Ganesh Rao","driverMobile":"+919812300011","baseFarePaise":90000,"freeKm":10,"perKmPaise":2500,"insuranceUntil":"2027-07-13"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "plate": "KA05MH2020",
+  "name": "Ambulance 3",
+  "kind": "BASIC",
+  "driver": "Ganesh Rao",
+  "driverMobile": "+919812300011",
+  "baseFarePaise": 90000,
+  "freeKm": 10,
+  "perKmPaise": 2500,
+  "insuranceUntil": "2027-07-13",
+  "outOfService": false,
+  "active": true,
+  "id": "6b2eb1723128b61aa7929e68",
+  "createdAt": "2026-12-25T18:09:54.741Z",
+  "updatedAt": "2026-12-25T18:09:54.741Z"
+}
+```
+
+### PATCH /ambulances/{id}
+
+Change an ambulance, send it to the workshop or take it out for good. Right: `ambulance.fleet` (add and change ambulances and their prices).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `driver` | text | no |  |
+| `driverMobile` | text | no |  |
+| `equipment` | text | no | What is on board |
+| `note` | text | no |  |
+| `baseFarePaise` | number | no | Price of a trip, in paise |
+| `freeKm` | number | no | Kilometres that the price of a trip includes. 0 to 1000 |
+| `perKmPaise` | number | no | Each further kilometre, in paise |
+| `insuranceUntil` | text | no |  |
+| `fitnessUntil` | text | no |  |
+| `pollutionUntil` | text | no |  |
+| `name` | text | no |  |
+| `kind` | text | no | one of `BASIC`, `ADVANCED`, `TRANSPORT`, `NEONATAL` |
+| `outOfService` | true or false | no | In the workshop |
+| `active` | true or false | no | false: sold or no longer used |
+
+```bash
+curl -X PATCH "$API/ambulances/$AMBULANCE" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"equipment":"Oxygen, stretcher","fitnessUntil":"2027-03-25"}'
+```
+
+Answer: `204`, no content.
+
+### GET /ambulance-trips
+
+Calls and trips. Open ones: urgent first, then the oldest; otherwise the newest first. Right: `ambulance.read` (see ambulances and trips). `open=true` shows only calls and trips that are not finished.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `open` | text | no | one of `true`, `false` |
+| `day` | text | no | Day of the call |
+| `ambulanceId` | text | no |  |
+
+```bash
+curl "$API/ambulance-trips?day=2026-12-25" \
+  -H "Authorization: Bearer $DESK"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b2eb1723128b61aa7929e6b",
+      "number": "AM26-000001",
+      "kind": "PICKUP",
+      "urgent": true,
+      "callerName": "Ravi Rao",
+      "callerMobile": "+919812300012",
+      "patientName": "Father of the caller",
+      "pickup": "12 Example Street, near the temple",
+      "destination": "Emergency",
+      "reason": "Chest pain",
+      "status": "COMPLETED",
+      "open": false,
+      "busy": false,
+      "takenBy": "6b2eb16bc7bd657cc200289d",
+      "createdAt": "2026-12-25T18:09:54.796Z",
+      "updatedAt": "2026-12-25T18:09:54.978Z",
+      "ambulanceId": "6b2eb1723128b61aa7929e68",
+      "assignedAt": "2026-12-25T18:09:54.825Z",
+      "attendant": "Mary Thomas",
+      "driver": "Ganesh Rao",
+      "driverMobile": "+919812300011",
+      "leftAt": "2026-12-25T18:09:54.879Z",
+      "onBoardAt": "2026-12-25T18:09:54.909Z",
+      "endedAt": "2026-12-25T18:09:54.942Z",
+      "farePaise": 101250,
+      "km": 14.5,
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "ambulance": {
+        "id": "6b2eb1723128b61aa7929e68",
+        "plate": "KA05MH2020",
+        "name": "Ambulance 3"
+      },
+      "patient": {
+        "id": "6b2eb16f3128b61aa7929dd5",
+        "uhid": "SDH26-000015",
+        "name": "Unknown person",
+        "gender": "MALE",
+        "dateOfBirth": "1991-01-01T00:00:00.000Z"
+      },
+      "next": []
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /ambulance-trips
+
+Take a call; with `ambulanceId` that ambulance is sent at once. Right: `ambulance.manage` (take calls and send ambulances).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `driver` | text | no | Empty: the usual driver of the ambulance |
+| `driverMobile` | text | no |  |
+| `attendant` | text | no | Nurse or technician who goes along |
+| `kind` | text | yes | To the hospital, home, or to another hospital. one of `PICKUP`, `DROP`, `TRANSFER` |
+| `urgent` | true or false | no |  |
+| `callerName` | text | yes |  |
+| `callerMobile` | text | yes |  |
+| `patientId` | text | no |  |
+| `patientName` | text | no | If the patient is not registered yet |
+| `pickup` | text | yes |  |
+| `destination` | text | yes |  |
+| `plannedAt` | time | no | Empty: now |
+| `reason` | text | no |  |
+| `ambulanceId` | text | no | Send this ambulance at once |
+
+```bash
+curl -X POST "$API/ambulance-trips" \
+  -H "Authorization: Bearer $DESK" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"PICKUP","urgent":true,"callerName":"Ravi Rao","callerMobile":"+919812300012","patientName":"Father of the caller","pickup":"12 Example Street, near the temple","destination":"Emergency","reason":"Chest pain"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "AM26-000001",
+  "kind": "PICKUP",
+  "urgent": true,
+  "callerName": "Ravi Rao",
+  "callerMobile": "+919812300012",
+  "patientName": "Father of the caller",
+  "pickup": "12 Example Street, near the temple",
+  "destination": "Emergency",
+  "reason": "Chest pain",
+  "status": "REQUESTED",
+  "open": true,
+  "busy": false,
+  "takenBy": "6b2eb16bc7bd657cc200289d",
+  "id": "6b2eb1723128b61aa7929e6b",
+  "createdAt": "2026-12-25T18:09:54.796Z",
+  "updatedAt": "2026-12-25T18:09:54.796Z"
+}
+```
+
+### POST /ambulance-trips/{id}/assign
+
+Send an ambulance, or another one if the first breaks down. Right: `ambulance.manage` (take calls and send ambulances).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `driver` | text | no | Empty: the usual driver of the ambulance |
+| `driverMobile` | text | no |  |
+| `attendant` | text | no | Nurse or technician who goes along |
+| `ambulanceId` | text | yes |  |
+
+```bash
+curl -X POST "$API/ambulance-trips/$TRIP/assign" \
+  -H "Authorization: Bearer $DESK" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "ambulanceId": "$AMBULANCE",
+  "attendant": "Mary Thomas"
+}
+EOF
+```
+
+Answer: `204`, no content.
+
+### POST /ambulance-trips/{id}/step
+
+Next step. At the end the price is worked out and charged to the patient. Right: `ambulance.manage` (take calls and send ambulances). In this order: `ON_THE_WAY`, `PATIENT_ON_BOARD`, `COMPLETED`. `CANCELLED` with a `reason` is possible until the patient is on board. The server works out the price from the ambulance and the kilometres.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `status` | text | yes | one of `ON_THE_WAY`, `PATIENT_ON_BOARD`, `COMPLETED`, `CANCELLED` |
+| `km` | number | no | Needed at the end. 0 to 3000 |
+| `freeReason` | text | no | Why nothing is charged. at least 3 characters |
+| `reason` | text | no | Needed to cancel. at least 3 characters |
+
+```bash
+curl -X POST "$API/ambulance-trips/$TRIP/step" \
+  -H "Authorization: Bearer $DESK" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"COMPLETED","km":14.5}'
+```
+
+Answer: `201`
+
+```json
+{
+  "farePaise": 101250,
+  "charged": false
+}
+```
+
+### POST /ambulance-trips/{id}/patient
+
+Say who it was, once the patient is registered. A finished trip is then charged. Right: `ambulance.manage` (take calls and send ambulances).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `patientId` | text | yes |  |
+
+```bash
+curl -X POST "$API/ambulance-trips/$TRIP/patient" \
+  -H "Authorization: Bearer $DESK" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "patientId": "$CASE_PATIENT"
+}
+EOF
+```
+
+Answer: `204`, no content.
 
 ## Places
 
@@ -597,7 +931,7 @@ Answer: `200`, shortened
 {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-25T17:21:50.436Z",
+  "createdAt": "2026-12-25T18:09:46.753Z",
   "facilities": [
     "Emergency, day and night",
     "Ambulance",
@@ -613,7 +947,7 @@ Answer: `200`, shortened
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-25T17:21:52.311Z",
+  "updatedAt": "2026-12-25T18:09:48.652Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
@@ -657,7 +991,7 @@ Answer: `200`, shortened
 {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-25T17:21:50.436Z",
+  "createdAt": "2026-12-25T18:09:46.753Z",
   "facilities": [
     "Emergency, day and night",
     "Ambulance",
@@ -673,7 +1007,7 @@ Answer: `200`, shortened
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-25T17:21:53.496Z",
+  "updatedAt": "2026-12-25T18:09:50.137Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
@@ -711,24 +1045,24 @@ Answer: `200`, shortened
   "items": [
     {
       "id": "0",
-      "time": "2026-12-25T17:21:59.431Z",
+      "time": "2026-12-25T18:09:56.705Z",
       "level": "info",
       "area": "Request",
-      "message": "GET /api/v1/dashboard 200 46 ms",
-      "requestId": "67794525-af6a-4b56-b95b-d4508bc05556",
-      "userId": "6b2ea62e17dba9900c84e295",
+      "message": "GET /api/v1/dashboard 200 59 ms",
+      "requestId": "6a191b29-90d3-4007-bb15-c4460aae371f",
+      "userId": "6b2eb16ac7bd657cc200286f",
       "role": "SUPER_ADMIN",
       "method": "GET",
       "path": "/api/v1/dashboard",
       "status": 200,
-      "ms": 46,
+      "ms": 59,
       "ip": "127.0.0.1",
       "query": {
         "from": "2026-12-01T00:00:00+05:30"
       },
       "response": {
         "from": "2026-11-30T18:30:00.000Z",
-        "to": "2026-12-25T17:21:59.390Z",
+        "to": "2026-12-25T18:09:56.652Z",
         "before": {
           "patients": "[number]",
           "opd": "[number]"
@@ -796,7 +1130,7 @@ Answer: `200`, shortened
       }
     }
   ],
-  "total": 6805
+  "total": 8978
 }
 ```
 
@@ -821,14 +1155,14 @@ Answer: `200`, shortened
 ```json
 {
   "from": "2026-11-30T18:30:00.000Z",
-  "to": "2026-12-25T17:21:59.390Z",
+  "to": "2026-12-25T18:09:56.652Z",
   "before": {
     "patients": 0,
     "opd": 0
   },
   "hours": [
     {
-      "hour": 22,
+      "hour": 23,
       "appointments": 3,
       "done": 1
     }
@@ -906,7 +1240,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62e17dba9900c84e297",
+    "id": "6b2eb16ac7bd657cc2002871",
     "code": "CARD",
     "name": "Cardiology",
     "kind": "CLINICAL",
@@ -954,9 +1288,9 @@ Answer: `201`
   "rooms": [],
   "hours": [],
   "active": true,
-  "id": "6b2ea631c1d5c1fe3d0eab14",
-  "createdAt": "2026-12-25T17:21:53.605Z",
-  "updatedAt": "2026-12-25T17:21:53.605Z"
+  "id": "6b2eb16e3128b61aa7929da4",
+  "createdAt": "2026-12-25T18:09:50.254Z",
+  "updatedAt": "2026-12-25T18:09:50.254Z"
 }
 ```
 
@@ -974,7 +1308,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62e17dba9900c84e297",
+    "id": "6b2eb16ac7bd657cc2002871",
     "code": "CARD",
     "name": "Cardiology",
     "kind": "CLINICAL",
@@ -982,8 +1316,8 @@ Answer: `200`, shortened
     "rooms": [],
     "active": true,
     "hours": [],
-    "createdAt": "2026-12-25T17:21:50.504Z",
-    "updatedAt": "2026-12-25T17:21:50.504Z",
+    "createdAt": "2026-12-25T18:09:46.817Z",
+    "updatedAt": "2026-12-25T18:09:46.817Z",
     "head": null,
     "staff": 2
   }
@@ -1003,7 +1337,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eab14",
+  "id": "6b2eb16e3128b61aa7929da4",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -1011,8 +1345,8 @@ Answer: `200`
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-25T17:21:53.605Z",
-  "updatedAt": "2026-12-25T17:21:53.641Z",
+  "createdAt": "2026-12-25T18:09:50.254Z",
+  "updatedAt": "2026-12-25T18:09:50.292Z",
   "extension": "204",
   "head": null,
   "staff": [],
@@ -1052,7 +1386,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eab14",
+  "id": "6b2eb16e3128b61aa7929da4",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -1060,8 +1394,8 @@ Answer: `200`
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-25T17:21:53.605Z",
-  "updatedAt": "2026-12-25T17:21:53.641Z",
+  "createdAt": "2026-12-25T18:09:50.254Z",
+  "updatedAt": "2026-12-25T18:09:50.292Z",
   "extension": "204"
 }
 ```
@@ -1114,8 +1448,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62e17dba9900c84e2af",
-    "departmentId": "6b2ea62e17dba9900c84e29b",
+    "id": "6b2eb16ac7bd657cc2002889",
+    "departmentId": "6b2eb16ac7bd657cc2002875",
     "code": "ICU",
     "name": "Intensive care",
     "kind": "ICU",
@@ -1123,11 +1457,11 @@ Answer: `200`, shortened
     "gender": "ANY",
     "dailyRatePaise": 900000,
     "active": true,
-    "createdAt": "2026-12-25T17:21:50.526Z",
-    "updatedAt": "2026-12-25T17:21:50.526Z",
+    "createdAt": "2026-12-25T18:09:46.837Z",
+    "updatedAt": "2026-12-25T18:09:46.837Z",
     "beds": [
       {
-        "id": "6b2ea62e17dba9900c84e2b0",
+        "id": "6b2eb16ac7bd657cc200288a",
         "number": "ICU-1",
         "status": "CLEANING"
       }
@@ -1170,9 +1504,9 @@ Answer: `201`
   "gender": "ANY",
   "dailyRatePaise": 150000,
   "active": true,
-  "id": "6b2ea636c1d5c1fe3d0eabee",
-  "createdAt": "2026-12-25T17:21:58.879Z",
-  "updatedAt": "2026-12-25T17:21:58.879Z",
+  "id": "6b2eb1743128b61aa7929e89",
+  "createdAt": "2026-12-25T18:09:56.095Z",
+  "updatedAt": "2026-12-25T18:09:56.095Z",
   "beds": []
 }
 ```
@@ -1226,7 +1560,7 @@ Answer: `201`, shortened
 ```json
 [
   {
-    "id": "6b2ea636c1d5c1fe3d0eabf0",
+    "id": "6b2eb1743128b61aa7929e8b",
     "number": "901",
     "status": "AVAILABLE"
   }
@@ -1288,17 +1622,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea62e17dba9900c84e2bc",
+      "id": "6b2eb16ac7bd657cc2002896",
       "code": "ECG",
       "name": "ECG",
-      "departmentId": "6b2ea62e17dba9900c84e297",
+      "departmentId": "6b2eb16ac7bd657cc2002871",
       "kind": "PROCEDURE",
       "pricePaise": 30000,
       "gstBps": 0,
       "note": "Example price",
       "active": true,
-      "createdAt": "2026-12-25T17:21:50.534Z",
-      "updatedAt": "2026-12-25T17:21:50.534Z"
+      "createdAt": "2026-12-25T18:09:46.845Z",
+      "updatedAt": "2026-12-25T18:09:46.845Z"
     }
   ],
   "total": 2
@@ -1338,9 +1672,9 @@ Answer: `201`
   "pricePaise": 30000,
   "gstBps": 0,
   "active": true,
-  "id": "6b2ea637c1d5c1fe3d0eabf7",
-  "createdAt": "2026-12-25T17:21:59.020Z",
-  "updatedAt": "2026-12-25T17:21:59.020Z"
+  "id": "6b2eb1743128b61aa7929e92",
+  "createdAt": "2026-12-25T18:09:56.249Z",
+  "updatedAt": "2026-12-25T18:09:56.249Z"
 }
 ```
 
@@ -1382,11 +1716,11 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea637c1d5c1fe3d0eabfa",
+    "id": "6b2eb1743128b61aa7929e95",
     "day": "2027-08-15",
     "name": "Independence Day",
-    "createdAt": "2026-12-25T17:21:59.092Z",
-    "updatedAt": "2026-12-25T17:21:59.092Z"
+    "createdAt": "2026-12-25T18:09:56.320Z",
+    "updatedAt": "2026-12-25T18:09:56.320Z"
   }
 ]
 ```
@@ -1415,9 +1749,9 @@ Answer: `201`
 {
   "day": "2027-08-15",
   "name": "Independence Day",
-  "id": "6b2ea637c1d5c1fe3d0eabfa",
-  "createdAt": "2026-12-25T17:21:59.092Z",
-  "updatedAt": "2026-12-25T17:21:59.092Z"
+  "id": "6b2eb1743128b61aa7929e95",
+  "createdAt": "2026-12-25T18:09:56.320Z",
+  "updatedAt": "2026-12-25T18:09:56.320Z"
 }
 ```
 
@@ -1459,11 +1793,11 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea637c1d5c1fe3d0eabff",
+      "id": "6b2eb1743128b61aa7929e9a",
       "event": "ANNOUNCEMENT",
       "title": "Fire drill",
       "body": "Fire drill today at 4 pm.",
-      "createdAt": "2026-12-25T17:21:59.328Z",
+      "createdAt": "2026-12-25T18:09:56.575Z",
       "read": false
     }
   ],
@@ -1520,7 +1854,7 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea635c1d5c1fe3d0eabc9",
+      "id": "6b2eb1723128b61aa7929e59",
       "event": "LAB_REPORT_READY",
       "channel": "SMS",
       "to": "+9198...5678",
@@ -1528,9 +1862,9 @@ Answer: `200`, shortened
       "body": "Dear Sunita Bose, a report from Sanjeevani Demo Hospital is ready. You can read it in the patient app or collect it from the laboratory.",
       "status": "SENT",
       "attempts": 1,
-      "sendAfter": "2026-12-25T17:21:57.436Z",
-      "createdAt": "2026-12-25T17:21:57.439Z",
-      "sentAt": "2026-12-25T17:21:58.450Z"
+      "sendAfter": "2026-12-25T18:09:54.340Z",
+      "createdAt": "2026-12-25T18:09:54.342Z",
+      "sentAt": "2026-12-25T18:09:54.843Z"
     }
   ],
   "total": 15
@@ -1769,8 +2103,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e2e2",
-    "departmentId": "6b2ea62e17dba9900c84e297",
+    "id": "6b2eb16bc7bd657cc20028bc",
+    "departmentId": "6b2eb16ac7bd657cc2002871",
     "qualifications": [
       "MBBS",
       "MD"
@@ -1784,7 +2118,7 @@ Answer: `200`, shortened
       "Kannada"
     ],
     "experienceYears": 12,
-    "slug": "dr-arjun-iyer-e2c1",
+    "slug": "dr-arjun-iyer-289b",
     "consultationFeePaise": 80000,
     "followUpFeePaise": 40000,
     "followUpDays": 7,
@@ -1855,11 +2189,11 @@ Answer: `201`
 
 ```json
 {
-  "departmentId": "6b2ea62e17dba9900c84e297",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
   "qualifications": [],
   "specialities": [],
   "languages": [],
-  "slug": "dr-neha-sen-ab17",
+  "slug": "dr-neha-sen-9da7",
   "consultationFeePaise": 60000,
   "followUpDays": 7,
   "slotMinutes": 15,
@@ -1871,11 +2205,11 @@ Answer: `201`
       "room": "105"
     }
   ],
-  "id": "6b2ea631c1d5c1fe3d0eab1b",
+  "id": "6b2eb16e3128b61aa7929dab",
   "name": "Dr Neha Sen",
   "department": "Cardiology",
   "registrationNumber": "KMC-12345",
-  "userId": "6b2ea631c1d5c1fe3d0eab17",
+  "userId": "6b2eb16e3128b61aa7929da7",
   "active": true,
   "listed": true,
   "leaves": []
@@ -1896,8 +2230,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e2e2",
-    "departmentId": "6b2ea62e17dba9900c84e297",
+    "id": "6b2eb16bc7bd657cc20028bc",
+    "departmentId": "6b2eb16ac7bd657cc2002871",
     "qualifications": [
       "MBBS",
       "MD"
@@ -1911,7 +2245,7 @@ Answer: `200`, shortened
       "Kannada"
     ],
     "experienceYears": 12,
-    "slug": "dr-arjun-iyer-e2c1",
+    "slug": "dr-arjun-iyer-289b",
     "consultationFeePaise": 80000,
     "followUpFeePaise": 40000,
     "followUpDays": 7,
@@ -1927,7 +2261,7 @@ Answer: `200`, shortened
     "name": "Dr Arjun Iyer",
     "department": "Cardiology",
     "registrationNumber": "DEMO-1001",
-    "userId": "6b2ea62e17dba9900c84e2c1",
+    "userId": "6b2eb16ac7bd657cc200289b",
     "active": true,
     "listed": true,
     "leaves": []
@@ -2063,10 +2397,10 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea631c1d5c1fe3d0eab20",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-      "doctorId": "6b2ea62f17dba9900c84e2e2",
-      "departmentId": "6b2ea62e17dba9900c84e297",
+      "id": "6b2eb16e3128b61aa7929db0",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
+      "doctorId": "6b2eb16bc7bd657cc20028bc",
+      "departmentId": "6b2eb16ac7bd657cc2002871",
       "startsAt": "2026-12-28T04:10:00.000Z",
       "endsAt": "2026-12-28T04:30:00.000Z",
       "kind": "NEW",
@@ -2074,11 +2408,11 @@ Answer: `200`
       "reason": "Short of breath on stairs",
       "status": "BOOKED",
       "open": true,
-      "bookedBy": "6b2ea62e17dba9900c84e2c3",
-      "createdAt": "2026-12-25T17:21:53.935Z",
-      "updatedAt": "2026-12-25T17:21:53.985Z",
+      "bookedBy": "6b2eb16bc7bd657cc200289d",
+      "createdAt": "2026-12-25T18:09:50.635Z",
+      "updatedAt": "2026-12-25T18:09:50.697Z",
       "patient": {
-        "id": "6b2ea631c1d5c1fe3d0eaafa",
+        "id": "6b2eb16d3128b61aa7929d8a",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose",
         "gender": "FEMALE",
@@ -2126,9 +2460,9 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "departmentId": "6b2ea62e17dba9900c84e297",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
   "startsAt": "2026-12-28T03:30:00.000Z",
   "endsAt": "2026-12-28T03:50:00.000Z",
   "kind": "NEW",
@@ -2136,12 +2470,12 @@ Answer: `201`
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ea62e17dba9900c84e2c3",
-  "id": "6b2ea631c1d5c1fe3d0eab20",
-  "createdAt": "2026-12-25T17:21:53.935Z",
-  "updatedAt": "2026-12-25T17:21:53.935Z",
+  "bookedBy": "6b2eb16bc7bd657cc200289d",
+  "id": "6b2eb16e3128b61aa7929db0",
+  "createdAt": "2026-12-25T18:09:50.635Z",
+  "updatedAt": "2026-12-25T18:09:50.635Z",
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -2182,25 +2516,25 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ea632c1d5c1fe3d0eab31",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "startsAt": "2026-12-25T17:21:54.101Z",
-  "endsAt": "2026-12-25T17:41:54.101Z",
+  "id": "6b2eb16e3128b61aa7929dc1",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "startsAt": "2026-12-25T18:09:50.821Z",
+  "endsAt": "2026-12-25T18:29:50.821Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2ea62e17dba9900c84e2c3",
-  "createdAt": "2026-12-25T17:21:54.104Z",
-  "updatedAt": "2026-12-25T17:21:54.112Z",
-  "checkedInAt": "2026-12-25T17:21:54.112Z",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+  "bookedBy": "6b2eb16bc7bd657cc200289d",
+  "createdAt": "2026-12-25T18:09:50.823Z",
+  "updatedAt": "2026-12-25T18:09:50.845Z",
+  "checkedInAt": "2026-12-25T18:09:50.845Z",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
   "token": 1,
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -2224,25 +2558,25 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea632c1d5c1fe3d0eab31",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "startsAt": "2026-12-25T17:21:54.101Z",
-  "endsAt": "2026-12-25T17:41:54.101Z",
+  "id": "6b2eb16e3128b61aa7929dc1",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "startsAt": "2026-12-25T18:09:50.821Z",
+  "endsAt": "2026-12-25T18:29:50.821Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2ea62e17dba9900c84e2c3",
-  "createdAt": "2026-12-25T17:21:54.104Z",
-  "updatedAt": "2026-12-25T17:21:54.112Z",
-  "checkedInAt": "2026-12-25T17:21:54.112Z",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+  "bookedBy": "6b2eb16bc7bd657cc200289d",
+  "createdAt": "2026-12-25T18:09:50.823Z",
+  "updatedAt": "2026-12-25T18:09:50.845Z",
+  "checkedInAt": "2026-12-25T18:09:50.845Z",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
   "token": 1,
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -2278,10 +2612,10 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eab20",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "departmentId": "6b2ea62e17dba9900c84e297",
+  "id": "6b2eb16e3128b61aa7929db0",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
   "startsAt": "2026-12-28T04:10:00.000Z",
   "endsAt": "2026-12-28T04:30:00.000Z",
   "kind": "NEW",
@@ -2289,11 +2623,11 @@ Answer: `200`
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ea62e17dba9900c84e2c3",
-  "createdAt": "2026-12-25T17:21:53.935Z",
-  "updatedAt": "2026-12-25T17:21:53.985Z",
+  "bookedBy": "6b2eb16bc7bd657cc200289d",
+  "createdAt": "2026-12-25T18:09:50.635Z",
+  "updatedAt": "2026-12-25T18:09:50.697Z",
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -2354,7 +2688,7 @@ Answer: `200`
 
 ```json
 {
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32"
+  "encounterId": "6b2eb16e3128b61aa7929dc2"
 }
 ```
 
@@ -2406,26 +2740,26 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea632c1d5c1fe3d0eab32",
+    "id": "6b2eb16e3128b61aa7929dc2",
     "number": "OP26-000001",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
     "kind": "OPD",
-    "departmentId": "6b2ea62e17dba9900c84e297",
-    "doctorId": "6b2ea62f17dba9900c84e2e2",
-    "appointmentId": "6b2ea632c1d5c1fe3d0eab31",
+    "departmentId": "6b2eb16ac7bd657cc2002871",
+    "doctorId": "6b2eb16bc7bd657cc20028bc",
+    "appointmentId": "6b2eb16e3128b61aa7929dc1",
     "complaint": "Cough",
-    "startedAt": "2026-12-25T17:21:54.109Z",
+    "startedAt": "2026-12-25T18:09:50.838Z",
     "status": "OPEN",
-    "createdAt": "2026-12-25T17:21:54.110Z",
-    "updatedAt": "2026-12-25T17:21:54.110Z",
+    "createdAt": "2026-12-25T18:09:50.838Z",
+    "updatedAt": "2026-12-25T18:09:50.838Z",
     "doctor": "Dr Arjun Iyer",
     "notes": [
       {
-        "id": "6b2ea632c1d5c1fe3d0eab3a",
-        "recordId": "e2d518c5-d7d2-4a0d-84d0-233cbdfbe186",
+        "id": "6b2eb16f3128b61aa7929dca",
+        "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
         "version": 2,
-        "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-        "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+        "patientId": "6b2eb16d3128b61aa7929d8a",
+        "encounterId": "6b2eb16e3128b61aa7929dc2",
         "kind": "CONSULTATION",
         "text": {
           "complaint": "Dry cough for three days",
@@ -2439,22 +2773,22 @@ Answer: `200`, shortened
             "certainty": "CONFIRMED"
           }
         ],
-        "authorId": "6b2ea62e17dba9900c84e2c1",
-        "signedAt": "2026-12-25T17:21:54.319Z",
+        "authorId": "6b2eb16ac7bd657cc200289b",
+        "signedAt": "2026-12-25T18:09:51.110Z",
         "changeReason": "Typing mistake",
-        "createdAt": "2026-12-25T17:21:54.320Z",
+        "createdAt": "2026-12-25T18:09:51.111Z",
         "author": "Dr Arjun Iyer",
-        "firstWrittenAt": "2026-12-25T17:21:54.299Z"
+        "firstWrittenAt": "2026-12-25T18:09:51.080Z"
       }
     ],
     "prescriptions": [
       {
-        "id": "6b2ea632c1d5c1fe3d0eab3d",
+        "id": "6b2eb16f3128b61aa7929dcd",
         "number": "RX26-000001",
-        "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-        "encounterId": "6b2ea632c1d5c1fe3d0eab32",
-        "doctorId": "6b2ea62f17dba9900c84e2e2",
-        "signedAt": "2026-12-25T17:21:54.372Z",
+        "patientId": "6b2eb16d3128b61aa7929d8a",
+        "encounterId": "6b2eb16e3128b61aa7929dc2",
+        "doctorId": "6b2eb16bc7bd657cc20028bc",
+        "signedAt": "2026-12-25T18:09:51.178Z",
         "status": "CANCELLED",
         "items": [
           {
@@ -2466,8 +2800,8 @@ Answer: `200`, shortened
             "instructions": "At most 3 a day"
           }
         ],
-        "createdAt": "2026-12-25T17:21:54.373Z",
-        "updatedAt": "2026-12-25T17:21:54.403Z"
+        "createdAt": "2026-12-25T18:09:51.179Z",
+        "updatedAt": "2026-12-25T18:09:51.205Z"
       }
     ]
   }
@@ -2493,22 +2827,22 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ea632c1d5c1fe3d0eab32",
+  "id": "6b2eb16e3128b61aa7929dc2",
   "number": "OP26-000001",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
   "kind": "OPD",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "appointmentId": "6b2ea632c1d5c1fe3d0eab31",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "appointmentId": "6b2eb16e3128b61aa7929dc1",
   "complaint": "Cough",
-  "startedAt": "2026-12-25T17:21:54.109Z",
+  "startedAt": "2026-12-25T18:09:50.838Z",
   "status": "OPEN",
-  "createdAt": "2026-12-25T17:21:54.110Z",
-  "updatedAt": "2026-12-25T17:21:54.110Z",
+  "createdAt": "2026-12-25T18:09:50.838Z",
+  "updatedAt": "2026-12-25T18:09:50.838Z",
   "doctor": "Dr Arjun Iyer",
   "department": "Cardiology",
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -2517,8 +2851,8 @@ Answer: `200`, shortened
     "status": "ACTIVE"
   },
   "summary": {
-    "id": "6b2ea631c1d5c1fe3d0eab06",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d96",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
     "version": 1,
     "bloodGroup": "O+",
     "allergies": [
@@ -2538,16 +2872,16 @@ Answer: `200`, shortened
       "Example inhaler, when needed"
     ],
     "notes": "",
-    "authorId": "6b2ea62e17dba9900c84e2c1",
-    "createdAt": "2026-12-25T17:21:53.278Z"
+    "authorId": "6b2eb16ac7bd657cc200289b",
+    "createdAt": "2026-12-25T18:09:49.895Z"
   },
   "notes": [
     {
-      "id": "6b2ea632c1d5c1fe3d0eab3a",
-      "recordId": "e2d518c5-d7d2-4a0d-84d0-233cbdfbe186",
+      "id": "6b2eb16f3128b61aa7929dca",
+      "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
       "version": 2,
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-      "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
+      "encounterId": "6b2eb16e3128b61aa7929dc2",
       "kind": "CONSULTATION",
       "text": {
         "complaint": "Dry cough for three days",
@@ -2561,22 +2895,22 @@ Answer: `200`, shortened
           "certainty": "CONFIRMED"
         }
       ],
-      "authorId": "6b2ea62e17dba9900c84e2c1",
-      "signedAt": "2026-12-25T17:21:54.319Z",
+      "authorId": "6b2eb16ac7bd657cc200289b",
+      "signedAt": "2026-12-25T18:09:51.110Z",
       "changeReason": "Typing mistake",
-      "createdAt": "2026-12-25T17:21:54.320Z",
+      "createdAt": "2026-12-25T18:09:51.111Z",
       "author": "Dr Arjun Iyer",
-      "firstWrittenAt": "2026-12-25T17:21:54.299Z"
+      "firstWrittenAt": "2026-12-25T18:09:51.080Z"
     }
   ],
   "prescriptions": [
     {
-      "id": "6b2ea632c1d5c1fe3d0eab3d",
+      "id": "6b2eb16f3128b61aa7929dcd",
       "number": "RX26-000001",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-      "encounterId": "6b2ea632c1d5c1fe3d0eab32",
-      "doctorId": "6b2ea62f17dba9900c84e2e2",
-      "signedAt": "2026-12-25T17:21:54.372Z",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
+      "encounterId": "6b2eb16e3128b61aa7929dc2",
+      "doctorId": "6b2eb16bc7bd657cc20028bc",
+      "signedAt": "2026-12-25T18:09:51.178Z",
       "status": "CANCELLED",
       "items": [
         {
@@ -2588,8 +2922,8 @@ Answer: `200`, shortened
           "instructions": "At most 3 a day"
         }
       ],
-      "createdAt": "2026-12-25T17:21:54.373Z",
-      "updatedAt": "2026-12-25T17:21:54.403Z"
+      "createdAt": "2026-12-25T18:09:51.179Z",
+      "updatedAt": "2026-12-25T18:09:51.205Z"
     }
   ],
   "admissionId": null
@@ -2620,10 +2954,10 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "e2d518c5-d7d2-4a0d-84d0-233cbdfbe186",
+  "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
   "version": 1,
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
   "kind": "CONSULTATION",
   "text": {
     "complaint": "Cough for three days",
@@ -2637,10 +2971,10 @@ Answer: `201`
       "certainty": "CONFIRMED"
     }
   ],
-  "authorId": "6b2ea62e17dba9900c84e2c1",
-  "signedAt": "2026-12-25T17:21:54.298Z",
-  "id": "6b2ea632c1d5c1fe3d0eab38",
-  "createdAt": "2026-12-25T17:21:54.299Z",
+  "authorId": "6b2eb16ac7bd657cc200289b",
+  "signedAt": "2026-12-25T18:09:51.078Z",
+  "id": "6b2eb16f3128b61aa7929dc8",
+  "createdAt": "2026-12-25T18:09:51.080Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -2670,10 +3004,10 @@ Answer: `200`
 
 ```json
 {
-  "recordId": "e2d518c5-d7d2-4a0d-84d0-233cbdfbe186",
+  "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
   "version": 2,
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
   "kind": "CONSULTATION",
   "text": {
     "complaint": "Dry cough for three days",
@@ -2687,11 +3021,11 @@ Answer: `200`
       "certainty": "CONFIRMED"
     }
   ],
-  "authorId": "6b2ea62e17dba9900c84e2c1",
-  "signedAt": "2026-12-25T17:21:54.319Z",
+  "authorId": "6b2eb16ac7bd657cc200289b",
+  "signedAt": "2026-12-25T18:09:51.110Z",
   "changeReason": "Typing mistake",
-  "id": "6b2ea632c1d5c1fe3d0eab3a",
-  "createdAt": "2026-12-25T17:21:54.320Z",
+  "id": "6b2eb16f3128b61aa7929dca",
+  "createdAt": "2026-12-25T18:09:51.111Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -2710,11 +3044,11 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea632c1d5c1fe3d0eab3a",
-    "recordId": "e2d518c5-d7d2-4a0d-84d0-233cbdfbe186",
+    "id": "6b2eb16f3128b61aa7929dca",
+    "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
     "version": 2,
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-    "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "encounterId": "6b2eb16e3128b61aa7929dc2",
     "kind": "CONSULTATION",
     "text": {
       "complaint": "Dry cough for three days",
@@ -2728,10 +3062,10 @@ Answer: `200`, shortened
         "certainty": "CONFIRMED"
       }
     ],
-    "authorId": "6b2ea62e17dba9900c84e2c1",
-    "signedAt": "2026-12-25T17:21:54.319Z",
+    "authorId": "6b2eb16ac7bd657cc200289b",
+    "signedAt": "2026-12-25T18:09:51.110Z",
     "changeReason": "Typing mistake",
-    "createdAt": "2026-12-25T17:21:54.320Z",
+    "createdAt": "2026-12-25T18:09:51.111Z",
     "author": "Dr Arjun Iyer"
   }
 ]
@@ -2767,25 +3101,25 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "f1582864-ba65-486b-b769-974bf99af1e5",
+  "recordId": "22984769-9cc0-4ce3-b1d8-2c41485f785d",
   "version": 1,
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
   "kind": "VITALS",
   "vitals": {
-    "takenAt": "2026-12-25T17:21:54.267Z",
-    "takenBy": "6b2ea62e17dba9900c84e2c1",
+    "takenAt": "2026-12-25T18:09:51.043Z",
+    "takenBy": "6b2eb16ac7bd657cc200289b",
     "systolic": 150,
     "diastolic": 95,
     "pulse": 88,
     "temperatureC": 37.1,
     "spo2": 97
   },
-  "authorId": "6b2ea62e17dba9900c84e2c1",
-  "signedAt": "2026-12-25T17:21:54.267Z",
-  "id": "6b2ea632c1d5c1fe3d0eab36",
+  "authorId": "6b2eb16ac7bd657cc200289b",
+  "signedAt": "2026-12-25T18:09:51.043Z",
+  "id": "6b2eb16f3128b61aa7929dc6",
   "diagnoses": [],
-  "createdAt": "2026-12-25T17:21:54.268Z",
+  "createdAt": "2026-12-25T18:09:51.045Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -2812,19 +3146,19 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "7130ab43-67d2-48cf-8d63-0f6c11fd460d",
+  "recordId": "5dbb6748-84ab-4ac1-8ee9-bf3ee4e47a7c",
   "version": 1,
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb16f3128b61aa7929dda",
   "kind": "NURSING_NOTE",
   "text": {
     "body": "Slept well"
   },
-  "authorId": "6b2ea62e17dba9900c84e2c1",
-  "signedAt": "2026-12-25T17:21:54.849Z",
-  "id": "6b2ea632c1d5c1fe3d0eab50",
+  "authorId": "6b2eb16ac7bd657cc200289b",
+  "signedAt": "2026-12-25T18:09:51.633Z",
+  "id": "6b2eb16f3128b61aa7929de0",
   "diagnoses": [],
-  "createdAt": "2026-12-25T17:21:54.850Z",
+  "createdAt": "2026-12-25T18:09:51.633Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -2853,10 +3187,10 @@ Answer: `201`
 ```json
 {
   "number": "RX26-000001",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab32",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "signedAt": "2026-12-25T17:21:54.372Z",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "signedAt": "2026-12-25T18:09:51.178Z",
   "status": "ACTIVE",
   "items": [
     {
@@ -2868,9 +3202,9 @@ Answer: `201`
       "instructions": "At most 3 a day"
     }
   ],
-  "id": "6b2ea632c1d5c1fe3d0eab3d",
-  "createdAt": "2026-12-25T17:21:54.373Z",
-  "updatedAt": "2026-12-25T17:21:54.373Z"
+  "id": "6b2eb16f3128b61aa7929dcd",
+  "createdAt": "2026-12-25T18:09:51.179Z",
+  "updatedAt": "2026-12-25T18:09:51.179Z"
 }
 ```
 
@@ -2934,21 +3268,21 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea632c1d5c1fe3d0eab4b",
+      "id": "6b2eb16f3128b61aa7929ddb",
       "number": "IP26-000001",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
-      "departmentId": "6b2ea62e17dba9900c84e297",
-      "doctorId": "6b2ea62f17dba9900c84e2e2",
-      "admittedAt": "2026-12-25T17:21:54.696Z",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "encounterId": "6b2eb16f3128b61aa7929dda",
+      "departmentId": "6b2eb16ac7bd657cc2002871",
+      "doctorId": "6b2eb16bc7bd657cc20028bc",
+      "admittedAt": "2026-12-25T18:09:51.461Z",
       "reason": "Observation after an accident",
       "payer": "SELF",
       "status": "ADMITTED",
       "open": true,
-      "createdAt": "2026-12-25T17:21:54.701Z",
-      "updatedAt": "2026-12-25T17:21:54.701Z",
+      "createdAt": "2026-12-25T18:09:51.466Z",
+      "updatedAt": "2026-12-25T18:09:51.466Z",
       "patient": {
-        "id": "6b2ea632c1d5c1fe3d0eab45",
+        "id": "6b2eb16f3128b61aa7929dd5",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -2959,14 +3293,14 @@ Answer: `200`
         {
           "bed": "ICU-1",
           "ward": "Intensive care",
-          "from": "2026-12-25T17:21:54.696Z",
+          "from": "2026-12-25T18:09:51.461Z",
           "to": null
         }
       ],
       "bed": {
         "bed": "ICU-1",
         "ward": "Intensive care",
-        "from": "2026-12-25T17:21:54.696Z",
+        "from": "2026-12-25T18:09:51.461Z",
         "to": null
       }
     }
@@ -3012,20 +3346,20 @@ Answer: `201`
 ```json
 {
   "number": "IP26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "admittedAt": "2026-12-25T17:21:54.696Z",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb16f3128b61aa7929dda",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "admittedAt": "2026-12-25T18:09:51.461Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "id": "6b2ea632c1d5c1fe3d0eab4b",
-  "createdAt": "2026-12-25T17:21:54.701Z",
-  "updatedAt": "2026-12-25T17:21:54.701Z",
+  "id": "6b2eb16f3128b61aa7929ddb",
+  "createdAt": "2026-12-25T18:09:51.466Z",
+  "updatedAt": "2026-12-25T18:09:51.466Z",
   "patient": {
-    "id": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb16f3128b61aa7929dd5",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -3036,14 +3370,14 @@ Answer: `201`
     {
       "bed": "ICU-1",
       "ward": "Intensive care",
-      "from": "2026-12-25T17:21:54.696Z",
+      "from": "2026-12-25T18:09:51.461Z",
       "to": null
     }
   ],
   "bed": {
     "bed": "ICU-1",
     "ward": "Intensive care",
-    "from": "2026-12-25T17:21:54.696Z",
+    "from": "2026-12-25T18:09:51.461Z",
     "to": null
   }
 }
@@ -3062,21 +3396,21 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea632c1d5c1fe3d0eab4b",
+  "id": "6b2eb16f3128b61aa7929ddb",
   "number": "IP26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "admittedAt": "2026-12-25T17:21:54.696Z",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb16f3128b61aa7929dda",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "admittedAt": "2026-12-25T18:09:51.461Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-25T17:21:54.701Z",
-  "updatedAt": "2026-12-25T17:21:54.701Z",
+  "createdAt": "2026-12-25T18:09:51.466Z",
+  "updatedAt": "2026-12-25T18:09:51.466Z",
   "patient": {
-    "id": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb16f3128b61aa7929dd5",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -3087,14 +3421,14 @@ Answer: `200`
     {
       "bed": "ICU-1",
       "ward": "Intensive care",
-      "from": "2026-12-25T17:21:54.696Z",
+      "from": "2026-12-25T18:09:51.461Z",
       "to": null
     }
   ],
   "bed": {
     "bed": "ICU-1",
     "ward": "Intensive care",
-    "from": "2026-12-25T17:21:54.696Z",
+    "from": "2026-12-25T18:09:51.461Z",
     "to": null
   }
 }
@@ -3127,21 +3461,21 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ea632c1d5c1fe3d0eab4b",
+  "id": "6b2eb16f3128b61aa7929ddb",
   "number": "IP26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
-  "departmentId": "6b2ea62e17dba9900c84e297",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "admittedAt": "2026-12-25T17:21:54.696Z",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb16f3128b61aa7929dda",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "admittedAt": "2026-12-25T18:09:51.461Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-25T17:21:54.701Z",
-  "updatedAt": "2026-12-25T17:21:54.701Z",
+  "createdAt": "2026-12-25T18:09:51.466Z",
+  "updatedAt": "2026-12-25T18:09:51.466Z",
   "patient": {
-    "id": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb16f3128b61aa7929dd5",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -3152,14 +3486,14 @@ Answer: `200`, shortened
     {
       "bed": "ICU-1",
       "ward": "Intensive care",
-      "from": "2026-12-25T17:21:54.696Z",
-      "to": "2026-12-25T17:21:54.808Z"
+      "from": "2026-12-25T18:09:51.461Z",
+      "to": "2026-12-25T18:09:51.581Z"
     }
   ],
   "bed": {
     "bed": "ICU-2",
     "ward": "Intensive care",
-    "from": "2026-12-25T17:21:54.808Z",
+    "from": "2026-12-25T18:09:51.581Z",
     "to": null
   }
 }
@@ -3219,19 +3553,19 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea632c1d5c1fe3d0eab47",
+    "id": "6b2eb16f3128b61aa7929dd7",
     "number": "EM26-000001",
-    "patientId": "6b2ea632c1d5c1fe3d0eab45",
+    "patientId": "6b2eb16f3128b61aa7929dd5",
     "kind": "EMERGENCY",
-    "departmentId": "6b2ea62e17dba9900c84e29b",
+    "departmentId": "6b2eb16ac7bd657cc2002875",
     "triage": "RED",
     "complaint": "Road accident",
-    "startedAt": "2026-12-25T17:21:54.576Z",
+    "startedAt": "2026-12-25T18:09:51.344Z",
     "status": "OPEN",
-    "createdAt": "2026-12-25T17:21:54.576Z",
-    "updatedAt": "2026-12-25T17:21:54.576Z",
+    "createdAt": "2026-12-25T18:09:51.344Z",
+    "updatedAt": "2026-12-25T18:09:51.344Z",
     "patient": {
-      "id": "6b2ea632c1d5c1fe3d0eab45",
+      "id": "6b2eb16f3128b61aa7929dd5",
       "uhid": "SDH26-000015",
       "name": "Unknown person",
       "gender": "MALE",
@@ -3271,16 +3605,16 @@ Answer: `201`
 ```json
 {
   "number": "EM26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
   "kind": "EMERGENCY",
-  "departmentId": "6b2ea62e17dba9900c84e29b",
+  "departmentId": "6b2eb16ac7bd657cc2002875",
   "triage": "RED",
   "complaint": "Road accident",
-  "startedAt": "2026-12-25T17:21:54.576Z",
+  "startedAt": "2026-12-25T18:09:51.344Z",
   "status": "OPEN",
-  "id": "6b2ea632c1d5c1fe3d0eab47",
-  "createdAt": "2026-12-25T17:21:54.576Z",
-  "updatedAt": "2026-12-25T17:21:54.576Z"
+  "id": "6b2eb16f3128b61aa7929dd7",
+  "createdAt": "2026-12-25T18:09:51.344Z",
+  "updatedAt": "2026-12-25T18:09:51.344Z"
 }
 ```
 
@@ -3346,7 +3680,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e2e7",
+    "id": "6b2eb16bc7bd657cc20028c1",
     "code": "FBS",
     "name": "Fasting blood sugar",
     "section": "BIOCHEMISTRY",
@@ -3369,8 +3703,8 @@ Answer: `200`, shortened
         ]
       }
     ],
-    "createdAt": "2026-12-25T17:21:51.143Z",
-    "updatedAt": "2026-12-25T17:21:51.143Z"
+    "createdAt": "2026-12-25T18:09:47.396Z",
+    "updatedAt": "2026-12-25T18:09:47.396Z"
   }
 ]
 ```
@@ -3422,9 +3756,9 @@ Answer: `201`
       ]
     }
   ],
-  "id": "6b2ea633c1d5c1fe3d0eab77",
-  "createdAt": "2026-12-25T17:21:55.613Z",
-  "updatedAt": "2026-12-25T17:21:55.613Z"
+  "id": "6b2eb1703128b61aa7929e07",
+  "createdAt": "2026-12-25T18:09:52.459Z",
+  "updatedAt": "2026-12-25T18:09:52.459Z"
 }
 ```
 
@@ -3486,13 +3820,13 @@ Answer: `201`, shortened
 ```json
 {
   "number": "LB26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea633c1d5c1fe3d0eab73",
-  "orderedBy": "6b2ea62e17dba9900c84e2c1",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb1703128b61aa7929e03",
+  "orderedBy": "6b2eb16ac7bd657cc200289b",
   "priority": "URGENT",
   "tests": [
     {
-      "testId": "6b2ea62f17dba9900c84e2e6",
+      "testId": "6b2eb16bc7bd657cc20028c0",
       "code": "CBC",
       "name": "Complete blood count",
       "pricePaise": 35000,
@@ -3500,9 +3834,9 @@ Answer: `201`, shortened
     }
   ],
   "status": "ORDERED",
-  "id": "6b2ea633c1d5c1fe3d0eab7a",
-  "createdAt": "2026-12-25T17:21:55.662Z",
-  "updatedAt": "2026-12-25T17:21:55.662Z"
+  "id": "6b2eb1703128b61aa7929e0a",
+  "createdAt": "2026-12-25T18:09:52.516Z",
+  "updatedAt": "2026-12-25T18:09:52.516Z"
 }
 ```
 
@@ -3531,15 +3865,15 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea633c1d5c1fe3d0eab7a",
+      "id": "6b2eb1703128b61aa7929e0a",
       "number": "LB26-000001",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "encounterId": "6b2ea633c1d5c1fe3d0eab73",
-      "orderedBy": "6b2ea62e17dba9900c84e2c1",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "encounterId": "6b2eb1703128b61aa7929e03",
+      "orderedBy": "6b2eb16ac7bd657cc200289b",
       "priority": "URGENT",
       "tests": [
         {
-          "testId": "6b2ea62f17dba9900c84e2e6",
+          "testId": "6b2eb16bc7bd657cc20028c0",
           "code": "CBC",
           "name": "Complete blood count",
           "pricePaise": 35000,
@@ -3548,10 +3882,10 @@ Answer: `200`, shortened
         }
       ],
       "status": "ORDERED",
-      "createdAt": "2026-12-25T17:21:55.662Z",
-      "updatedAt": "2026-12-25T17:21:55.662Z",
+      "createdAt": "2026-12-25T18:09:52.516Z",
+      "updatedAt": "2026-12-25T18:09:52.516Z",
       "patient": {
-        "id": "6b2ea632c1d5c1fe3d0eab45",
+        "id": "6b2eb16f3128b61aa7929dd5",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -3577,15 +3911,15 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ea633c1d5c1fe3d0eab7a",
+  "id": "6b2eb1703128b61aa7929e0a",
   "number": "LB26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "encounterId": "6b2ea633c1d5c1fe3d0eab73",
-  "orderedBy": "6b2ea62e17dba9900c84e2c1",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "encounterId": "6b2eb1703128b61aa7929e03",
+  "orderedBy": "6b2eb16ac7bd657cc200289b",
   "priority": "URGENT",
   "tests": [
     {
-      "testId": "6b2ea62f17dba9900c84e2e6",
+      "testId": "6b2eb16bc7bd657cc20028c0",
       "code": "CBC",
       "name": "Complete blood count",
       "pricePaise": 35000,
@@ -3593,13 +3927,13 @@ Answer: `200`, shortened
     }
   ],
   "status": "PARTLY_RELEASED",
-  "createdAt": "2026-12-25T17:21:55.662Z",
-  "updatedAt": "2026-12-25T17:21:55.907Z",
-  "collectedAt": "2026-12-25T17:21:55.792Z",
-  "collectedBy": "6b2ea62e17dba9900c84e2c6",
+  "createdAt": "2026-12-25T18:09:52.516Z",
+  "updatedAt": "2026-12-25T18:09:52.767Z",
+  "collectedAt": "2026-12-25T18:09:52.634Z",
+  "collectedBy": "6b2eb16bc7bd657cc20028a0",
   "sampleBarcode": "LB26-000001",
   "patient": {
-    "id": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb16f3128b61aa7929dd5",
     "name": "Unknown person",
     "uhid": "SDH26-000015",
     "gender": "MALE",
@@ -3607,7 +3941,7 @@ Answer: `200`, shortened
   },
   "definitions": [
     {
-      "id": "6b2ea62f17dba9900c84e2e6",
+      "id": "6b2eb16bc7bd657cc20028c0",
       "code": "CBC",
       "name": "Complete blood count",
       "section": "HAEMATOLOGY",
@@ -3631,16 +3965,16 @@ Answer: `200`, shortened
           ]
         }
       ],
-      "createdAt": "2026-12-25T17:21:51.142Z",
-      "updatedAt": "2026-12-25T17:21:51.142Z"
+      "createdAt": "2026-12-25T18:09:47.396Z",
+      "updatedAt": "2026-12-25T18:09:47.396Z"
     }
   ],
   "results": [
     {
-      "id": "6b2ea633c1d5c1fe3d0eab82",
-      "orderId": "6b2ea633c1d5c1fe3d0eab7a",
-      "testId": "6b2ea62f17dba9900c84e2e6",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
+      "id": "6b2eb1703128b61aa7929e12",
+      "orderId": "6b2eb1703128b61aa7929e0a",
+      "testId": "6b2eb16bc7bd657cc20028c0",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
       "version": 1,
       "values": [
         {
@@ -3652,14 +3986,14 @@ Answer: `200`, shortened
           "flag": "CRITICAL"
         }
       ],
-      "enteredBy": "6b2ea62e17dba9900c84e2c6",
+      "enteredBy": "6b2eb16bc7bd657cc20028a0",
       "critical": true,
-      "createdAt": "2026-12-25T17:21:55.827Z",
-      "updatedAt": "2026-12-25T17:21:55.911Z",
-      "acknowledgedAt": "2026-12-25T17:21:55.883Z",
-      "acknowledgedBy": "6b2ea62e17dba9900c84e2c1",
-      "releasedAt": "2026-12-25T17:21:55.911Z",
-      "releasedBy": "6b2ea62e17dba9900c84e2c1"
+      "createdAt": "2026-12-25T18:09:52.667Z",
+      "updatedAt": "2026-12-25T18:09:52.770Z",
+      "acknowledgedAt": "2026-12-25T18:09:52.734Z",
+      "acknowledgedBy": "6b2eb16ac7bd657cc200289b",
+      "releasedAt": "2026-12-25T18:09:52.770Z",
+      "releasedBy": "6b2eb16ac7bd657cc200289b"
     }
   ]
 }
@@ -3748,9 +4082,9 @@ Answer: `200`, shortened
 
 ```json
 {
-  "orderId": "6b2ea633c1d5c1fe3d0eab7a",
-  "testId": "6b2ea62f17dba9900c84e2e6",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
+  "orderId": "6b2eb1703128b61aa7929e0a",
+  "testId": "6b2eb16bc7bd657cc20028c0",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
   "version": 1,
   "values": [
     {
@@ -3762,11 +4096,11 @@ Answer: `200`, shortened
       "flag": "CRITICAL"
     }
   ],
-  "enteredBy": "6b2ea62e17dba9900c84e2c6",
+  "enteredBy": "6b2eb16bc7bd657cc20028a0",
   "critical": true,
-  "id": "6b2ea633c1d5c1fe3d0eab82",
-  "createdAt": "2026-12-25T17:21:55.827Z",
-  "updatedAt": "2026-12-25T17:21:55.827Z"
+  "id": "6b2eb1703128b61aa7929e12",
+  "createdAt": "2026-12-25T18:09:52.667Z",
+  "updatedAt": "2026-12-25T18:09:52.667Z"
 }
 ```
 
@@ -3795,10 +4129,10 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea633c1d5c1fe3d0eab82",
-    "orderId": "6b2ea633c1d5c1fe3d0eab7a",
+    "id": "6b2eb1703128b61aa7929e12",
+    "orderId": "6b2eb1703128b61aa7929e0a",
     "patient": {
-      "id": "6b2ea632c1d5c1fe3d0eab45",
+      "id": "6b2eb16f3128b61aa7929dd5",
       "uhid": "SDH26-000015",
       "name": "Unknown person"
     },
@@ -3812,7 +4146,7 @@ Answer: `200`
         "flag": "CRITICAL"
       }
     ],
-    "at": "2026-12-25T17:21:55.827Z"
+    "at": "2026-12-25T18:09:52.667Z"
   }
 ]
 ```
@@ -3842,10 +4176,10 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea633c1d5c1fe3d0eab82",
-    "orderId": "6b2ea633c1d5c1fe3d0eab7a",
-    "testId": "6b2ea62f17dba9900c84e2e6",
-    "patientId": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb1703128b61aa7929e12",
+    "orderId": "6b2eb1703128b61aa7929e0a",
+    "testId": "6b2eb16bc7bd657cc20028c0",
+    "patientId": "6b2eb16f3128b61aa7929dd5",
     "version": 1,
     "values": [
       {
@@ -3857,14 +4191,14 @@ Answer: `200`, shortened
         "flag": "CRITICAL"
       }
     ],
-    "enteredBy": "6b2ea62e17dba9900c84e2c6",
+    "enteredBy": "6b2eb16bc7bd657cc20028a0",
     "critical": true,
-    "createdAt": "2026-12-25T17:21:55.827Z",
-    "updatedAt": "2026-12-25T17:21:55.911Z",
-    "acknowledgedAt": "2026-12-25T17:21:55.883Z",
-    "acknowledgedBy": "6b2ea62e17dba9900c84e2c1",
-    "releasedAt": "2026-12-25T17:21:55.911Z",
-    "releasedBy": "6b2ea62e17dba9900c84e2c1",
+    "createdAt": "2026-12-25T18:09:52.667Z",
+    "updatedAt": "2026-12-25T18:09:52.770Z",
+    "acknowledgedAt": "2026-12-25T18:09:52.734Z",
+    "acknowledgedBy": "6b2eb16ac7bd657cc200289b",
+    "releasedAt": "2026-12-25T18:09:52.770Z",
+    "releasedBy": "6b2eb16ac7bd657cc200289b",
     "order": "LB26-000001",
     "test": "Complete blood count",
     "section": "HAEMATOLOGY"
@@ -3890,7 +4224,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e2f8",
+    "id": "6b2eb16bc7bd657cc20028d2",
     "name": "Amlodipine",
     "form": "tablet",
     "strength": "5 mg",
@@ -3923,7 +4257,7 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea62f17dba9900c84e2ed",
+      "id": "6b2eb16bc7bd657cc20028c7",
       "code": "PARA500",
       "name": "Paracetamol",
       "generic": "Paracetamol",
@@ -3934,8 +4268,8 @@ Answer: `200`
       "unit": "tablet",
       "reorderLevel": 200,
       "active": true,
-      "createdAt": "2026-12-25T17:21:51.148Z",
-      "updatedAt": "2026-12-25T17:21:51.148Z",
+      "createdAt": "2026-12-25T18:09:47.404Z",
+      "updatedAt": "2026-12-25T18:09:47.404Z",
       "stock": 890,
       "nextExpiry": "2027-02-22T18:30:00.000Z",
       "mrpPaise": 210,
@@ -3988,9 +4322,9 @@ Answer: `201`
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "id": "6b2ea634c1d5c1fe3d0eab8f",
-  "createdAt": "2026-12-25T17:21:56.158Z",
-  "updatedAt": "2026-12-25T17:21:56.158Z"
+  "id": "6b2eb1713128b61aa7929e1f",
+  "createdAt": "2026-12-25T18:09:53.030Z",
+  "updatedAt": "2026-12-25T18:09:53.030Z"
 }
 ```
 
@@ -4036,7 +4370,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea634c1d5c1fe3d0eab8f",
+  "id": "6b2eb1713128b61aa7929e1f",
   "code": "CETI10",
   "name": "Cetirizine",
   "generic": "Cetirizine",
@@ -4047,35 +4381,35 @@ Answer: `200`
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "createdAt": "2026-12-25T17:21:56.158Z",
-  "updatedAt": "2026-12-25T17:21:56.186Z",
+  "createdAt": "2026-12-25T18:09:53.030Z",
+  "updatedAt": "2026-12-25T18:09:53.058Z",
   "rack": "B4",
   "batches": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eab98",
-      "medicineId": "6b2ea634c1d5c1fe3d0eab8f",
+      "id": "6b2eb1713128b61aa7929e28",
+      "medicineId": "6b2eb1713128b61aa7929e1f",
       "batch": "CT-55",
       "expiresOn": "2028-05-07T18:30:00.000Z",
       "quantity": 200,
       "costPaise": 90,
       "mrpPaise": 180,
-      "vendorId": "6b2ea634c1d5c1fe3d0eab92",
-      "purchaseOrderId": "6b2ea634c1d5c1fe3d0eab95",
-      "createdAt": "2026-12-25T17:21:56.338Z",
-      "updatedAt": "2026-12-25T17:21:56.340Z"
+      "vendorId": "6b2eb1713128b61aa7929e22",
+      "purchaseOrderId": "6b2eb1713128b61aa7929e25",
+      "createdAt": "2026-12-25T18:09:53.222Z",
+      "updatedAt": "2026-12-25T18:09:53.224Z"
     }
   ],
   "movements": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eab99",
-      "medicineId": "6b2ea634c1d5c1fe3d0eab8f",
-      "batchId": "6b2ea634c1d5c1fe3d0eab98",
+      "id": "6b2eb1713128b61aa7929e29",
+      "medicineId": "6b2eb1713128b61aa7929e1f",
+      "batchId": "6b2eb1713128b61aa7929e28",
       "kind": "PURCHASE",
       "change": 200,
       "balance": 200,
-      "referenceId": "6b2ea634c1d5c1fe3d0eab95",
-      "userId": "6b2ea62e17dba9900c84e2c5",
-      "createdAt": "2026-12-25T17:21:56.341Z",
+      "referenceId": "6b2eb1713128b61aa7929e25",
+      "userId": "6b2eb16bc7bd657cc200289f",
+      "createdAt": "2026-12-25T18:09:53.226Z",
       "batch": "CT-55",
       "user": "Rahul Shetty"
     }
@@ -4126,14 +4460,14 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea634c1d5c1fe3d0eab92",
+    "id": "6b2eb1713128b61aa7929e22",
     "name": "City Pharma Distributors",
     "contact": "Mr Example",
     "mobile": "+918000000098",
     "paymentDays": 30,
     "active": true,
-    "createdAt": "2026-12-25T17:21:56.211Z",
-    "updatedAt": "2026-12-25T17:21:56.211Z"
+    "createdAt": "2026-12-25T18:09:53.086Z",
+    "updatedAt": "2026-12-25T18:09:53.086Z"
   }
 ]
 ```
@@ -4171,9 +4505,9 @@ Answer: `201`
   "mobile": "+918000000098",
   "paymentDays": 30,
   "active": true,
-  "id": "6b2ea634c1d5c1fe3d0eab92",
-  "createdAt": "2026-12-25T17:21:56.211Z",
-  "updatedAt": "2026-12-25T17:21:56.211Z"
+  "id": "6b2eb1713128b61aa7929e22",
+  "createdAt": "2026-12-25T18:09:53.086Z",
+  "updatedAt": "2026-12-25T18:09:53.086Z"
 }
 ```
 
@@ -4225,12 +4559,12 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eab95",
+      "id": "6b2eb1713128b61aa7929e25",
       "number": "PO26-000001",
-      "vendorId": "6b2ea634c1d5c1fe3d0eab92",
+      "vendorId": "6b2eb1713128b61aa7929e22",
       "items": [
         {
-          "medicineId": "6b2ea634c1d5c1fe3d0eab8f",
+          "medicineId": "6b2eb1713128b61aa7929e1f",
           "quantity": 500,
           "received": 200,
           "costPaise": 90,
@@ -4240,11 +4574,11 @@ Answer: `200`
       ],
       "status": "PARTLY_RECEIVED",
       "expectedOn": "2026-12-29T18:30:00.000Z",
-      "createdBy": "6b2ea62e17dba9900c84e2c5",
+      "createdBy": "6b2eb16bc7bd657cc200289f",
       "totalPaise": 45000,
-      "createdAt": "2026-12-25T17:21:56.279Z",
-      "updatedAt": "2026-12-25T17:21:56.342Z",
-      "approvedBy": "6b2ea62e17dba9900c84e2c8",
+      "createdAt": "2026-12-25T18:09:53.164Z",
+      "updatedAt": "2026-12-25T18:09:53.227Z",
+      "approvedBy": "6b2eb16bc7bd657cc20028a2",
       "vendor": "City Pharma Distributors"
     }
   ],
@@ -4288,10 +4622,10 @@ Answer: `201`
 ```json
 {
   "number": "PO26-000001",
-  "vendorId": "6b2ea634c1d5c1fe3d0eab92",
+  "vendorId": "6b2eb1713128b61aa7929e22",
   "items": [
     {
-      "medicineId": "6b2ea634c1d5c1fe3d0eab8f",
+      "medicineId": "6b2eb1713128b61aa7929e1f",
       "quantity": 500,
       "received": 0,
       "costPaise": 90,
@@ -4300,11 +4634,11 @@ Answer: `201`
   ],
   "status": "DRAFT",
   "expectedOn": "2026-12-29T18:30:00.000Z",
-  "createdBy": "6b2ea62e17dba9900c84e2c5",
+  "createdBy": "6b2eb16bc7bd657cc200289f",
   "totalPaise": 45000,
-  "id": "6b2ea634c1d5c1fe3d0eab95",
-  "createdAt": "2026-12-25T17:21:56.279Z",
-  "updatedAt": "2026-12-25T17:21:56.279Z"
+  "id": "6b2eb1713128b61aa7929e25",
+  "createdAt": "2026-12-25T18:09:53.164Z",
+  "updatedAt": "2026-12-25T18:09:53.164Z"
 }
 ```
 
@@ -4384,12 +4718,12 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eaba0",
+      "id": "6b2eb1713128b61aa7929e30",
       "number": "RX26-000002",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "encounterId": "6b2ea633c1d5c1fe3d0eab73",
-      "doctorId": "6b2ea62f17dba9900c84e2e2",
-      "signedAt": "2026-12-25T17:21:56.491Z",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "encounterId": "6b2eb1703128b61aa7929e03",
+      "doctorId": "6b2eb16bc7bd657cc20028bc",
+      "signedAt": "2026-12-25T18:09:53.402Z",
       "status": "ACTIVE",
       "items": [
         {
@@ -4401,10 +4735,10 @@ Answer: `200`
           "dispensed": 0
         }
       ],
-      "createdAt": "2026-12-25T17:21:56.492Z",
-      "updatedAt": "2026-12-25T17:21:56.492Z",
+      "createdAt": "2026-12-25T18:09:53.403Z",
+      "updatedAt": "2026-12-25T18:09:53.403Z",
       "patient": {
-        "id": "6b2ea632c1d5c1fe3d0eab45",
+        "id": "6b2eb16f3128b61aa7929dd5",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -4481,7 +4815,7 @@ Answer: `200`, shortened
 ```json
 {
   "patient": {
-    "id": "6b2ea632c1d5c1fe3d0eab45",
+    "id": "6b2eb16f3128b61aa7929dd5",
     "uhid": "SDH26-000015",
     "name": "Unknown person"
   },
@@ -4491,7 +4825,7 @@ Answer: `200`, shortened
   "balancePaise": 1156260,
   "items": [
     {
-      "id": "6b2ea632c1d5c1fe3d0eab56",
+      "id": "6b2eb16f3128b61aa7929de6",
       "description": "Intensive care, bed ICU-2, 25 Dec 2026",
       "kind": "BED",
       "quantity": 1,
@@ -4501,14 +4835,14 @@ Answer: `200`, shortened
       "taxablePaise": 900000,
       "taxPaise": 0,
       "totalPaise": 900000,
-      "referenceId": "4a72bb2ed3bcbd60f39b656f",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "encounterId": "6b2ea632c1d5c1fe3d0eab4a",
-      "admissionId": "6b2ea632c1d5c1fe3d0eab4b",
-      "addedBy": "6b2ea62e17dba9900c84e2c3",
+      "referenceId": "f1c1c99d3db4307635780106",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "encounterId": "6b2eb16f3128b61aa7929dda",
+      "admissionId": "6b2eb16f3128b61aa7929ddb",
+      "addedBy": "6b2eb16bc7bd657cc200289d",
       "serviceDay": "2026-12-25",
-      "createdAt": "2026-12-25T17:21:54.947Z",
-      "updatedAt": "2026-12-25T17:21:54.947Z"
+      "createdAt": "2026-12-25T18:09:51.754Z",
+      "updatedAt": "2026-12-25T18:09:51.754Z"
     }
   ],
   "invoices": [],
@@ -4531,7 +4865,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62e17dba9900c84e2ba",
+    "id": "6b2eb16ac7bd657cc2002894",
     "code": "CONS-CARD",
     "name": "Consultation, cardiology",
     "kind": "CONSULTATION",
@@ -4638,14 +4972,14 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eabab",
+      "id": "6b2eb1713128b61aa7929e3b",
       "number": "INV26-000001",
       "kind": "INVOICE",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "admissionId": "6b2ea632c1d5c1fe3d0eab4b",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
+      "admissionId": "6b2eb16f3128b61aa7929ddb",
       "status": "PAID",
-      "issuedAt": "2026-12-25T17:21:56.742Z",
-      "issuedBy": "6b2ea62e17dba9900c84e2c7",
+      "issuedAt": "2026-12-25T18:09:53.674Z",
+      "issuedBy": "6b2eb16bc7bd657cc20028a1",
       "billedTo": {
         "name": "Unknown person",
         "uhid": "SDH26-000015",
@@ -4660,8 +4994,8 @@ Answer: `200`
       "paidPaise": 1021300,
       "depositPaise": 50000,
       "refundedPaise": 0,
-      "createdAt": "2026-12-25T17:21:56.744Z",
-      "updatedAt": "2026-12-25T17:21:56.791Z",
+      "createdAt": "2026-12-25T18:09:53.676Z",
+      "updatedAt": "2026-12-25T18:09:53.724Z",
       "duePaise": 0
     }
   ],
@@ -4696,14 +5030,14 @@ Answer: `201`, shortened
 
 ```json
 {
-  "id": "6b2ea634c1d5c1fe3d0eabab",
+  "id": "6b2eb1713128b61aa7929e3b",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "admissionId": "6b2ea632c1d5c1fe3d0eab4b",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "admissionId": "6b2eb16f3128b61aa7929ddb",
   "status": "PARTLY_PAID",
-  "issuedAt": "2026-12-25T17:21:56.742Z",
-  "issuedBy": "6b2ea62e17dba9900c84e2c7",
+  "issuedAt": "2026-12-25T18:09:53.674Z",
+  "issuedBy": "6b2eb16bc7bd657cc20028a1",
   "billedTo": {
     "name": "Unknown person",
     "uhid": "SDH26-000015",
@@ -4720,7 +5054,7 @@ Answer: `201`, shortened
       "taxablePaise": 895000,
       "taxPaise": 0,
       "totalPaise": 895000,
-      "referenceId": "4a72bb2ed3bcbd60f39b656f"
+      "referenceId": "f1c1c99d3db4307635780106"
     }
   ],
   "taxablePaise": 1071200,
@@ -4732,8 +5066,8 @@ Answer: `201`, shortened
   "paidPaise": 0,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-25T17:21:56.744Z",
-  "updatedAt": "2026-12-25T17:21:56.756Z",
+  "createdAt": "2026-12-25T18:09:53.676Z",
+  "updatedAt": "2026-12-25T18:09:53.689Z",
   "duePaise": 1021300
 }
 ```
@@ -4751,14 +5085,14 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ea634c1d5c1fe3d0eabab",
+  "id": "6b2eb1713128b61aa7929e3b",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
-  "admissionId": "6b2ea632c1d5c1fe3d0eab4b",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "admissionId": "6b2eb16f3128b61aa7929ddb",
   "status": "PAID",
-  "issuedAt": "2026-12-25T17:21:56.742Z",
-  "issuedBy": "6b2ea62e17dba9900c84e2c7",
+  "issuedAt": "2026-12-25T18:09:53.674Z",
+  "issuedBy": "6b2eb16bc7bd657cc20028a1",
   "billedTo": {
     "name": "Unknown person",
     "uhid": "SDH26-000015",
@@ -4775,7 +5109,7 @@ Answer: `200`, shortened
       "taxablePaise": 895000,
       "taxPaise": 0,
       "totalPaise": 895000,
-      "referenceId": "4a72bb2ed3bcbd60f39b656f"
+      "referenceId": "f1c1c99d3db4307635780106"
     }
   ],
   "taxablePaise": 1071200,
@@ -4787,8 +5121,8 @@ Answer: `200`, shortened
   "paidPaise": 1021300,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-25T17:21:56.744Z",
-  "updatedAt": "2026-12-25T17:21:56.791Z",
+  "createdAt": "2026-12-25T18:09:53.676Z",
+  "updatedAt": "2026-12-25T18:09:53.724Z",
   "duePaise": 0
 }
 ```
@@ -4858,19 +5192,19 @@ Answer: `201`
 ```json
 {
   "receiptNumber": "RC26-000001",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
   "purpose": "DEPOSIT",
   "method": "UPI",
   "amountPaise": 50000,
   "status": "PAID",
   "idempotencyKey": "desk-1-000001",
   "reference": "UPI 4401",
-  "receivedBy": "6b2ea62e17dba9900c84e2c7",
-  "paidAt": "2026-12-25T17:21:56.697Z",
+  "receivedBy": "6b2eb16bc7bd657cc20028a1",
+  "paidAt": "2026-12-25T18:09:53.623Z",
   "refundedPaise": 0,
-  "id": "6b2ea634c1d5c1fe3d0eaba9",
-  "createdAt": "2026-12-25T17:21:56.697Z",
-  "updatedAt": "2026-12-25T17:21:56.697Z"
+  "id": "6b2eb1713128b61aa7929e39",
+  "createdAt": "2026-12-25T18:09:53.623Z",
+  "updatedAt": "2026-12-25T18:09:53.623Z"
 }
 ```
 
@@ -4922,16 +5256,16 @@ Answer: `201`
 
 ```json
 {
-  "paymentId": "6b2ea634c1d5c1fe3d0eabad",
-  "invoiceId": "6b2ea634c1d5c1fe3d0eabab",
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
+  "paymentId": "6b2eb1713128b61aa7929e3d",
+  "invoiceId": "6b2eb1713128b61aa7929e3b",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
   "amountPaise": 1000,
   "reason": "Charged too much",
   "status": "REQUESTED",
-  "requestedBy": "6b2ea62e17dba9900c84e2c7",
-  "id": "6b2ea634c1d5c1fe3d0eabaf",
-  "createdAt": "2026-12-25T17:21:56.936Z",
-  "updatedAt": "2026-12-25T17:21:56.936Z"
+  "requestedBy": "6b2eb16bc7bd657cc20028a1",
+  "id": "6b2eb1713128b61aa7929e3f",
+  "createdAt": "2026-12-25T18:09:53.872Z",
+  "updatedAt": "2026-12-25T18:09:53.872Z"
 }
 ```
 
@@ -4957,18 +5291,18 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea634c1d5c1fe3d0eabaf",
-      "paymentId": "6b2ea634c1d5c1fe3d0eabad",
-      "invoiceId": "6b2ea634c1d5c1fe3d0eabab",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
+      "id": "6b2eb1713128b61aa7929e3f",
+      "paymentId": "6b2eb1713128b61aa7929e3d",
+      "invoiceId": "6b2eb1713128b61aa7929e3b",
+      "patientId": "6b2eb16f3128b61aa7929dd5",
       "amountPaise": 1000,
       "reason": "Charged too much",
       "status": "REQUESTED",
-      "requestedBy": "6b2ea62e17dba9900c84e2c7",
-      "createdAt": "2026-12-25T17:21:56.936Z",
-      "updatedAt": "2026-12-25T17:21:56.936Z",
+      "requestedBy": "6b2eb16bc7bd657cc20028a1",
+      "createdAt": "2026-12-25T18:09:53.872Z",
+      "updatedAt": "2026-12-25T18:09:53.872Z",
       "patient": {
-        "id": "6b2ea632c1d5c1fe3d0eab45",
+        "id": "6b2eb16f3128b61aa7929dd5",
         "uhid": "SDH26-000015",
         "name": "Unknown person"
       },
@@ -5031,9 +5365,9 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea635c1d5c1fe3d0eabd0",
+      "id": "6b2eb1723128b61aa7929e60",
       "number": "CL26-000001",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "insurer": "Example Insurance",
       "policyNumber": "POL-778",
       "kind": "CASHLESS",
@@ -5041,17 +5375,17 @@ Answer: `200`, shortened
       "history": [
         {
           "status": "DRAFT",
-          "userId": "6b2ea62e17dba9900c84e2c7",
-          "at": "2026-12-25T17:21:57.603Z"
+          "userId": "6b2eb16bc7bd657cc20028a1",
+          "at": "2026-12-25T18:09:54.497Z"
         }
       ],
       "documentIds": [],
-      "createdAt": "2026-12-25T17:21:57.604Z",
-      "updatedAt": "2026-12-25T17:21:57.633Z",
+      "createdAt": "2026-12-25T18:09:54.498Z",
+      "updatedAt": "2026-12-25T18:09:54.528Z",
       "claimedPaise": 30000,
-      "invoiceId": "6b2ea635c1d5c1fe3d0eabce",
+      "invoiceId": "6b2eb1723128b61aa7929e5e",
       "patient": {
-        "id": "6b2ea631c1d5c1fe3d0eaafa",
+        "id": "6b2eb16d3128b61aa7929d8a",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose"
       },
@@ -5100,7 +5434,7 @@ Answer: `201`
 ```json
 {
   "number": "CL26-000001",
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
   "insurer": "Example Insurance",
   "policyNumber": "POL-778",
   "kind": "CASHLESS",
@@ -5108,14 +5442,14 @@ Answer: `201`
   "history": [
     {
       "status": "DRAFT",
-      "userId": "6b2ea62e17dba9900c84e2c7",
-      "at": "2026-12-25T17:21:57.603Z"
+      "userId": "6b2eb16bc7bd657cc20028a1",
+      "at": "2026-12-25T18:09:54.497Z"
     }
   ],
   "documentIds": [],
-  "id": "6b2ea635c1d5c1fe3d0eabd0",
-  "createdAt": "2026-12-25T17:21:57.604Z",
-  "updatedAt": "2026-12-25T17:21:57.604Z"
+  "id": "6b2eb1723128b61aa7929e60",
+  "createdAt": "2026-12-25T18:09:54.498Z",
+  "updatedAt": "2026-12-25T18:09:54.498Z"
 }
 ```
 
@@ -5176,30 +5510,7 @@ Answer: `200`, shortened
     "Allergies checked",
     "Site marked"
   ],
-  "items": [
-    {
-      "id": "6b2ea635c1d5c1fe3d0eabd4",
-      "patientId": "6b2ea632c1d5c1fe3d0eab45",
-      "theatre": "OT 1",
-      "procedure": "Repair of a small wound",
-      "surgeonId": "6b2ea62f17dba9900c84e2e2",
-      "startsAt": "2026-12-25T18:00:00.000Z",
-      "endsAt": "2026-12-25T19:00:00.000Z",
-      "status": "PLANNED",
-      "team": [],
-      "checklist": [],
-      "createdAt": "2026-12-25T17:21:57.720Z",
-      "updatedAt": "2026-12-25T17:21:57.720Z",
-      "patient": {
-        "id": "6b2ea632c1d5c1fe3d0eab45",
-        "uhid": "SDH26-000015",
-        "name": "Unknown person",
-        "gender": "MALE",
-        "dateOfBirth": "1991-01-01T00:00:00.000Z"
-      },
-      "surgeon": "Dr Arjun Iyer"
-    }
-  ]
+  "items": []
 }
 ```
 
@@ -5228,7 +5539,7 @@ curl -X POST "$API/operations" \
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
   "surgeonId": "$DOCTOR_PROFILE",
-  "startsAt": "2026-12-25T18:00:00.000Z",
+  "startsAt": "2026-12-25T19:00:00.000Z",
   "minutes": 60
 }
 EOF
@@ -5238,18 +5549,18 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ea632c1d5c1fe3d0eab45",
+  "patientId": "6b2eb16f3128b61aa7929dd5",
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
-  "surgeonId": "6b2ea62f17dba9900c84e2e2",
-  "startsAt": "2026-12-25T18:00:00.000Z",
-  "endsAt": "2026-12-25T19:00:00.000Z",
+  "surgeonId": "6b2eb16bc7bd657cc20028bc",
+  "startsAt": "2026-12-25T19:00:00.000Z",
+  "endsAt": "2026-12-25T20:00:00.000Z",
   "status": "PLANNED",
-  "id": "6b2ea635c1d5c1fe3d0eabd4",
+  "id": "6b2eb1723128b61aa7929e64",
   "team": [],
   "checklist": [],
-  "createdAt": "2026-12-25T17:21:57.720Z",
-  "updatedAt": "2026-12-25T17:21:57.720Z"
+  "createdAt": "2026-12-25T18:09:54.620Z",
+  "updatedAt": "2026-12-25T18:09:54.620Z"
 }
 ```
 
@@ -5309,16 +5620,16 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e304",
-    "userId": "6b2ea62e17dba9900c84e2c1",
+    "id": "6b2eb16bc7bd657cc20028de",
+    "userId": "6b2eb16ac7bd657cc200289b",
     "employeeNumber": "EMP26-000001",
     "name": "Dr Arjun Iyer",
     "designation": "Consultant",
-    "departmentId": "6b2ea62e17dba9900c84e297",
+    "departmentId": "6b2eb16ac7bd657cc2002871",
     "joinedOn": "2024-03-31T18:30:00.000Z",
     "kind": "PERMANENT",
-    "createdAt": "2026-12-25T17:21:51.193Z",
-    "updatedAt": "2026-12-25T17:21:51.193Z"
+    "createdAt": "2026-12-25T18:09:47.449Z",
+    "updatedAt": "2026-12-25T18:09:47.449Z"
   }
 ]
 ```
@@ -5356,9 +5667,9 @@ Answer: `201`
   "designation": "Electrician",
   "joinedOn": "2026-03-31T18:30:00.000Z",
   "kind": "CONTRACT",
-  "id": "6b2ea635c1d5c1fe3d0eabd8",
-  "createdAt": "2026-12-25T17:21:57.867Z",
-  "updatedAt": "2026-12-25T17:21:57.867Z"
+  "id": "6b2eb1733128b61aa7929e73",
+  "createdAt": "2026-12-25T18:09:55.066Z",
+  "updatedAt": "2026-12-25T18:09:55.066Z"
 }
 ```
 
@@ -5408,7 +5719,7 @@ Answer: `200`
 ```json
 [
   {
-    "employeeId": "6b2ea635c1d5c1fe3d0eabd8",
+    "employeeId": "6b2eb1733128b61aa7929e73",
     "days": {
       "2026-12-25": "PRESENT"
     },
@@ -5472,17 +5783,17 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea635c1d5c1fe3d0eabdc",
-      "employeeId": "6b2ea62f17dba9900c84e304",
+      "id": "6b2eb1733128b61aa7929e77",
+      "employeeId": "6b2eb16bc7bd657cc20028de",
       "kind": "CASUAL",
       "from": "2027-01-13T18:30:00.000Z",
       "to": "2027-01-14T18:30:00.000Z",
       "reason": "Family",
       "status": "REQUESTED",
-      "createdAt": "2026-12-25T17:21:57.970Z",
-      "updatedAt": "2026-12-25T17:21:57.970Z",
+      "createdAt": "2026-12-25T18:09:55.189Z",
+      "updatedAt": "2026-12-25T18:09:55.189Z",
       "employee": {
-        "id": "6b2ea62f17dba9900c84e304",
+        "id": "6b2eb16bc7bd657cc20028de",
         "employeeNumber": "EMP26-000001",
         "name": "Dr Arjun Iyer",
         "designation": "Consultant"
@@ -5532,9 +5843,9 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea636d2ba7245f777235b",
+    "id": "6b2eb17398d156de58965edd",
     "day": "2026-12-26",
-    "employeeId": "6b2ea635c1d5c1fe3d0eabd8",
+    "employeeId": "6b2eb1733128b61aa7929e73",
     "shift": "NIGHT"
   }
 ]
@@ -5612,15 +5923,15 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea635c1d5c1fe3d0eabdc",
-    "employeeId": "6b2ea62f17dba9900c84e304",
+    "id": "6b2eb1733128b61aa7929e77",
+    "employeeId": "6b2eb16bc7bd657cc20028de",
     "kind": "CASUAL",
     "from": "2027-01-13T18:30:00.000Z",
     "to": "2027-01-14T18:30:00.000Z",
     "reason": "Family",
     "status": "REQUESTED",
-    "createdAt": "2026-12-25T17:21:57.970Z",
-    "updatedAt": "2026-12-25T17:21:57.970Z"
+    "createdAt": "2026-12-25T18:09:55.189Z",
+    "updatedAt": "2026-12-25T18:09:55.189Z"
   }
 ]
 ```
@@ -5649,15 +5960,15 @@ Answer: `201`
 
 ```json
 {
-  "employeeId": "6b2ea62f17dba9900c84e304",
+  "employeeId": "6b2eb16bc7bd657cc20028de",
   "kind": "CASUAL",
   "from": "2027-01-13T18:30:00.000Z",
   "to": "2027-01-14T18:30:00.000Z",
   "reason": "Family",
   "status": "REQUESTED",
-  "id": "6b2ea635c1d5c1fe3d0eabdc",
-  "createdAt": "2026-12-25T17:21:57.970Z",
-  "updatedAt": "2026-12-25T17:21:57.970Z"
+  "id": "6b2eb1733128b61aa7929e77",
+  "createdAt": "2026-12-25T18:09:55.189Z",
+  "updatedAt": "2026-12-25T18:09:55.189Z"
 }
 ```
 
@@ -5678,14 +5989,14 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e319",
+    "id": "6b2eb16bc7bd657cc20028f3",
     "kind": "CAREER",
     "slug": "staff-nurse-intensive-care",
     "title": "Staff nurse, intensive care",
     "summary": "Full time, in shifts.",
     "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
-    "publishedAt": "2026-12-25T17:21:51.216Z",
-    "updatedAt": "2026-12-25T17:21:51.217Z"
+    "publishedAt": "2026-12-25T18:09:47.476Z",
+    "updatedAt": "2026-12-25T18:09:47.478Z"
   }
 ]
 ```
@@ -5704,16 +6015,16 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62f17dba9900c84e319",
+    "id": "6b2eb16bc7bd657cc20028f3",
     "kind": "CAREER",
     "slug": "staff-nurse-intensive-care",
     "title": "Staff nurse, intensive care",
     "summary": "Full time, in shifts.",
     "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
     "order": 15,
-    "publishedAt": "2026-12-25T17:21:51.216Z",
-    "createdAt": "2026-12-25T17:21:51.217Z",
-    "updatedAt": "2026-12-25T17:21:51.217Z"
+    "publishedAt": "2026-12-25T18:09:47.476Z",
+    "createdAt": "2026-12-25T18:09:47.478Z",
+    "updatedAt": "2026-12-25T18:09:47.478Z"
   }
 ]
 ```
@@ -5754,10 +6065,10 @@ Answer: `201`
   "body": "Please come without breakfast.\n\n- Blood sugar\n- Kidney function",
   "pricePaise": 120000,
   "order": 0,
-  "publishedAt": "2026-12-25T17:21:58.448Z",
-  "id": "6b2ea636c1d5c1fe3d0eabe4",
-  "createdAt": "2026-12-25T17:21:58.449Z",
-  "updatedAt": "2026-12-25T17:21:58.449Z"
+  "publishedAt": "2026-12-25T18:09:55.691Z",
+  "id": "6b2eb1733128b61aa7929e7f",
+  "createdAt": "2026-12-25T18:09:55.692Z",
+  "updatedAt": "2026-12-25T18:09:55.692Z"
 }
 ```
 
@@ -5824,16 +6135,16 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea636c1d5c1fe3d0eabde",
+      "id": "6b2eb1733128b61aa7929e79",
       "category": "Electricity",
       "description": "Bill of the last month",
       "amountPaise": 8450000,
       "paidOn": "2026-12-24T18:30:00.000Z",
       "method": "BANK",
       "status": "PENDING",
-      "enteredBy": "6b2ea62e17dba9900c84e2c8",
-      "createdAt": "2026-12-25T17:21:58.060Z",
-      "updatedAt": "2026-12-25T17:21:58.060Z"
+      "enteredBy": "6b2eb16bc7bd657cc20028a2",
+      "createdAt": "2026-12-25T18:09:55.295Z",
+      "updatedAt": "2026-12-25T18:09:55.295Z"
     }
   ],
   "total": 1
@@ -5872,10 +6183,10 @@ Answer: `201`
   "paidOn": "2026-12-24T18:30:00.000Z",
   "method": "BANK",
   "status": "PENDING",
-  "enteredBy": "6b2ea62e17dba9900c84e2c8",
-  "id": "6b2ea636c1d5c1fe3d0eabde",
-  "createdAt": "2026-12-25T17:21:58.060Z",
-  "updatedAt": "2026-12-25T17:21:58.060Z"
+  "enteredBy": "6b2eb16bc7bd657cc20028a2",
+  "id": "6b2eb1733128b61aa7929e79",
+  "createdAt": "2026-12-25T18:09:55.295Z",
+  "updatedAt": "2026-12-25T18:09:55.295Z"
 }
 ```
 
@@ -6026,7 +6337,7 @@ Answer: `200`, shortened
 
 ### GET /alerts
 
-What needs attention: stock, laboratory, refunds. Right: `reports.read` (see dashboard and patient reports).
+What needs attention: stock, laboratory, refunds, ambulances. Right: `reports.read` (see dashboard and patient reports).
 
 ```bash
 curl "$API/alerts" \
@@ -6042,6 +6353,8 @@ Answer: `200`
   "labOpen": 1,
   "refundsToDecide": 0,
   "newFeedback": 0,
+  "ambulancePapers": 1,
+  "ambulanceWaiting": 0,
   "appointmentsToday": 3
 }
 ```
@@ -6068,15 +6381,15 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea636c1d5c1fe3d0eabe2",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "id": "6b2eb1733128b61aa7929e7d",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "rating": 5,
       "comment": "Very kind staff",
       "status": "NEW",
-      "createdAt": "2026-12-25T17:21:58.338Z",
-      "updatedAt": "2026-12-25T17:21:58.338Z",
+      "createdAt": "2026-12-25T18:09:55.591Z",
+      "updatedAt": "2026-12-25T18:09:55.591Z",
       "patient": {
-        "id": "6b2ea631c1d5c1fe3d0eaafa",
+        "id": "6b2eb16d3128b61aa7929d8a",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose",
         "mobile": "+919812345678"
@@ -6139,7 +6452,7 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ea631c1d5c1fe3d0eaafa",
+      "id": "6b2eb16d3128b61aa7929d8a",
       "uhid": "SDH26-000013",
       "name": "Sunita Bose",
       "gender": "FEMALE",
@@ -6150,7 +6463,7 @@ Answer: `200`
         "city": "Bengaluru"
       },
       "status": "ACTIVE",
-      "createdAt": "2026-12-25T17:21:53.044Z"
+      "createdAt": "2026-12-25T18:09:49.615Z"
     }
   ],
   "total": 1
@@ -6210,11 +6523,11 @@ Answer: `201`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ea62e17dba9900c84e2c3",
+  "registeredBy": "6b2eb16bc7bd657cc200289d",
   "source": "FRONT_DESK",
-  "id": "6b2ea631c1d5c1fe3d0eaafa",
-  "createdAt": "2026-12-25T17:21:53.044Z",
-  "updatedAt": "2026-12-25T17:21:53.044Z",
+  "id": "6b2eb16d3128b61aa7929d8a",
+  "createdAt": "2026-12-25T18:09:49.615Z",
+  "updatedAt": "2026-12-25T18:09:49.615Z",
   "version": 0,
   "abhaLast4": null
 }
@@ -6233,7 +6546,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eaafa",
+  "id": "6b2eb16d3128b61aa7929d8a",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -6254,23 +6567,23 @@ Answer: `200`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ea62e17dba9900c84e2c3",
+  "registeredBy": "6b2eb16bc7bd657cc200289d",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T17:21:53.044Z",
-  "updatedAt": "2026-12-25T17:21:53.044Z",
+  "createdAt": "2026-12-25T18:09:49.615Z",
+  "updatedAt": "2026-12-25T18:09:49.615Z",
   "version": 0,
   "abhaLast4": null,
   "consents": [
     {
-      "id": "6b2ea631c1d5c1fe3d0eaafb",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "id": "6b2eb16d3128b61aa7929d8b",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "purpose": "TREATMENT",
       "given": true,
       "noticeVersion": "1",
       "method": "SIGNED_FORM",
       "givenBy": "Sunita Bose",
-      "recordedBy": "6b2ea62e17dba9900c84e2c3",
-      "createdAt": "2026-12-25T17:21:53.046Z"
+      "recordedBy": "6b2eb16bc7bd657cc200289d",
+      "createdAt": "2026-12-25T18:09:49.617Z"
     }
   ],
   "mayOpenMedical": false
@@ -6305,7 +6618,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eaafa",
+  "id": "6b2eb16d3128b61aa7929d8a",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -6326,10 +6639,10 @@ Answer: `200`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ea62e17dba9900c84e2c3",
+  "registeredBy": "6b2eb16bc7bd657cc200289d",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T17:21:53.044Z",
-  "updatedAt": "2026-12-25T17:21:53.133Z",
+  "createdAt": "2026-12-25T18:09:49.615Z",
+  "updatedAt": "2026-12-25T18:09:49.715Z",
   "version": 1,
   "abhaLast4": null
 }
@@ -6404,15 +6717,15 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
   "purpose": "HEALTH_MESSAGES",
   "given": true,
   "noticeVersion": "1",
   "method": "SIGNED_FORM",
   "givenBy": "Sunita Bose",
-  "recordedBy": "6b2ea62e17dba9900c84e2c3",
-  "id": "6b2ea631c1d5c1fe3d0eab04",
-  "createdAt": "2026-12-25T17:21:53.245Z"
+  "recordedBy": "6b2eb16bc7bd657cc200289d",
+  "id": "6b2eb16d3128b61aa7929d94",
+  "createdAt": "2026-12-25T18:09:49.863Z"
 }
 ```
 
@@ -6436,8 +6749,8 @@ Answer: `200`
 ```json
 {
   "current": {
-    "id": "6b2ea631c1d5c1fe3d0eab06",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d96",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
     "version": 1,
     "bloodGroup": "O+",
     "allergies": [
@@ -6457,8 +6770,8 @@ Answer: `200`
       "Example inhaler, when needed"
     ],
     "notes": "",
-    "authorId": "6b2ea62e17dba9900c84e2c1",
-    "createdAt": "2026-12-25T17:21:53.278Z",
+    "authorId": "6b2eb16ac7bd657cc200289b",
+    "createdAt": "2026-12-25T18:09:49.895Z",
     "author": "Dr Arjun Iyer"
   },
   "earlier": []
@@ -6491,7 +6804,7 @@ Answer: `200`
 
 ```json
 {
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
   "version": 1,
   "bloodGroup": "O+",
   "allergies": [
@@ -6511,9 +6824,9 @@ Answer: `200`
     "Example inhaler, when needed"
   ],
   "notes": "",
-  "authorId": "6b2ea62e17dba9900c84e2c1",
-  "id": "6b2ea631c1d5c1fe3d0eab06",
-  "createdAt": "2026-12-25T17:21:53.278Z",
+  "authorId": "6b2eb16ac7bd657cc200289b",
+  "id": "6b2eb16d3128b61aa7929d96",
+  "createdAt": "2026-12-25T18:09:49.895Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -6540,17 +6853,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea631c1d5c1fe3d0eab09",
-      "actorId": "6b2ea62e17dba9900c84e295",
+      "id": "6b2eb16d3128b61aa7929d99",
+      "actorId": "6b2eb16ac7bd657cc200286f",
       "actorRole": "SUPER_ADMIN",
       "action": "patient.status",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "data": {
         "status": "ACTIVE",
         "reason": "Checked at the front desk"
       },
       "ip": "127.0.0.1",
-      "createdAt": "2026-12-25T17:21:53.335Z",
+      "createdAt": "2026-12-25T18:09:49.958Z",
       "actor": "Hospital owner"
     }
   ],
@@ -6578,7 +6891,7 @@ Answer: `200`, shortened
   {
     "purpose": "HEALTH_MESSAGES",
     "given": true,
-    "at": "2026-12-25T17:21:53.245Z",
+    "at": "2026-12-25T18:09:49.863Z",
     "noticeVersion": "1"
   }
 ]
@@ -6609,7 +6922,7 @@ Answer: `201`, shortened
   {
     "purpose": "HEALTH_MESSAGES",
     "given": true,
-    "at": "2026-12-25T17:21:58.749Z",
+    "at": "2026-12-25T18:09:55.958Z",
     "noticeVersion": "1"
   }
 ]
@@ -6632,7 +6945,7 @@ Answer: `200`, shortened
     "name": "Dr Arjun Iyer",
     "role": "DOCTOR",
     "emergency": false,
-    "at": "2026-12-25T17:21:54.527Z"
+    "at": "2026-12-25T18:09:51.301Z"
   }
 ]
 ```
@@ -6651,7 +6964,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -6671,9 +6984,9 @@ Answer: `200`, shortened
       "mobile": "+919812345679"
     },
     "status": "ACTIVE",
-    "createdAt": "2026-12-25T17:21:53.044Z",
-    "updatedAt": "2026-12-25T17:21:53.382Z",
-    "accountId": "6b2ea630d2ba7245f7772359",
+    "createdAt": "2026-12-25T18:09:49.615Z",
+    "updatedAt": "2026-12-25T18:09:50.011Z",
+    "accountId": "6b2eb16d98d156de58965edb",
     "relation": "Self",
     "version": 2,
     "abhaLast4": null
@@ -6716,15 +7029,15 @@ Answer: `201`
   "dateOfBirth": "2018-06-01T00:00:00.000Z",
   "dobEstimated": false,
   "mobile": "+919812345678",
-  "accountId": "6b2ea630d2ba7245f7772359",
+  "accountId": "6b2eb16d98d156de58965edb",
   "relation": "Daughter",
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ea630d2ba7245f7772359",
+  "registeredBy": "6b2eb16d98d156de58965edb",
   "source": "APP",
-  "id": "6b2ea631c1d5c1fe3d0eab0d",
-  "createdAt": "2026-12-25T17:21:53.421Z",
-  "updatedAt": "2026-12-25T17:21:53.421Z",
+  "id": "6b2eb16e3128b61aa7929d9d",
+  "createdAt": "2026-12-25T18:09:50.059Z",
+  "updatedAt": "2026-12-25T18:09:50.059Z",
   "version": 0,
   "abhaLast4": null
 }
@@ -6759,7 +7072,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ea631c1d5c1fe3d0eaafa",
+  "id": "6b2eb16d3128b61aa7929d8a",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -6779,15 +7092,15 @@ Answer: `200`
     "mobile": "+919812345679"
   },
   "careTeam": [
-    "6b2ea62e17dba9900c84e2c1"
+    "6b2eb16ac7bd657cc200289b"
   ],
   "status": "ACTIVE",
-  "registeredBy": "6b2ea62e17dba9900c84e2c3",
+  "registeredBy": "6b2eb16bc7bd657cc200289d",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T17:21:53.044Z",
-  "updatedAt": "2026-12-25T17:21:53.382Z",
+  "createdAt": "2026-12-25T18:09:49.615Z",
+  "updatedAt": "2026-12-25T18:09:50.011Z",
   "statusReason": "Checked at the front desk",
-  "accountId": "6b2ea630d2ba7245f7772359",
+  "accountId": "6b2eb16d98d156de58965edb",
   "relation": "Self",
   "version": 2,
   "abhaLast4": null
@@ -6808,10 +7121,10 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea633c1d5c1fe3d0eab5c",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-    "doctorId": "6b2ea62f17dba9900c84e2e2",
-    "departmentId": "6b2ea62e17dba9900c84e297",
+    "id": "6b2eb16f3128b61aa7929dec",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "doctorId": "6b2eb16bc7bd657cc20028bc",
+    "departmentId": "6b2eb16ac7bd657cc2002871",
     "startsAt": "2026-12-28T04:50:00.000Z",
     "endsAt": "2026-12-28T05:10:00.000Z",
     "kind": "NEW",
@@ -6819,10 +7132,10 @@ Answer: `200`, shortened
     "reason": "Follow-up",
     "status": "BOOKED",
     "open": true,
-    "createdAt": "2026-12-25T17:21:55.061Z",
-    "updatedAt": "2026-12-25T17:21:55.061Z",
+    "createdAt": "2026-12-25T18:09:51.883Z",
+    "updatedAt": "2026-12-25T18:09:51.883Z",
     "patient": {
-      "id": "6b2ea631c1d5c1fe3d0eaafa",
+      "id": "6b2eb16d3128b61aa7929d8a",
       "uhid": "SDH26-000013",
       "name": "Sunita Bose",
       "gender": "FEMALE",
@@ -6865,9 +7178,9 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
-  "doctorId": "6b2ea62f17dba9900c84e2e2",
-  "departmentId": "6b2ea62e17dba9900c84e297",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "doctorId": "6b2eb16bc7bd657cc20028bc",
+  "departmentId": "6b2eb16ac7bd657cc2002871",
   "startsAt": "2026-12-28T04:50:00.000Z",
   "endsAt": "2026-12-28T05:10:00.000Z",
   "kind": "NEW",
@@ -6875,12 +7188,12 @@ Answer: `201`
   "reason": "Follow-up",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ea630d2ba7245f7772359",
-  "id": "6b2ea633c1d5c1fe3d0eab5c",
-  "createdAt": "2026-12-25T17:21:55.061Z",
-  "updatedAt": "2026-12-25T17:21:55.061Z",
+  "bookedBy": "6b2eb16d98d156de58965edb",
+  "id": "6b2eb16f3128b61aa7929dec",
+  "createdAt": "2026-12-25T18:09:51.883Z",
+  "updatedAt": "2026-12-25T18:09:51.883Z",
   "patient": {
-    "id": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb16d3128b61aa7929d8a",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -6933,17 +7246,17 @@ Answer: `200`
     "currentMedicines": [
       "Example inhaler, when needed"
     ],
-    "updatedAt": "2026-12-25T17:21:53.278Z"
+    "updatedAt": "2026-12-25T18:09:49.895Z"
   },
   "visits": [
     {
-      "id": "6b2ea632c1d5c1fe3d0eab32",
+      "id": "6b2eb16e3128b61aa7929dc2",
       "number": "OP26-000001",
       "kind": "OPD",
-      "doctorId": "6b2ea62f17dba9900c84e2e2",
-      "startedAt": "2026-12-25T17:21:54.109Z",
+      "doctorId": "6b2eb16bc7bd657cc20028bc",
+      "startedAt": "2026-12-25T18:09:50.838Z",
       "status": "CLOSED",
-      "endedAt": "2026-12-25T17:21:54.524Z",
+      "endedAt": "2026-12-25T18:09:51.297Z",
       "doctor": "Dr Arjun Iyer",
       "advice": "Drink enough, rest",
       "followUpOn": null
@@ -6979,16 +7292,16 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea635c1d5c1fe3d0eabc5",
-    "orderId": "6b2ea635c1d5c1fe3d0eabc2",
-    "testId": "6b2ea62f17dba9900c84e2ea",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb1723128b61aa7929e55",
+    "orderId": "6b2eb1723128b61aa7929e52",
+    "testId": "6b2eb16bc7bd657cc20028c4",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
     "version": 1,
     "values": [],
     "impression": "Heart and lungs normal",
-    "createdAt": "2026-12-25T17:21:57.386Z",
-    "updatedAt": "2026-12-25T17:21:57.427Z",
-    "releasedAt": "2026-12-25T17:21:57.427Z",
+    "createdAt": "2026-12-25T18:09:54.292Z",
+    "updatedAt": "2026-12-25T18:09:54.332Z",
+    "releasedAt": "2026-12-25T18:09:54.332Z",
     "order": "LB26-000003",
     "test": "X-ray, chest",
     "section": "RADIOLOGY"
@@ -7014,12 +7327,12 @@ Answer: `200`, shortened
   ],
   "invoices": [
     {
-      "id": "6b2ea635c1d5c1fe3d0eabb5",
+      "id": "6b2eb1723128b61aa7929e45",
       "number": "INV26-000002",
       "kind": "INVOICE",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "status": "ISSUED",
-      "issuedAt": "2026-12-25T17:21:57.081Z",
+      "issuedAt": "2026-12-25T18:09:54.007Z",
       "billedTo": {
         "name": "Sunita Bose",
         "uhid": "SDH26-000013",
@@ -7036,7 +7349,7 @@ Answer: `200`, shortened
           "taxablePaise": 80000,
           "taxPaise": 0,
           "totalPaise": 80000,
-          "referenceId": "6b2ea632c1d5c1fe3d0eab31"
+          "referenceId": "6b2eb16e3128b61aa7929dc1"
         }
       ],
       "taxablePaise": 160000,
@@ -7048,8 +7361,8 @@ Answer: `200`, shortened
       "paidPaise": 0,
       "depositPaise": 0,
       "refundedPaise": 0,
-      "createdAt": "2026-12-25T17:21:57.082Z",
-      "updatedAt": "2026-12-25T17:21:57.082Z",
+      "createdAt": "2026-12-25T18:09:54.009Z",
+      "updatedAt": "2026-12-25T18:09:54.009Z",
       "duePaise": 160000
     }
   ],
@@ -7095,7 +7408,7 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ea635c1d5c1fe3d0eabb7",
+  "id": "6b2eb1723128b61aa7929e47",
   "gateway": "MOCK",
   "amountPaise": 160000,
   "checkout": {
@@ -7145,13 +7458,13 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ea636c1d5c1fe3d0eabe2",
-    "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+    "id": "6b2eb1733128b61aa7929e7d",
+    "patientId": "6b2eb16d3128b61aa7929d8a",
     "rating": 5,
     "comment": "Very kind staff",
     "status": "CLOSED",
-    "createdAt": "2026-12-25T17:21:58.338Z",
-    "updatedAt": "2026-12-25T17:21:58.395Z",
+    "createdAt": "2026-12-25T18:09:55.591Z",
+    "updatedAt": "2026-12-25T18:09:55.632Z",
     "reply": "Thank you very much"
   }
 ]
@@ -7187,13 +7500,13 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+  "patientId": "6b2eb16d3128b61aa7929d8a",
   "rating": 5,
   "comment": "Very kind staff",
   "status": "NEW",
-  "id": "6b2ea636c1d5c1fe3d0eabe2",
-  "createdAt": "2026-12-25T17:21:58.338Z",
-  "updatedAt": "2026-12-25T17:21:58.338Z"
+  "id": "6b2eb1733128b61aa7929e7d",
+  "createdAt": "2026-12-25T18:09:55.591Z",
+  "updatedAt": "2026-12-25T18:09:55.591Z"
 }
 ```
 
@@ -7226,13 +7539,13 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea62e17dba9900c84e2c4",
+      "id": "6b2eb16bc7bd657cc200289e",
       "role": "NURSE",
       "status": "ACTIVE",
       "name": "Mary Thomas",
       "email": "nurse@test.local",
-      "departmentId": "6b2ea62e17dba9900c84e297",
-      "createdAt": "2026-12-25T17:21:50.775Z",
+      "departmentId": "6b2eb16ac7bd657cc2002871",
+      "createdAt": "2026-12-25T18:09:47.042Z",
       "mfaOn": false
     }
   ],
@@ -7275,7 +7588,7 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ea637c1d5c1fe3d0eac04",
+  "id": "6b2eb1743128b61aa7929e9f",
   "name": "Ritu Das",
   "email": "ritu@example.com",
   "role": "NURSE",
@@ -7297,7 +7610,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ea62e17dba9900c84e2c1",
+    "id": "6b2eb16ac7bd657cc200289b",
     "role": "DOCTOR",
     "name": "Dr Arjun Iyer"
   }
@@ -7373,7 +7686,7 @@ Answer: `200`, shortened
   "roles": [
     {
       "id": "SUPER_ADMIN",
-      "createdAt": "2026-12-25T17:21:50.415Z",
+      "createdAt": "2026-12-25T18:09:46.727Z",
       "name": "Super admin",
       "permissions": [
         "patients.read",
@@ -7382,16 +7695,16 @@ Answer: `200`, shortened
         "clinical.read"
       ],
       "system": true,
-      "updatedAt": "2026-12-25T17:21:52.263Z"
+      "updatedAt": "2026-12-25T18:09:48.631Z"
     }
   ],
   "permissions": [
     {
       "id": "patients.read",
-      "createdAt": "2026-12-25T17:21:50.327Z",
+      "createdAt": "2026-12-25T18:09:46.648Z",
       "description": "Find patients and see their personal details",
       "module": "Patients",
-      "updatedAt": "2026-12-25T17:21:52.148Z"
+      "updatedAt": "2026-12-25T18:09:48.519Z"
     }
   ]
 }
@@ -7441,17 +7754,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ea636c1d5c1fe3d0eabeb",
-      "actorId": "6b2ea630d2ba7245f7772359",
+      "id": "6b2eb1733128b61aa7929e86",
+      "actorId": "6b2eb16d98d156de58965edb",
       "actorRole": "PATIENT",
       "action": "patient.consent",
-      "patientId": "6b2ea631c1d5c1fe3d0eaafa",
+      "patientId": "6b2eb16d3128b61aa7929d8a",
       "data": {
         "purpose": "HEALTH_MESSAGES",
         "given": true
       },
       "ip": "127.0.0.1",
-      "createdAt": "2026-12-25T17:21:58.751Z",
+      "createdAt": "2026-12-25T18:09:55.961Z",
       "actor": "+919812345678",
       "uhid": "SDH26-000013"
     }

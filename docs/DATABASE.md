@@ -1,6 +1,6 @@
 # Database
 
-MongoDB, 49 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
+MongoDB, 51 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
 
 - **Money** is a whole number of paise. **Times** are UTC; days are counted in Indian time.
 - **Nothing is deleted.** Records get a status. Exceptions: expired logins, old messages, and `places`, which is read again from its file after an update. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
@@ -17,6 +17,9 @@ erDiagram
   encounters ||--o{ admissions : ""
   departments ||--o{ admissions : ""
   doctors ||--o{ admissions : ""
+  patients ||--o{ ambulance_trips : ""
+  ambulances ||--o{ ambulance_trips : ""
+  users ||--o{ ambulance_trips : ""
   patients ||--o{ appointments : ""
   doctors ||--o{ appointments : ""
   departments ||--o{ appointments : ""
@@ -143,6 +146,72 @@ Indexes:
 - `{"patientId":1}`, unique, only where `{"open":true}`
 - `{"status":1,"admittedAt":-1}`
 - `{"doctorId":1,"status":1}`
+
+## ambulance_trips
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| kind | string | yes | PICKUP, DROP, TRANSFER |
+| urgent | boolean |  |  |
+| callerName | string | yes |  |
+| callerMobile | string | yes |  |
+| patientId | id of patients |  |  |
+| patientName | string |  |  |
+| pickup | string | yes |  |
+| destination | string | yes |  |
+| plannedAt | date |  |  |
+| reason | string |  |  |
+| status | string | yes | REQUESTED, ASSIGNED, ON_THE_WAY, PATIENT_ON_BOARD, COMPLETED, CANCELLED |
+| open | boolean |  |  |
+| busy | boolean |  |  |
+| ambulanceId | id of ambulances |  |  |
+| driver | string |  |  |
+| driverMobile | string |  |  |
+| attendant | string |  |  |
+| assignedAt | date |  |  |
+| leftAt | date |  |  |
+| onBoardAt | date |  |  |
+| endedAt | date |  |  |
+| km | number |  |  |
+| farePaise | number |  |  |
+| freeReason | string |  |  |
+| cancelReason | string |  |  |
+| takenBy | id of users | yes |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"ambulanceId":1}`, unique, only where `{"busy":true}`
+- `{"open":1,"createdAt":-1}`
+- `{"createdAt":-1}`
+- `{"patientId":1,"createdAt":-1}`
+
+## ambulances
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| plate | string | yes |  |
+| name | string | yes |  |
+| kind | string | yes | BASIC, ADVANCED, TRANSPORT, NEONATAL |
+| driver | string |  |  |
+| driverMobile | string |  |  |
+| equipment | string |  |  |
+| baseFarePaise | number | yes |  |
+| freeKm | number | yes |  |
+| perKmPaise | number | yes |  |
+| insuranceUntil | string |  |  |
+| fitnessUntil | string |  |  |
+| pollutionUntil | string |  |  |
+| outOfService | boolean |  |  |
+| note | string |  |  |
+| active | boolean |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"plate":1}`, unique
 
 ## appointments
 

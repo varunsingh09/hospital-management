@@ -26,6 +26,7 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Emergency | Quick registration, triage level, move to IPD | Treatment never waits for paperwork | built |
 | Laboratory, radiology | Orders, samples, results, approval, PDF | Patients see a result only after release; critical values must be acknowledged | built (images of radiology: step 6, with S3) |
 | Pharmacy, stock, purchases | Dispense, batches, expiry, vendors, orders | Stock never below zero; expired batches are refused | built |
+| Ambulance | Vehicles, papers, calls, trips, price | One trip per ambulance at a time; the server works out the price | built (no tracking on a map) |
 | Operations | Plan, checklist, operation note | One operation per theatre and time | built (items used are charged by hand) |
 | Billing, payments, refunds | Bill from all modules, GST, advance, Razorpay, Cashfree | Amounts from the server only; signed webhooks; each payment counts once; final bills never change | built (gateways not yet tried with real accounts) |
 | Insurance, TPA | Pre-authorisation, claim, settlement | Needs the patient's consent for sharing | built (documents are sent outside the system) |

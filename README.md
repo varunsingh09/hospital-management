@@ -1,6 +1,6 @@
 # Hospital management system
 
-Steps 1 to 5 of the plan are built: login and roles, patients, appointments, visits, inpatients, emergency, laboratory, pharmacy, operations, bills and payments, insurance, staff matters, accounts, messages, the public website, the patient app and the staff app.
+Steps 1 to 5 of the plan are built: login and roles, patients, appointments, visits, inpatients, emergency, laboratory, pharmacy, ambulance, operations, bills and payments, insurance, staff matters, accounts, messages, the public website, the patient app and the staff app.
 
 ```
 npm run quickstart

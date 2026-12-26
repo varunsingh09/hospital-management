@@ -10,6 +10,7 @@ import { startLive, stopLive } from './common/live.js';
 import { requestLog, ServerLog } from './common/log.js';
 import { logQueries } from './common/queries.js';
 import { loadPlaces } from './common/places.js';
+import { AmbulanceController } from './modules/ambulance.js';
 import { PlacesController } from './modules/places.js';
 import { DEFAULT_ROLES, PERMISSIONS } from './common/permissions.js';
 import { config } from './config.js';
@@ -29,7 +30,7 @@ import { MyPatientsController, PatientsController } from './modules/patients.js'
 
 @Module({
   imports: [JwtModule.register({ global: true, secret: config.jwtSecret, verifyOptions: { algorithms: ['HS256'] } })],
-  controllers: [HospitalController, PlacesController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, LaboratoryController, PharmacyController, BillingController, InsuranceController, OperationsController, HrController, AccountsController, MessagesController, WhatsAppWebhook, PaymentWebhooks, WebsiteController, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, MyResultsController, MyBillingController, MyFeedbackController, StaffController],
+  controllers: [HospitalController, PlacesController, AmbulanceController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, LaboratoryController, PharmacyController, BillingController, InsuranceController, OperationsController, HrController, AccountsController, MessagesController, WhatsAppWebhook, PaymentWebhooks, WebsiteController, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, MyResultsController, MyBillingController, MyFeedbackController, StaffController],
   providers: [{ provide: APP_FILTER, useClass: ErrorFilter }, { provide: APP_GUARD, useClass: RateGuard }, { provide: APP_GUARD, useClass: AuthGuard }, AuthService, SmsSender],
 })
 class AppModule { async onModuleDestroy() { await stopLive(); await mongoose.disconnect(); } }

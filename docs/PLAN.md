@@ -32,6 +32,7 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Laboratory and radiology: orders, samples, results with limits, critical values, release, report as PDF
 - [x] Pharmacy: stock by batch, first to expire is given first, purchases with approval, vendors, warnings
 - [x] Operations with safety checklist
+- [x] Ambulance: vehicles, calls, trips, price on the bill
 - [x] Billing: automatic charges, GST, invoices as PDF, advance, refunds with a second person, insurance claims
 - [x] HR, attendance, leave, expenses, dashboard figures, reports for Excel, feedback
 - [x] Razorpay and Cashfree in the backend, with signed reports of the gateway

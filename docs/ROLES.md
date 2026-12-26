@@ -22,6 +22,9 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Inpatients | Set up wards and beds | yes | yes |  |  |  |  |  |  |  |  |
 | Inpatients | Record vitals and nursing notes | yes |  | yes |  | yes |  |  |  |  |  |
 | Inpatients | Plan operations | yes | yes | yes |  |  |  |  |  |  |  |
+| Ambulance | See ambulances and trips | yes | yes | yes | yes | yes |  |  |  |  |  |
+| Ambulance | Take calls and send ambulances | yes | yes |  | yes | yes |  |  |  |  |  |
+| Ambulance | Add and change ambulances and their prices | yes | yes |  |  |  |  |  |  |  |  |
 | Laboratory | See test orders and results | yes | yes | yes |  | yes |  | yes |  |  |  |
 | Laboratory | Order tests | yes | yes | yes |  |  |  |  |  |  |  |
 | Laboratory | Collect samples and enter results | yes |  |  |  |  |  | yes |  |  |  |

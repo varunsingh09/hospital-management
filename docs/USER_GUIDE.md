@@ -13,6 +13,7 @@ For everybody who works with the admin panel. All people in the pictures are inv
 - [The visit](#the-visit)
 - [Emergency](#emergency)
 - [Inpatients](#inpatients)
+- [Ambulance](#ambulance)
 - [Operations](#operations)
 - [Laboratory and radiology](#laboratory-and-radiology)
 - [Pharmacy](#pharmacy)
@@ -71,9 +72,9 @@ Everybody begins here after logging in. What you see depends on your role: a doc
 |---|---|
 | Super admin | Everything |
 | Hospital admin | Everything except the medical part, entering results, dispensing, Roles and permissions, and Server log |
-| Doctor | Patients with the medical part, Appointments, Emergency, Inpatients, Operations, Wards and beds, Laboratory, Pharmacy (stock) |
-| Nurse | The same; a nurse ticks the checklist of an operation but does not plan it |
-| Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Inpatients, Operations, Wards and beds, Bills and payments |
+| Doctor | Patients with the medical part, Appointments, Emergency, Ambulance (to look at), Inpatients, Operations, Wards and beds, Laboratory, Pharmacy (stock) |
+| Nurse | The same, and sends ambulances; a nurse ticks the checklist of an operation but does not plan it |
+| Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Ambulance, Inpatients, Operations, Wards and beds, Bills and payments |
 | Pharmacist | Patients, personal details only; Pharmacy with stock, purchases and vendors |
 | Lab technician | Patients, personal details only; Laboratory |
 | Billing executive | Patients, personal details only; Appointments, Inpatients, Operations, Wards and beds, Bills and payments, Insurance |
@@ -99,6 +100,8 @@ This is the state after installation; the super admin can change it. Everybody c
 | Write a note or a prescription | Open the visit from Appointments, Inpatients or Emergency |
 | Admit, move or discharge a patient | Inpatients |
 | Receive an emergency patient | Emergency |
+| Take a call and send an ambulance | Ambulance, "New call" |
+| Add an ambulance, change its price or papers | Ambulance, Ambulances |
 | Plan an operation | Operations |
 | Order a test | Open the visit, "Order tests" |
 | Enter or release a result | Laboratory, open the order |
@@ -239,6 +242,19 @@ A signed note cannot be deleted. "Correct" saves a new version with the reason, 
 - **Move:** the old bed is marked for cleaning.
 - **Nurses of the ward** can open the records of its patients during the stay. Their department must be the one of the ward.
 - **Discharge:** a doctor must have signed the discharge summary. The panel then shows what is still to be paid; an open bill does not stop the discharge.
+
+## Ambulance
+
+![Calls and trips](images/ambulance.png)
+
+1. **New call:** who calls, where to pick up, and whether it goes to this hospital, home or to another hospital. The patient does not have to be registered. Choose a free ambulance at once or later with "Send ambulance". Emergencies are at the top.
+2. **Has left, Patient on board, Finish trip:** each step keeps its time. If an ambulance breaks down before the patient is on board, use "Other ambulance". One ambulance can have only one trip at a time.
+3. **Price:** at the end you enter the kilometres. The panel works out the price and adds it to the bill of the patient. "Free of charge" needs a reason.
+4. **Patient not known yet:** use "Enter patient" when the person is registered, also after the trip, under "Earlier trips". The price then goes to the bill.
+
+![Ambulances](images/ambulances.png)
+
+**Ambulances** shows which ones are free. Here the administrator adds an ambulance with its driver, equipment, prices and the last day of insurance, fitness and pollution certificate. A paper that runs out within 30 days is marked here and on the start page; it does not stop a trip. The prices of the example ambulances are invented: enter your own before use. The panel does not show where an ambulance is on a map.
 
 ## Operations
 
