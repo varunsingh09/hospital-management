@@ -1,6 +1,6 @@
 # Database
 
-MongoDB, 51 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
+MongoDB, 56 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
 
 - **Money** is a whole number of paise. **Times** are UTC; days are counted in Indian time.
 - **Nothing is deleted.** Records get a status. Exceptions: expired logins, old messages, and `places`, which is read again from its file after an update. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
@@ -28,8 +28,11 @@ erDiagram
   users ||--o{ appointments : ""
   employees ||--o{ attendance : ""
   users ||--o{ attendance : ""
+  employees ||--o{ attendance_requests : ""
+  users ||--o{ attendance_requests : ""
   users ||--o{ audit_logs : ""
   patients ||--o{ audit_logs : ""
+  users ||--o{ backup_runs : ""
   admissions ||--o{ bed_stays : ""
   beds ||--o{ bed_stays : ""
   wards ||--o{ bed_stays : ""
@@ -255,6 +258,11 @@ Indexes:
 | shift | string | yes | MORNING, EVENING, NIGHT, GENERAL |
 | inAt | date |  |  |
 | outAt | date |  |  |
+| punches | list of documentarrayelement |  |  |
+| workedMinutes | number |  |  |
+| lateMinutes | number |  |  |
+| earlyMinutes | number |  |  |
+| note | string |  |  |
 | status | string | yes | PRESENT, ABSENT, HALF_DAY, LEAVE, HOLIDAY |
 | markedBy | id of users |  |  |
 | _id | id |  |  |
@@ -263,6 +271,39 @@ Indexes:
 
 - `{"employeeId":1,"day":1}`, unique
 - `{"day":1,"status":1}`
+
+## attendance_requests
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| employeeId | id of employees | yes |  |
+| day | string | yes |  |
+| inAt | date | yes |  |
+| outAt | date | yes |  |
+| reason | string | yes |  |
+| status | string | yes | REQUESTED, APPROVED, REJECTED |
+| decidedBy | id of users |  |  |
+| decidedAt | date |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"status":1,"createdAt":1}`
+- `{"employeeId":1,"day":-1}`
+- `{"employeeId":1,"day":1,"status":1}`, unique, only where `{"status":"REQUESTED"}`
+
+## attendance_settings
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  |  |
+| selfService | boolean |  |  |
+| graceMinutes | number |  |  |
+| halfDayMinutes | number |  |  |
+| autoAbsent | boolean |  |  |
+| weeklyOff | list of number |  |  |
+| networks | list of string |  |  |
+| shifts | object |  |  |
 
 ## audit_logs
 
@@ -283,6 +324,42 @@ Indexes:
 - `{"patientId":1,"createdAt":-1}`
 - `{"actorId":1,"createdAt":-1}`
 - `{"action":1,"createdAt":-1}`
+
+## backup_runs
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| kind | string | yes | AUTO, MANUAL, BEFORE_RESTORE, RESTORE |
+| state | string | yes | RUNNING, DONE, FAILED |
+| phase | string |  | LOADING, SWAPPING |
+| busy | boolean |  |  |
+| night | string |  |  |
+| name | string |  |  |
+| by | id of users |  |  |
+| byName | string |  |  |
+| bytes | number |  |  |
+| records | number |  |  |
+| finishedAt | date |  |  |
+| error | string |  |  |
+| warning | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"busy":1}`, unique, only where `{"busy":true}`
+- `{"createdAt":-1}`
+- `{"night":1,"kind":1}`
+
+## backup_settings
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  |  |
+| enabled | boolean |  |  |
+| fromHour | number |  |  |
+| toHour | number |  |  |
+| keepDays | number |  |  |
+| catchUp | boolean |  |  |
 
 ## bed_stays
 
@@ -473,6 +550,8 @@ Indexes:
 | monthlySalaryPaise | number |  |  |
 | mobile | string |  |  |
 | emergencyContact | object |  |  |
+| shift | string |  | MORNING, EVENING, NIGHT, GENERAL |
+| punchedAt | date |  |  |
 | _id | id |  |  |
 
 Indexes:
@@ -925,6 +1004,19 @@ Indexes:
 - `{"careTeam":1,"createdAt":-1}`
 - `{"status":1,"createdAt":-1}`
 
+## payment_gateways
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  | RAZORPAY, CASHFREE, MOCK |
+| enabled | boolean | yes |  |
+| name | string |  |  |
+| order | number |  |  |
+| account | object |  |  |
+| former | list of documentarrayelement |  |  |
+| checkedAt | date |  |  |
+| checkError | string |  |  |
+
 ## payments
 
 | Field | Type | Required | Values |
@@ -935,6 +1027,7 @@ Indexes:
 | purpose | string | yes | INVOICE, DEPOSIT, APPOINTMENT |
 | method | string | yes | CASH, CARD, UPI, NET_BANKING, CHEQUE, INSURANCE, GATEWAY |
 | gateway | string |  | RAZORPAY, CASHFREE, MOCK |
+| gatewayKey | string |  |  |
 | gatewayOrderId | string |  |  |
 | gatewayPaymentId | string |  |  |
 | amountPaise | number | yes |  |
@@ -1054,10 +1147,15 @@ Indexes:
 
 | Field | Type | Required | Values |
 |---|---|---|---|
-| _id | string |  | SUPER_ADMIN, HOSPITAL_ADMIN, DOCTOR, RECEPTIONIST, NURSE, PHARMACIST, LAB_TECHNICIAN, BILLING_EXECUTIVE, ACCOUNTANT, HR_MANAGER, PATIENT |
+| _id | string |  |  |
 | name | string | yes |  |
+| description | string |  |  |
+| worksAs | string | yes | DOCTOR, NURSE, OTHER |
+| needsMfa | boolean |  |  |
 | permissions | list of string of permissions |  |  |
+| off | list of string |  |  |
 | system | boolean |  |  |
+| usedAt | date |  |  |
 
 ## services
 
@@ -1144,7 +1242,7 @@ Indexes:
 
 | Field | Type | Required | Values |
 |---|---|---|---|
-| role | string | yes | SUPER_ADMIN, HOSPITAL_ADMIN, DOCTOR, RECEPTIONIST, NURSE, PHARMACIST, LAB_TECHNICIAN, BILLING_EXECUTIVE, ACCOUNTANT, HR_MANAGER, PATIENT |
+| role | string | yes |  |
 | status | string | yes | ACTIVE, SUSPENDED |
 | name | string |  |  |
 | email | string |  |  |

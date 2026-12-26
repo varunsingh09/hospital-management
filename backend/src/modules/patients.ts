@@ -6,7 +6,7 @@ import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs, When } from '../common/
 import { audit, Caller, Can, IdParam, Me, PatientOnly, startsWith } from '../common/http.js';
 import { mayOpen, mustWrite, openMedical } from './access.js';
 import { notify, patientTarget, staffTarget } from './notifications.js';
-import { AuditLogs, BLOOD_GROUPS, Consents, GENDERS, HospitalSettings, MedicalSummaries, nextNumber, out, Patients, tx, Users } from '../models/index.js';
+import { AuditLogs, BLOOD_GROUPS, Consents, GENDERS, HospitalSettings, MedicalSummaries, nextNumber, out, Patients, Roles, rolesThatAre, tx, Users } from '../models/index.js';
 
 const MOBILE = /^\+91[6-9][0-9]{9}$/; const DAY = /^\d{4}-\d\d-\d\d$/;
 class Address { @Str({ optional: true, max: 300 }) line?: string; @Str({ optional: true, max: 80 }) city?: string; @Str({ optional: true, max: 80 }) state?: string; @Str({ optional: true, pattern: /^[1-9][0-9]{5}$/, example: '560001' }) pincode?: string; }
@@ -138,7 +138,7 @@ export class PatientsController {
   @Can('careteam.manage') @Put(':id/care-team') @HttpCode(204) @ApiOperation({ summary: 'Doctors and nurses who may open the medical part' })
   async team(@Me() me: Caller, @IdParam() id: string, @Body() b: CareTeam) {
     const ids = [...new Set(b.userIds)];
-    if (ids.some((x) => !/^[0-9a-f]{24}$/.test(x)) || (await Users.countDocuments({ _id: { $in: ids }, role: { $in: ['DOCTOR', 'NURSE'] }, status: 'ACTIVE' })) !== ids.length) throw new BadRequestException('Only active doctors and nurses can be in the care team');
+    if (ids.some((x) => !/^[0-9a-f]{24}$/.test(x)) || (await Users.countDocuments({ _id: { $in: ids }, role: { $in: await rolesThatAre('DOCTOR', 'NURSE') }, status: 'ACTIVE' })) !== ids.length) throw new BadRequestException('Only active doctors and nurses can be in the care team');
     const old: any = await Patients.findOneAndUpdate({ _id: id }, { careTeam: ids }).lean(); if (!old) throw new NotFoundException('Patient not found');
     await audit(me, 'patient.care_team', { patientId: id, data: b });
     const added = ids.filter((x) => x !== me.id && !old.careTeam.some((y: unknown) => String(y) === x));
@@ -189,7 +189,7 @@ export class MyPatientsController {
   @Post(':id/consents') @ApiOperation({ summary: 'Agree, or take it back. Consent to treatment is changed at the hospital' })
   async decide(@Me() me: Caller, @IdParam() id: string, @Body() b: OwnConsent) { const p = await this.own(me, id); const h: any = await HospitalSettings.findById('hospital').lean(); await Consents.create({ purpose: b.purpose, given: b.given, patientId: id, noticeVersion: h.consentNoticeVersion, method: 'APP', givenBy: p.relation === 'Self' ? p.name : `Login of ${p.name}`.slice(0, 100) }); await audit(me, 'patient.consent', { patientId: id, data: { purpose: b.purpose, given: b.given } }); return this.consents(me, id); }
   @Get(':id/access') @ApiOperation({ summary: 'Who opened the medical part of this record in the last year' })
-  async access(@Me() me: Caller, @IdParam() id: string) { await this.own(me, id); const rows: any[] = await AuditLogs.find({ patientId: id, action: /^medical\./, actorId: { $ne: me.id }, createdAt: { $gt: new Date(Date.now() - 365 * 86_400_000) } }).sort({ createdAt: -1 }).limit(100).lean(); const u = new Map(((await Users.find({ _id: { $in: rows.map((r) => r.actorId) } }, 'name role').lean()) as any[]).map((x) => [String(x._id), x])); return rows.map((r) => ({ name: u.get(String(r.actorId))?.name ?? '', role: u.get(String(r.actorId))?.role ?? r.actorRole, emergency: r.action === 'medical.emergency_access', at: r.createdAt })); }
+  async access(@Me() me: Caller, @IdParam() id: string) { await this.own(me, id); const rows: any[] = await AuditLogs.find({ patientId: id, action: /^medical\./, actorId: { $ne: me.id }, createdAt: { $gt: new Date(Date.now() - 365 * 86_400_000) } }).sort({ createdAt: -1 }).limit(100).lean(); const u = new Map(((await Users.find({ _id: { $in: rows.map((r) => r.actorId) } }, 'name role').lean()) as any[]).map((x) => [String(x._id), x])); const names = new Map((await Roles.find({}, 'name').lean()).map((r: any) => [r._id, r.name])); const called = (code: string) => names.get(code) ?? code; return rows.map((r) => ({ name: u.get(String(r.actorId))?.name ?? '', role: u.get(String(r.actorId))?.role ?? r.actorRole, roleName: called(u.get(String(r.actorId))?.role ?? r.actorRole), emergency: r.action === 'medical.emergency_access', at: r.createdAt })); }
   @Get() @ApiOperation({ summary: 'My profile and those of my family' })
   async mine(@Me() me: Caller) { return (await Patients.find({ accountId: me.id, status: 'ACTIVE' }).sort({ createdAt: 1 }).lean()).map((p: any) => { const { registeredBy, careTeam, source, statusReason, ...rest } = show(p); return rest; }); }
   @Post() @ApiOperation({ summary: 'Register myself or a family member' })

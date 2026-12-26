@@ -1,6 +1,8 @@
 import { config } from './config.js';
 import { createApp, started } from './app.js';
 import { Outbox } from './modules/notifications.js';
+import { background } from './common/maintenance.js';
+import { startBackups } from './modules/backup.js';
 import { reconcile } from './modules/billing.js';
 import { closeLog, write } from './common/log.js';
 
@@ -12,6 +14,6 @@ try {
   await app.listen(config.port);
   started(config.port);
   const outbox = new Outbox(); outbox.start();
-  const hourly = setInterval(() => void reconcile().catch((e) => write('error', 'Billing', e.message)), 3_600_000);
-  for (const s of ['SIGTERM', 'SIGINT'] as const) process.once(s, () => { clearInterval(hourly); void outbox.stop(); });
+  const hourly = setInterval(() => void background(reconcile).catch((e) => write('error', 'Billing', e.message)), 3_600_000); const stopBackups = startBackups();
+  for (const s of ['SIGTERM', 'SIGINT'] as const) process.once(s, () => { clearInterval(hourly); stopBackups(); void outbox.stop(); });
 } catch (e) { await end('The server cannot start', e); }

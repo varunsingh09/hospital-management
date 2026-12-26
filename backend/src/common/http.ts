@@ -7,6 +7,7 @@ import { Redis } from 'ioredis';
 import mongoose, { ClientSession } from 'mongoose';
 import { config } from '../config.js';
 import { requestId, setUser } from './log.js';
+import { routeOf } from './operations.js';
 import { AuditLogs, Roles, Sessions, Users } from '../models/index.js';
 
 /** Every error leaves as {statusCode, message, ...}. Database details never do. */
@@ -27,7 +28,7 @@ export class ErrorFilter implements ExceptionFilter {
   }
 }
 
-export interface Caller { id: string; role: string; name: string; sessionId: string; permissions: string[]; ip: string; mfa: boolean }
+export interface Caller { id: string; role: string; roleName: string; worksAs: string; off: string[]; needsMfa: boolean; name: string; sessionId: string; permissions: string[]; ip: string; mfa: boolean }
 export const Me = createParamDecorator((_: unknown, ctx: ExecutionContext): Caller => ctx.switchToHttp().getRequest().caller);
 /** An id in the address; anything else is refused before it reaches the database. */
 export const IdParam = (name = 'id', pattern = /^[0-9a-f]{24}$/) => Param(name, { transform: (v: string) => { if (!pattern.test(v)) throw new HttpException('Not a valid id', 400); return v; } });
@@ -76,10 +77,11 @@ export class AuthGuard implements CanActivate {
     const user: any = session && await Users.findOne({ _id: claims.sub, status: 'ACTIVE' }).lean();
     if (!user) throw new UnauthorizedException('This login has ended');
     const role: any = await Roles.findById(user.role).lean();
-    req.caller = { id: String(user._id), role: user.role, name: user.name ?? '', sessionId: claims.sid, permissions: role?.permissions ?? [], ip: req.ip ?? '', mfa: !!user.mfa?.enabledAt };
+    req.caller = { id: String(user._id), role: user.role, roleName: role?.name ?? '', worksAs: role?.worksAs ?? 'OTHER', off: user.role === 'SUPER_ADMIN' ? [] : role?.off ?? [], needsMfa: !!role?.needsMfa, name: user.name ?? '', sessionId: claims.sid, permissions: role?.permissions ?? [], ip: req.ip ?? '', mfa: !!user.mfa?.enabledAt };
     setUser(req.caller.id, user.role);
     const permission = get<string>('permission');
     if (permission && !req.caller.permissions.includes(permission)) throw new ForbiddenException('Your role does not allow this');
+    if (permission && req.caller.off.length) { const { operation } = routeOf(ctx.getClass(), ctx.getHandler()); if (req.caller.off.includes(`${permission}:${operation}`)) throw new ForbiddenException(`Your role may not ${{ view: 'view', create: 'add', update: 'change', delete: 'delete or cancel' }[operation]} this`); }
     if (get('patient') && user.role !== 'PATIENT') throw new ForbiddenException('Only for patients');
     return true;
   }

@@ -20,8 +20,9 @@ export async function logIn(page, email, password) { await page.goto('/'); await
 export async function owner(page) {
   await logIn(page, process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD); const code = page.locator('#code'); const figures = page.getByText('New patients per day'); await expect(code.or(figures)).toBeVisible();
   if (await code.isVisible()) {
-    if (await page.getByText('Or type this key').isVisible()) { owner.secret = await page.locator('main b').textContent(); await code.fill(totp(owner.secret, currentStep())); await button(page, 'Continue').click(); owner.codes = (await page.locator('.codes').innerText()).split(/\s+/).filter(Boolean); expect(owner.codes).toHaveLength(8); writeFileSync('test-results/codes.json', JSON.stringify(owner.codes)); await button(page, 'I have saved the codes').click(); }
-    else { const codes = JSON.parse(readFileSync('test-results/codes.json', 'utf8')); await code.fill(codes.pop()); writeFileSync('test-results/codes.json', JSON.stringify(codes)); await button(page, 'Continue').click(); }
+    if (await page.getByText('Or type this key').isVisible()) { owner.secret = await page.locator('main b').textContent(); await code.fill(totp(owner.secret, currentStep())); await button(page, 'Continue').click(); owner.codes = (await page.locator('.codes').innerText()).split(/\s+/).filter(Boolean); expect(owner.codes).toHaveLength(8); writeFileSync('test-results/secret.json', JSON.stringify(owner.secret)); writeFileSync('test-results/codes.json', JSON.stringify(owner.codes)); await button(page, 'I have saved the codes').click(); }
+    else { const codes = JSON.parse(readFileSync('test-results/codes.json', 'utf8')); const own = JSON.parse(readFileSync('test-results/secret.json', 'utf8')); // eight recovery codes, then the authenticator; each of its codes works once
+      if (!codes.length) { if (owner.step === currentStep()) await page.waitForTimeout(31_000 - (Date.now() % 30_000)); owner.step = currentStep(); } await code.fill(codes.pop() ?? totp(own, currentStep())); writeFileSync('test-results/codes.json', JSON.stringify(codes)); await button(page, 'Continue').click(); }
   }
   await expect(figures).toBeVisible();
 }

@@ -27,7 +27,7 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /departments": [
   {
-   "id": "6b2eb16ac7bd657cc2002871",
+   "id": "6b2fe5bec7d01a28fba2ce7d",
    "code": "CARD",
    "name": "Cardiology",
    "kind": "CLINICAL",
@@ -37,10 +37,10 @@ export const EXAMPLES: Record<string, unknown> = {
  ],
  "POST /auth/staff/login": {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2eb16d3128b61aa7929d7b...",
+  "refreshToken": "6b2fe5c17b18a255bca38490...",
   "expiresInSeconds": 900,
   "user": {
-   "id": "6b2eb16ac7bd657cc200286f",
+   "id": "6b2fe5bec7d01a28fba2ce7b",
    "role": "SUPER_ADMIN",
    "name": "Hospital owner",
    "email": "owner@test.local",
@@ -48,8 +48,10 @@ export const EXAMPLES: Record<string, unknown> = {
   }
  },
  "GET /me": {
-  "id": "6b2eb16bc7bd657cc200289d",
+  "id": "6b2fe5bfc7d01a28fba2cea9",
   "role": "RECEPTIONIST",
+  "roleName": "Receptionist",
+  "worksAs": "OTHER",
   "name": "Pooja Nair",
   "email": "reception@test.local",
   "mobile": null,
@@ -59,27 +61,29 @@ export const EXAMPLES: Record<string, unknown> = {
    "careteam.manage",
    "appointments.read"
   ],
+  "off": [],
+  "blocked": [],
   "mfa": false,
   "mfaRequired": false
  },
  "POST /me/mfa/start": {
-  "secret": "RVNNNQTWG5EU6ZGG5RJM66XRFNPNRXYP",
+  "secret": "S57EOV5MWLDSMQ7SZPWYDAKR7CPIFLZQ",
   "uri": "otpauth://totp/Hospital%..."
  },
  "POST /me/mfa/confirm": {
   "recoveryCodes": [
-   "f78fadb340",
-   "684bd612be",
-   "c109ff6dd0",
-   "1780cff5a5"
+   "b3e41ad6ff",
+   "6640839405",
+   "9fddc01b8d",
+   "88239b05b8"
   ]
  },
  "POST /auth/staff/mfa": {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2eb16d3128b61aa7929d84...",
+  "refreshToken": "6b2fe5c17b18a255bca38499...",
   "expiresInSeconds": 900,
   "user": {
-   "id": "6b2eb16ac7bd657cc200286f",
+   "id": "6b2fe5bec7d01a28fba2ce7b",
    "role": "SUPER_ADMIN",
    "name": "Hospital owner",
    "email": "owner@test.local",
@@ -88,10 +92,10 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "POST /auth/refresh": {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2eb16d3128b61aa7929d7f...",
+  "refreshToken": "6b2fe5c17b18a255bca38494...",
   "expiresInSeconds": 900,
   "user": {
-   "id": "6b2eb16bc7bd657cc200289d",
+   "id": "6b2fe5bfc7d01a28fba2cea9",
    "role": "RECEPTIONIST",
    "name": "Pooja Nair",
    "email": "reception@test.local",
@@ -104,10 +108,10 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "POST /auth/patient/login": {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2eb16d3128b61aa7929d88...",
+  "refreshToken": "6b2fe5c17b18a255bca3849d...",
   "expiresInSeconds": 900,
   "user": {
-   "id": "6b2eb16d98d156de58965edb",
+   "id": "6b2fe5c135383522353d6b8c",
    "role": "PATIENT",
    "name": null,
    "email": null,
@@ -135,18 +139,18 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2eb16bc7bd657cc200289d",
+  "registeredBy": "6b2fe5bfc7d01a28fba2cea9",
   "source": "FRONT_DESK",
-  "id": "6b2eb16d3128b61aa7929d8a",
-  "createdAt": "2026-12-25T18:09:49.615Z",
-  "updatedAt": "2026-12-25T18:09:49.615Z",
+  "id": "6b2fe5c17b18a255bca3849f",
+  "createdAt": "2026-12-26T16:05:21.588Z",
+  "updatedAt": "2026-12-26T16:05:21.588Z",
   "version": 0,
   "abhaLast4": null
  },
  "GET /patients": {
   "items": [
    {
-    "id": "6b2eb16d3128b61aa7929d8a",
+    "id": "6b2fe5c17b18a255bca3849f",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -157,13 +161,13 @@ export const EXAMPLES: Record<string, unknown> = {
      "city": "Bengaluru"
     },
     "status": "ACTIVE",
-    "createdAt": "2026-12-25T18:09:49.615Z"
+    "createdAt": "2026-12-26T16:05:21.588Z"
    }
   ],
   "total": 1
  },
  "GET /patients/{id}": {
-  "id": "6b2eb16d3128b61aa7929d8a",
+  "id": "6b2fe5c17b18a255bca3849f",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -184,29 +188,29 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2eb16bc7bd657cc200289d",
+  "registeredBy": "6b2fe5bfc7d01a28fba2cea9",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T18:09:49.615Z",
-  "updatedAt": "2026-12-25T18:09:49.615Z",
+  "createdAt": "2026-12-26T16:05:21.588Z",
+  "updatedAt": "2026-12-26T16:05:21.588Z",
   "version": 0,
   "abhaLast4": null,
   "consents": [
    {
-    "id": "6b2eb16d3128b61aa7929d8b",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "id": "6b2fe5c17b18a255bca384a0",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "purpose": "TREATMENT",
     "given": true,
     "noticeVersion": "1",
     "method": "SIGNED_FORM",
     "givenBy": "Sunita Bose",
-    "recordedBy": "6b2eb16bc7bd657cc200289d",
-    "createdAt": "2026-12-25T18:09:49.617Z"
+    "recordedBy": "6b2fe5bfc7d01a28fba2cea9",
+    "createdAt": "2026-12-26T16:05:21.590Z"
    }
   ],
   "mayOpenMedical": false
  },
  "PATCH /patients/{id}": {
-  "id": "6b2eb16d3128b61aa7929d8a",
+  "id": "6b2fe5c17b18a255bca3849f",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -227,33 +231,33 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2eb16bc7bd657cc200289d",
+  "registeredBy": "6b2fe5bfc7d01a28fba2cea9",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T18:09:49.615Z",
-  "updatedAt": "2026-12-25T18:09:49.715Z",
+  "createdAt": "2026-12-26T16:05:21.588Z",
+  "updatedAt": "2026-12-26T16:05:21.672Z",
   "version": 1,
   "abhaLast4": null
  },
  "GET /staff/clinical": [
   {
-   "id": "6b2eb16ac7bd657cc200289b",
+   "id": "6b2fe5bec7d01a28fba2cea7",
    "role": "DOCTOR",
    "name": "Dr Arjun Iyer"
   }
  ],
  "POST /patients/{id}/consents": {
-  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "patientId": "6b2fe5c17b18a255bca3849f",
   "purpose": "HEALTH_MESSAGES",
   "given": true,
   "noticeVersion": "1",
   "method": "SIGNED_FORM",
   "givenBy": "Sunita Bose",
-  "recordedBy": "6b2eb16bc7bd657cc200289d",
-  "id": "6b2eb16d3128b61aa7929d94",
-  "createdAt": "2026-12-25T18:09:49.863Z"
+  "recordedBy": "6b2fe5bfc7d01a28fba2cea9",
+  "id": "6b2fe5c17b18a255bca384a9",
+  "createdAt": "2026-12-26T16:05:21.778Z"
  },
  "PUT /patients/{id}/medical": {
-  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "patientId": "6b2fe5c17b18a255bca3849f",
   "version": 1,
   "bloodGroup": "O+",
   "allergies": [
@@ -273,15 +277,15 @@ export const EXAMPLES: Record<string, unknown> = {
    "Example inhaler, when needed"
   ],
   "notes": "",
-  "authorId": "6b2eb16ac7bd657cc200289b",
-  "id": "6b2eb16d3128b61aa7929d96",
-  "createdAt": "2026-12-25T18:09:49.895Z",
+  "authorId": "6b2fe5bec7d01a28fba2cea7",
+  "id": "6b2fe5c17b18a255bca384ab",
+  "createdAt": "2026-12-26T16:05:21.804Z",
   "author": "Dr Arjun Iyer"
  },
  "GET /patients/{id}/medical": {
   "current": {
-   "id": "6b2eb16d3128b61aa7929d96",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca384ab",
+   "patientId": "6b2fe5c17b18a255bca3849f",
    "version": 1,
    "bloodGroup": "O+",
    "allergies": [
@@ -301,8 +305,8 @@ export const EXAMPLES: Record<string, unknown> = {
     "Example inhaler, when needed"
    ],
    "notes": "",
-   "authorId": "6b2eb16ac7bd657cc200289b",
-   "createdAt": "2026-12-25T18:09:49.895Z",
+   "authorId": "6b2fe5bec7d01a28fba2cea7",
+   "createdAt": "2026-12-26T16:05:21.804Z",
    "author": "Dr Arjun Iyer"
   },
   "earlier": []
@@ -310,24 +314,24 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /patients/{id}/access-log": {
   "items": [
    {
-    "id": "6b2eb16d3128b61aa7929d99",
-    "actorId": "6b2eb16ac7bd657cc200286f",
+    "id": "6b2fe5c17b18a255bca384ae",
+    "actorId": "6b2fe5bec7d01a28fba2ce7b",
     "actorRole": "SUPER_ADMIN",
     "action": "patient.status",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "data": {
      "status": "ACTIVE",
      "reason": "Checked at the front desk"
     },
     "ip": "127.0.0.1",
-    "createdAt": "2026-12-25T18:09:49.958Z",
+    "createdAt": "2026-12-26T16:05:21.853Z",
     "actor": "Hospital owner"
    }
   ],
   "total": 8
  },
  "POST /my/patients/claim": {
-  "id": "6b2eb16d3128b61aa7929d8a",
+  "id": "6b2fe5c17b18a255bca3849f",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -347,15 +351,15 @@ export const EXAMPLES: Record<string, unknown> = {
    "mobile": "+919812345679"
   },
   "careTeam": [
-   "6b2eb16ac7bd657cc200289b"
+   "6b2fe5bec7d01a28fba2cea7"
   ],
   "status": "ACTIVE",
-  "registeredBy": "6b2eb16bc7bd657cc200289d",
+  "registeredBy": "6b2fe5bfc7d01a28fba2cea9",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-25T18:09:49.615Z",
-  "updatedAt": "2026-12-25T18:09:50.011Z",
+  "createdAt": "2026-12-26T16:05:21.588Z",
+  "updatedAt": "2026-12-26T16:05:21.913Z",
   "statusReason": "Checked at the front desk",
-  "accountId": "6b2eb16d98d156de58965edb",
+  "accountId": "6b2fe5c135383522353d6b8c",
   "relation": "Self",
   "version": 2,
   "abhaLast4": null
@@ -367,21 +371,21 @@ export const EXAMPLES: Record<string, unknown> = {
   "dateOfBirth": "2018-06-01T00:00:00.000Z",
   "dobEstimated": false,
   "mobile": "+919812345678",
-  "accountId": "6b2eb16d98d156de58965edb",
+  "accountId": "6b2fe5c135383522353d6b8c",
   "relation": "Daughter",
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2eb16d98d156de58965edb",
+  "registeredBy": "6b2fe5c135383522353d6b8c",
   "source": "APP",
-  "id": "6b2eb16e3128b61aa7929d9d",
-  "createdAt": "2026-12-25T18:09:50.059Z",
-  "updatedAt": "2026-12-25T18:09:50.059Z",
+  "id": "6b2fe5c17b18a255bca384b2",
+  "createdAt": "2026-12-26T16:05:21.952Z",
+  "updatedAt": "2026-12-26T16:05:21.952Z",
   "version": 0,
   "abhaLast4": null
  },
  "GET /my/patients": [
   {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -401,9 +405,9 @@ export const EXAMPLES: Record<string, unknown> = {
     "mobile": "+919812345679"
    },
    "status": "ACTIVE",
-   "createdAt": "2026-12-25T18:09:49.615Z",
-   "updatedAt": "2026-12-25T18:09:50.011Z",
-   "accountId": "6b2eb16d98d156de58965edb",
+   "createdAt": "2026-12-26T16:05:21.588Z",
+   "updatedAt": "2026-12-26T16:05:21.913Z",
+   "accountId": "6b2fe5c135383522353d6b8c",
    "relation": "Self",
    "version": 2,
    "abhaLast4": null
@@ -412,7 +416,7 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /settings": {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-25T18:09:46.753Z",
+  "createdAt": "2026-12-26T16:05:18.791Z",
   "facilities": [
    "Emergency, day and night",
    "Ambulance",
@@ -428,7 +432,7 @@ export const EXAMPLES: Record<string, unknown> = {
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-25T18:09:48.652Z",
+  "updatedAt": "2026-12-26T16:05:20.667Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
@@ -436,7 +440,7 @@ export const EXAMPLES: Record<string, unknown> = {
  "PUT /settings": {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-25T18:09:46.753Z",
+  "createdAt": "2026-12-26T16:05:18.791Z",
   "facilities": [
    "Emergency, day and night",
    "Ambulance",
@@ -452,14 +456,14 @@ export const EXAMPLES: Record<string, unknown> = {
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-25T18:09:50.137Z",
+  "updatedAt": "2026-12-26T16:05:22.021Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
  },
  "GET /departments/all": [
   {
-   "id": "6b2eb16ac7bd657cc2002871",
+   "id": "6b2fe5bec7d01a28fba2ce7d",
    "code": "CARD",
    "name": "Cardiology",
    "kind": "CLINICAL",
@@ -467,8 +471,8 @@ export const EXAMPLES: Record<string, unknown> = {
    "rooms": [],
    "active": true,
    "hours": [],
-   "createdAt": "2026-12-25T18:09:46.817Z",
-   "updatedAt": "2026-12-25T18:09:46.817Z",
+   "createdAt": "2026-12-26T16:05:18.850Z",
+   "updatedAt": "2026-12-26T16:05:18.850Z",
    "head": null,
    "staff": 2
   }
@@ -481,12 +485,12 @@ export const EXAMPLES: Record<string, unknown> = {
   "rooms": [],
   "hours": [],
   "active": true,
-  "id": "6b2eb16e3128b61aa7929da4",
-  "createdAt": "2026-12-25T18:09:50.254Z",
-  "updatedAt": "2026-12-25T18:09:50.254Z"
+  "id": "6b2fe5c27b18a255bca384b9",
+  "createdAt": "2026-12-26T16:05:22.126Z",
+  "updatedAt": "2026-12-26T16:05:22.126Z"
  },
  "PATCH /departments/{id}": {
-  "id": "6b2eb16e3128b61aa7929da4",
+  "id": "6b2fe5c27b18a255bca384b9",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -494,14 +498,14 @@ export const EXAMPLES: Record<string, unknown> = {
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-25T18:09:50.254Z",
-  "updatedAt": "2026-12-25T18:09:50.292Z",
+  "createdAt": "2026-12-26T16:05:22.126Z",
+  "updatedAt": "2026-12-26T16:05:22.157Z",
   "extension": "204"
  },
  "GET /doctors": [
   {
-   "id": "6b2eb16bc7bd657cc20028bc",
-   "departmentId": "6b2eb16ac7bd657cc2002871",
+   "id": "6b2fe5bfc7d01a28fba2cec8",
+   "departmentId": "6b2fe5bec7d01a28fba2ce7d",
    "qualifications": [
     "MBBS",
     "MD"
@@ -515,7 +519,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "Kannada"
    ],
    "experienceYears": 12,
-   "slug": "dr-arjun-iyer-289b",
+   "slug": "dr-arjun-iyer-cea7",
    "consultationFeePaise": 80000,
    "followUpFeePaise": 40000,
    "followUpDays": 7,
@@ -535,8 +539,8 @@ export const EXAMPLES: Record<string, unknown> = {
  ],
  "GET /doctors/all": [
   {
-   "id": "6b2eb16bc7bd657cc20028bc",
-   "departmentId": "6b2eb16ac7bd657cc2002871",
+   "id": "6b2fe5bfc7d01a28fba2cec8",
+   "departmentId": "6b2fe5bec7d01a28fba2ce7d",
    "qualifications": [
     "MBBS",
     "MD"
@@ -550,7 +554,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "Kannada"
    ],
    "experienceYears": 12,
-   "slug": "dr-arjun-iyer-289b",
+   "slug": "dr-arjun-iyer-cea7",
    "consultationFeePaise": 80000,
    "followUpFeePaise": 40000,
    "followUpDays": 7,
@@ -566,7 +570,7 @@ export const EXAMPLES: Record<string, unknown> = {
    "name": "Dr Arjun Iyer",
    "department": "Cardiology",
    "registrationNumber": "DEMO-1001",
-   "userId": "6b2eb16ac7bd657cc200289b",
+   "userId": "6b2fe5bec7d01a28fba2cea7",
    "active": true,
    "listed": true,
    "leaves": []
@@ -574,17 +578,17 @@ export const EXAMPLES: Record<string, unknown> = {
  ],
  "GET /doctors/{id}/slots": [
   {
-   "startsAt": "2026-12-28T03:30:00.000Z",
+   "startsAt": "2026-12-29T03:30:00.000Z",
    "room": "104",
    "free": true
   }
  ],
  "POST /doctors": {
-  "departmentId": "6b2eb16ac7bd657cc2002871",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
   "qualifications": [],
   "specialities": [],
   "languages": [],
-  "slug": "dr-neha-sen-9da7",
+  "slug": "dr-neha-sen-84bc",
   "consultationFeePaise": 60000,
   "followUpDays": 7,
   "slotMinutes": 15,
@@ -596,11 +600,11 @@ export const EXAMPLES: Record<string, unknown> = {
     "room": "105"
    }
   ],
-  "id": "6b2eb16e3128b61aa7929dab",
+  "id": "6b2fe5c27b18a255bca384c0",
   "name": "Dr Neha Sen",
   "department": "Cardiology",
   "registrationNumber": "KMC-12345",
-  "userId": "6b2eb16e3128b61aa7929da7",
+  "userId": "6b2fe5c27b18a255bca384bc",
   "active": true,
   "listed": true,
   "leaves": []
@@ -609,22 +613,22 @@ export const EXAMPLES: Record<string, unknown> = {
   "appointments": []
  },
  "POST /appointments": {
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "startsAt": "2026-12-28T03:30:00.000Z",
-  "endsAt": "2026-12-28T03:50:00.000Z",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "startsAt": "2026-12-29T03:30:00.000Z",
+  "endsAt": "2026-12-29T03:50:00.000Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2eb16bc7bd657cc200289d",
-  "id": "6b2eb16e3128b61aa7929db0",
-  "createdAt": "2026-12-25T18:09:50.635Z",
-  "updatedAt": "2026-12-25T18:09:50.635Z",
+  "bookedBy": "6b2fe5bfc7d01a28fba2cea9",
+  "id": "6b2fe5c27b18a255bca384c5",
+  "createdAt": "2026-12-26T16:05:22.444Z",
+  "updatedAt": "2026-12-26T16:05:22.444Z",
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -634,22 +638,22 @@ export const EXAMPLES: Record<string, unknown> = {
   "doctor": "Dr Arjun Iyer"
  },
  "POST /appointments/{id}/move": {
-  "id": "6b2eb16e3128b61aa7929db0",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "startsAt": "2026-12-28T04:10:00.000Z",
-  "endsAt": "2026-12-28T04:30:00.000Z",
+  "id": "6b2fe5c27b18a255bca384c5",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "startsAt": "2026-12-29T04:10:00.000Z",
+  "endsAt": "2026-12-29T04:30:00.000Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2eb16bc7bd657cc200289d",
-  "createdAt": "2026-12-25T18:09:50.635Z",
-  "updatedAt": "2026-12-25T18:09:50.697Z",
+  "bookedBy": "6b2fe5bfc7d01a28fba2cea9",
+  "createdAt": "2026-12-26T16:05:22.444Z",
+  "updatedAt": "2026-12-26T16:05:22.493Z",
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -661,22 +665,22 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /appointments": {
   "items": [
    {
-    "id": "6b2eb16e3128b61aa7929db0",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
-    "doctorId": "6b2eb16bc7bd657cc20028bc",
-    "departmentId": "6b2eb16ac7bd657cc2002871",
-    "startsAt": "2026-12-28T04:10:00.000Z",
-    "endsAt": "2026-12-28T04:30:00.000Z",
+    "id": "6b2fe5c27b18a255bca384c5",
+    "patientId": "6b2fe5c17b18a255bca3849f",
+    "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+    "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+    "startsAt": "2026-12-29T04:10:00.000Z",
+    "endsAt": "2026-12-29T04:30:00.000Z",
     "kind": "NEW",
     "source": "FRONT_DESK",
     "reason": "Short of breath on stairs",
     "status": "BOOKED",
     "open": true,
-    "bookedBy": "6b2eb16bc7bd657cc200289d",
-    "createdAt": "2026-12-25T18:09:50.635Z",
-    "updatedAt": "2026-12-25T18:09:50.697Z",
+    "bookedBy": "6b2fe5bfc7d01a28fba2cea9",
+    "createdAt": "2026-12-26T16:05:22.444Z",
+    "updatedAt": "2026-12-26T16:05:22.493Z",
     "patient": {
-     "id": "6b2eb16d3128b61aa7929d8a",
+     "id": "6b2fe5c17b18a255bca3849f",
      "uhid": "SDH26-000013",
      "name": "Sunita Bose",
      "gender": "FEMALE",
@@ -689,25 +693,25 @@ export const EXAMPLES: Record<string, unknown> = {
   "total": 1
  },
  "POST /appointments/walk-in": {
-  "id": "6b2eb16e3128b61aa7929dc1",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "startsAt": "2026-12-25T18:09:50.821Z",
-  "endsAt": "2026-12-25T18:29:50.821Z",
+  "id": "6b2fe5c27b18a255bca384d6",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "startsAt": "2026-12-26T16:05:22.596Z",
+  "endsAt": "2026-12-26T16:25:22.596Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2eb16bc7bd657cc200289d",
-  "createdAt": "2026-12-25T18:09:50.823Z",
-  "updatedAt": "2026-12-25T18:09:50.845Z",
-  "checkedInAt": "2026-12-25T18:09:50.845Z",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "bookedBy": "6b2fe5bfc7d01a28fba2cea9",
+  "createdAt": "2026-12-26T16:05:22.598Z",
+  "updatedAt": "2026-12-26T16:05:22.604Z",
+  "checkedInAt": "2026-12-26T16:05:22.604Z",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
   "token": 1,
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -728,28 +732,28 @@ export const EXAMPLES: Record<string, unknown> = {
   }
  ],
  "POST /appointments/{id}/start": {
-  "encounterId": "6b2eb16e3128b61aa7929dc2"
+  "encounterId": "6b2fe5c27b18a255bca384d7"
  },
  "POST /appointments/{id}/check-in": {
-  "id": "6b2eb16e3128b61aa7929dc1",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "startsAt": "2026-12-25T18:09:50.821Z",
-  "endsAt": "2026-12-25T18:29:50.821Z",
+  "id": "6b2fe5c27b18a255bca384d6",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "startsAt": "2026-12-26T16:05:22.596Z",
+  "endsAt": "2026-12-26T16:25:22.596Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2eb16bc7bd657cc200289d",
-  "createdAt": "2026-12-25T18:09:50.823Z",
-  "updatedAt": "2026-12-25T18:09:50.845Z",
-  "checkedInAt": "2026-12-25T18:09:50.845Z",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "bookedBy": "6b2fe5bfc7d01a28fba2cea9",
+  "createdAt": "2026-12-26T16:05:22.598Z",
+  "updatedAt": "2026-12-26T16:05:22.604Z",
+  "checkedInAt": "2026-12-26T16:05:22.604Z",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
   "token": 1,
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -759,32 +763,32 @@ export const EXAMPLES: Record<string, unknown> = {
   "doctor": "Dr Arjun Iyer"
  },
  "POST /encounters/{id}/vitals": {
-  "recordId": "22984769-9cc0-4ce3-b1d8-2c41485f785d",
+  "recordId": "075a71e2-5c47-4e9a-9cac-187c7213f4a2",
   "version": 1,
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
   "kind": "VITALS",
   "vitals": {
-   "takenAt": "2026-12-25T18:09:51.043Z",
-   "takenBy": "6b2eb16ac7bd657cc200289b",
+   "takenAt": "2026-12-26T16:05:22.750Z",
+   "takenBy": "6b2fe5bec7d01a28fba2cea7",
    "systolic": 150,
    "diastolic": 95,
    "pulse": 88,
    "temperatureC": 37.1,
    "spo2": 97
   },
-  "authorId": "6b2eb16ac7bd657cc200289b",
-  "signedAt": "2026-12-25T18:09:51.043Z",
-  "id": "6b2eb16f3128b61aa7929dc6",
+  "authorId": "6b2fe5bec7d01a28fba2cea7",
+  "signedAt": "2026-12-26T16:05:22.750Z",
+  "id": "6b2fe5c27b18a255bca384db",
   "diagnoses": [],
-  "createdAt": "2026-12-25T18:09:51.045Z",
+  "createdAt": "2026-12-26T16:05:22.751Z",
   "author": "Dr Arjun Iyer"
  },
  "POST /encounters/{id}/notes": {
-  "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
+  "recordId": "17464cf0-e24a-4e25-aa6c-1ba638a7fbbb",
   "version": 1,
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
   "kind": "CONSULTATION",
   "text": {
    "complaint": "Cough for three days",
@@ -798,17 +802,17 @@ export const EXAMPLES: Record<string, unknown> = {
     "certainty": "CONFIRMED"
    }
   ],
-  "authorId": "6b2eb16ac7bd657cc200289b",
-  "signedAt": "2026-12-25T18:09:51.078Z",
-  "id": "6b2eb16f3128b61aa7929dc8",
-  "createdAt": "2026-12-25T18:09:51.080Z",
+  "authorId": "6b2fe5bec7d01a28fba2cea7",
+  "signedAt": "2026-12-26T16:05:22.774Z",
+  "id": "6b2fe5c27b18a255bca384dd",
+  "createdAt": "2026-12-26T16:05:22.775Z",
   "author": "Dr Arjun Iyer"
  },
  "PUT /records/{recordId}": {
-  "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
+  "recordId": "17464cf0-e24a-4e25-aa6c-1ba638a7fbbb",
   "version": 2,
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
   "kind": "CONSULTATION",
   "text": {
    "complaint": "Dry cough for three days",
@@ -822,20 +826,20 @@ export const EXAMPLES: Record<string, unknown> = {
     "certainty": "CONFIRMED"
    }
   ],
-  "authorId": "6b2eb16ac7bd657cc200289b",
-  "signedAt": "2026-12-25T18:09:51.110Z",
+  "authorId": "6b2fe5bec7d01a28fba2cea7",
+  "signedAt": "2026-12-26T16:05:22.809Z",
   "changeReason": "Typing mistake",
-  "id": "6b2eb16f3128b61aa7929dca",
-  "createdAt": "2026-12-25T18:09:51.111Z",
+  "id": "6b2fe5c27b18a255bca384df",
+  "createdAt": "2026-12-26T16:05:22.810Z",
   "author": "Dr Arjun Iyer"
  },
  "GET /records/{recordId}": [
   {
-   "id": "6b2eb16f3128b61aa7929dca",
-   "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
+   "id": "6b2fe5c27b18a255bca384df",
+   "recordId": "17464cf0-e24a-4e25-aa6c-1ba638a7fbbb",
    "version": 2,
-   "patientId": "6b2eb16d3128b61aa7929d8a",
-   "encounterId": "6b2eb16e3128b61aa7929dc2",
+   "patientId": "6b2fe5c17b18a255bca3849f",
+   "encounterId": "6b2fe5c27b18a255bca384d7",
    "kind": "CONSULTATION",
    "text": {
     "complaint": "Dry cough for three days",
@@ -849,19 +853,19 @@ export const EXAMPLES: Record<string, unknown> = {
      "certainty": "CONFIRMED"
     }
    ],
-   "authorId": "6b2eb16ac7bd657cc200289b",
-   "signedAt": "2026-12-25T18:09:51.110Z",
+   "authorId": "6b2fe5bec7d01a28fba2cea7",
+   "signedAt": "2026-12-26T16:05:22.809Z",
    "changeReason": "Typing mistake",
-   "createdAt": "2026-12-25T18:09:51.111Z",
+   "createdAt": "2026-12-26T16:05:22.810Z",
    "author": "Dr Arjun Iyer"
   }
  ],
  "POST /encounters/{id}/prescriptions": {
   "number": "RX26-000001",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "encounterId": "6b2eb16e3128b61aa7929dc2",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "signedAt": "2026-12-25T18:09:51.178Z",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "encounterId": "6b2fe5c27b18a255bca384d7",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "signedAt": "2026-12-26T16:05:22.879Z",
   "status": "ACTIVE",
   "items": [
    {
@@ -873,27 +877,27 @@ export const EXAMPLES: Record<string, unknown> = {
     "instructions": "At most 3 a day"
    }
   ],
-  "id": "6b2eb16f3128b61aa7929dcd",
-  "createdAt": "2026-12-25T18:09:51.179Z",
-  "updatedAt": "2026-12-25T18:09:51.179Z"
+  "id": "6b2fe5c27b18a255bca384e2",
+  "createdAt": "2026-12-26T16:05:22.880Z",
+  "updatedAt": "2026-12-26T16:05:22.880Z"
  },
  "GET /encounters/{id}": {
-  "id": "6b2eb16e3128b61aa7929dc2",
+  "id": "6b2fe5c27b18a255bca384d7",
   "number": "OP26-000001",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "patientId": "6b2fe5c17b18a255bca3849f",
   "kind": "OPD",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "appointmentId": "6b2eb16e3128b61aa7929dc1",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "appointmentId": "6b2fe5c27b18a255bca384d6",
   "complaint": "Cough",
-  "startedAt": "2026-12-25T18:09:50.838Z",
+  "startedAt": "2026-12-26T16:05:22.602Z",
   "status": "OPEN",
-  "createdAt": "2026-12-25T18:09:50.838Z",
-  "updatedAt": "2026-12-25T18:09:50.838Z",
+  "createdAt": "2026-12-26T16:05:22.603Z",
+  "updatedAt": "2026-12-26T16:05:22.603Z",
   "doctor": "Dr Arjun Iyer",
   "department": "Cardiology",
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -902,8 +906,8 @@ export const EXAMPLES: Record<string, unknown> = {
    "status": "ACTIVE"
   },
   "summary": {
-   "id": "6b2eb16d3128b61aa7929d96",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca384ab",
+   "patientId": "6b2fe5c17b18a255bca3849f",
    "version": 1,
    "bloodGroup": "O+",
    "allergies": [
@@ -923,16 +927,16 @@ export const EXAMPLES: Record<string, unknown> = {
     "Example inhaler, when needed"
    ],
    "notes": "",
-   "authorId": "6b2eb16ac7bd657cc200289b",
-   "createdAt": "2026-12-25T18:09:49.895Z"
+   "authorId": "6b2fe5bec7d01a28fba2cea7",
+   "createdAt": "2026-12-26T16:05:21.804Z"
   },
   "notes": [
    {
-    "id": "6b2eb16f3128b61aa7929dca",
-    "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
+    "id": "6b2fe5c27b18a255bca384df",
+    "recordId": "17464cf0-e24a-4e25-aa6c-1ba638a7fbbb",
     "version": 2,
-    "patientId": "6b2eb16d3128b61aa7929d8a",
-    "encounterId": "6b2eb16e3128b61aa7929dc2",
+    "patientId": "6b2fe5c17b18a255bca3849f",
+    "encounterId": "6b2fe5c27b18a255bca384d7",
     "kind": "CONSULTATION",
     "text": {
      "complaint": "Dry cough for three days",
@@ -946,22 +950,22 @@ export const EXAMPLES: Record<string, unknown> = {
       "certainty": "CONFIRMED"
      }
     ],
-    "authorId": "6b2eb16ac7bd657cc200289b",
-    "signedAt": "2026-12-25T18:09:51.110Z",
+    "authorId": "6b2fe5bec7d01a28fba2cea7",
+    "signedAt": "2026-12-26T16:05:22.809Z",
     "changeReason": "Typing mistake",
-    "createdAt": "2026-12-25T18:09:51.111Z",
+    "createdAt": "2026-12-26T16:05:22.810Z",
     "author": "Dr Arjun Iyer",
-    "firstWrittenAt": "2026-12-25T18:09:51.080Z"
+    "firstWrittenAt": "2026-12-26T16:05:22.775Z"
    }
   ],
   "prescriptions": [
    {
-    "id": "6b2eb16f3128b61aa7929dcd",
+    "id": "6b2fe5c27b18a255bca384e2",
     "number": "RX26-000001",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
-    "encounterId": "6b2eb16e3128b61aa7929dc2",
-    "doctorId": "6b2eb16bc7bd657cc20028bc",
-    "signedAt": "2026-12-25T18:09:51.178Z",
+    "patientId": "6b2fe5c17b18a255bca3849f",
+    "encounterId": "6b2fe5c27b18a255bca384d7",
+    "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+    "signedAt": "2026-12-26T16:05:22.879Z",
     "status": "CANCELLED",
     "items": [
      {
@@ -973,34 +977,34 @@ export const EXAMPLES: Record<string, unknown> = {
       "instructions": "At most 3 a day"
      }
     ],
-    "createdAt": "2026-12-25T18:09:51.179Z",
-    "updatedAt": "2026-12-25T18:09:51.205Z"
+    "createdAt": "2026-12-26T16:05:22.880Z",
+    "updatedAt": "2026-12-26T16:05:22.904Z"
    }
   ],
   "admissionId": null
  },
  "GET /patients/{id}/encounters": [
   {
-   "id": "6b2eb16e3128b61aa7929dc2",
+   "id": "6b2fe5c27b18a255bca384d7",
    "number": "OP26-000001",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
+   "patientId": "6b2fe5c17b18a255bca3849f",
    "kind": "OPD",
-   "departmentId": "6b2eb16ac7bd657cc2002871",
-   "doctorId": "6b2eb16bc7bd657cc20028bc",
-   "appointmentId": "6b2eb16e3128b61aa7929dc1",
+   "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+   "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+   "appointmentId": "6b2fe5c27b18a255bca384d6",
    "complaint": "Cough",
-   "startedAt": "2026-12-25T18:09:50.838Z",
+   "startedAt": "2026-12-26T16:05:22.602Z",
    "status": "OPEN",
-   "createdAt": "2026-12-25T18:09:50.838Z",
-   "updatedAt": "2026-12-25T18:09:50.838Z",
+   "createdAt": "2026-12-26T16:05:22.603Z",
+   "updatedAt": "2026-12-26T16:05:22.603Z",
    "doctor": "Dr Arjun Iyer",
    "notes": [
     {
-     "id": "6b2eb16f3128b61aa7929dca",
-     "recordId": "a376166e-0a4a-4c87-b554-3cd6740eea3d",
+     "id": "6b2fe5c27b18a255bca384df",
+     "recordId": "17464cf0-e24a-4e25-aa6c-1ba638a7fbbb",
      "version": 2,
-     "patientId": "6b2eb16d3128b61aa7929d8a",
-     "encounterId": "6b2eb16e3128b61aa7929dc2",
+     "patientId": "6b2fe5c17b18a255bca3849f",
+     "encounterId": "6b2fe5c27b18a255bca384d7",
      "kind": "CONSULTATION",
      "text": {
       "complaint": "Dry cough for three days",
@@ -1014,22 +1018,22 @@ export const EXAMPLES: Record<string, unknown> = {
        "certainty": "CONFIRMED"
       }
      ],
-     "authorId": "6b2eb16ac7bd657cc200289b",
-     "signedAt": "2026-12-25T18:09:51.110Z",
+     "authorId": "6b2fe5bec7d01a28fba2cea7",
+     "signedAt": "2026-12-26T16:05:22.809Z",
      "changeReason": "Typing mistake",
-     "createdAt": "2026-12-25T18:09:51.111Z",
+     "createdAt": "2026-12-26T16:05:22.810Z",
      "author": "Dr Arjun Iyer",
-     "firstWrittenAt": "2026-12-25T18:09:51.080Z"
+     "firstWrittenAt": "2026-12-26T16:05:22.775Z"
     }
    ],
    "prescriptions": [
     {
-     "id": "6b2eb16f3128b61aa7929dcd",
+     "id": "6b2fe5c27b18a255bca384e2",
      "number": "RX26-000001",
-     "patientId": "6b2eb16d3128b61aa7929d8a",
-     "encounterId": "6b2eb16e3128b61aa7929dc2",
-     "doctorId": "6b2eb16bc7bd657cc20028bc",
-     "signedAt": "2026-12-25T18:09:51.178Z",
+     "patientId": "6b2fe5c17b18a255bca3849f",
+     "encounterId": "6b2fe5c27b18a255bca384d7",
+     "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+     "signedAt": "2026-12-26T16:05:22.879Z",
      "status": "CANCELLED",
      "items": [
       {
@@ -1041,40 +1045,40 @@ export const EXAMPLES: Record<string, unknown> = {
        "instructions": "At most 3 a day"
       }
      ],
-     "createdAt": "2026-12-25T18:09:51.179Z",
-     "updatedAt": "2026-12-25T18:09:51.205Z"
+     "createdAt": "2026-12-26T16:05:22.880Z",
+     "updatedAt": "2026-12-26T16:05:22.904Z"
     }
    ]
   }
  ],
  "POST /emergency": {
   "number": "EM26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "patientId": "6b2fe5c37b18a255bca384ea",
   "kind": "EMERGENCY",
-  "departmentId": "6b2eb16ac7bd657cc2002875",
+  "departmentId": "6b2fe5bec7d01a28fba2ce81",
   "triage": "RED",
   "complaint": "Road accident",
-  "startedAt": "2026-12-25T18:09:51.344Z",
+  "startedAt": "2026-12-26T16:05:23.023Z",
   "status": "OPEN",
-  "id": "6b2eb16f3128b61aa7929dd7",
-  "createdAt": "2026-12-25T18:09:51.344Z",
-  "updatedAt": "2026-12-25T18:09:51.344Z"
+  "id": "6b2fe5c37b18a255bca384ec",
+  "createdAt": "2026-12-26T16:05:23.024Z",
+  "updatedAt": "2026-12-26T16:05:23.024Z"
  },
  "GET /emergency": [
   {
-   "id": "6b2eb16f3128b61aa7929dd7",
+   "id": "6b2fe5c37b18a255bca384ec",
    "number": "EM26-000001",
-   "patientId": "6b2eb16f3128b61aa7929dd5",
+   "patientId": "6b2fe5c37b18a255bca384ea",
    "kind": "EMERGENCY",
-   "departmentId": "6b2eb16ac7bd657cc2002875",
+   "departmentId": "6b2fe5bec7d01a28fba2ce81",
    "triage": "RED",
    "complaint": "Road accident",
-   "startedAt": "2026-12-25T18:09:51.344Z",
+   "startedAt": "2026-12-26T16:05:23.023Z",
    "status": "OPEN",
-   "createdAt": "2026-12-25T18:09:51.344Z",
-   "updatedAt": "2026-12-25T18:09:51.344Z",
+   "createdAt": "2026-12-26T16:05:23.024Z",
+   "updatedAt": "2026-12-26T16:05:23.024Z",
    "patient": {
-    "id": "6b2eb16f3128b61aa7929dd5",
+    "id": "6b2fe5c37b18a255bca384ea",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -1086,20 +1090,20 @@ export const EXAMPLES: Record<string, unknown> = {
  ],
  "POST /admissions": {
   "number": "IP26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb16f3128b61aa7929dda",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "admittedAt": "2026-12-25T18:09:51.461Z",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca384ef",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "admittedAt": "2026-12-26T16:05:23.119Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "id": "6b2eb16f3128b61aa7929ddb",
-  "createdAt": "2026-12-25T18:09:51.466Z",
-  "updatedAt": "2026-12-25T18:09:51.466Z",
+  "id": "6b2fe5c37b18a255bca384f0",
+  "createdAt": "2026-12-26T16:05:23.124Z",
+  "updatedAt": "2026-12-26T16:05:23.124Z",
   "patient": {
-   "id": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c37b18a255bca384ea",
    "uhid": "SDH26-000015",
    "name": "Unknown person",
    "gender": "MALE",
@@ -1110,35 +1114,35 @@ export const EXAMPLES: Record<string, unknown> = {
    {
     "bed": "ICU-1",
     "ward": "Intensive care",
-    "from": "2026-12-25T18:09:51.461Z",
+    "from": "2026-12-26T16:05:23.119Z",
     "to": null
    }
   ],
   "bed": {
    "bed": "ICU-1",
    "ward": "Intensive care",
-   "from": "2026-12-25T18:09:51.461Z",
+   "from": "2026-12-26T16:05:23.119Z",
    "to": null
   }
  },
  "GET /admissions": {
   "items": [
    {
-    "id": "6b2eb16f3128b61aa7929ddb",
+    "id": "6b2fe5c37b18a255bca384f0",
     "number": "IP26-000001",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
-    "encounterId": "6b2eb16f3128b61aa7929dda",
-    "departmentId": "6b2eb16ac7bd657cc2002871",
-    "doctorId": "6b2eb16bc7bd657cc20028bc",
-    "admittedAt": "2026-12-25T18:09:51.461Z",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "encounterId": "6b2fe5c37b18a255bca384ef",
+    "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+    "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+    "admittedAt": "2026-12-26T16:05:23.119Z",
     "reason": "Observation after an accident",
     "payer": "SELF",
     "status": "ADMITTED",
     "open": true,
-    "createdAt": "2026-12-25T18:09:51.466Z",
-    "updatedAt": "2026-12-25T18:09:51.466Z",
+    "createdAt": "2026-12-26T16:05:23.124Z",
+    "updatedAt": "2026-12-26T16:05:23.124Z",
     "patient": {
-     "id": "6b2eb16f3128b61aa7929dd5",
+     "id": "6b2fe5c37b18a255bca384ea",
      "uhid": "SDH26-000015",
      "name": "Unknown person",
      "gender": "MALE",
@@ -1149,14 +1153,14 @@ export const EXAMPLES: Record<string, unknown> = {
      {
       "bed": "ICU-1",
       "ward": "Intensive care",
-      "from": "2026-12-25T18:09:51.461Z",
+      "from": "2026-12-26T16:05:23.119Z",
       "to": null
      }
     ],
     "bed": {
      "bed": "ICU-1",
      "ward": "Intensive care",
-     "from": "2026-12-25T18:09:51.461Z",
+     "from": "2026-12-26T16:05:23.119Z",
      "to": null
     }
    }
@@ -1164,21 +1168,21 @@ export const EXAMPLES: Record<string, unknown> = {
   "total": 1
  },
  "GET /admissions/{id}": {
-  "id": "6b2eb16f3128b61aa7929ddb",
+  "id": "6b2fe5c37b18a255bca384f0",
   "number": "IP26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb16f3128b61aa7929dda",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "admittedAt": "2026-12-25T18:09:51.461Z",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca384ef",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "admittedAt": "2026-12-26T16:05:23.119Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-25T18:09:51.466Z",
-  "updatedAt": "2026-12-25T18:09:51.466Z",
+  "createdAt": "2026-12-26T16:05:23.124Z",
+  "updatedAt": "2026-12-26T16:05:23.124Z",
   "patient": {
-   "id": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c37b18a255bca384ea",
    "uhid": "SDH26-000015",
    "name": "Unknown person",
    "gender": "MALE",
@@ -1189,33 +1193,33 @@ export const EXAMPLES: Record<string, unknown> = {
    {
     "bed": "ICU-1",
     "ward": "Intensive care",
-    "from": "2026-12-25T18:09:51.461Z",
+    "from": "2026-12-26T16:05:23.119Z",
     "to": null
    }
   ],
   "bed": {
    "bed": "ICU-1",
    "ward": "Intensive care",
-   "from": "2026-12-25T18:09:51.461Z",
+   "from": "2026-12-26T16:05:23.119Z",
    "to": null
   }
  },
  "POST /admissions/{id}/move": {
-  "id": "6b2eb16f3128b61aa7929ddb",
+  "id": "6b2fe5c37b18a255bca384f0",
   "number": "IP26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb16f3128b61aa7929dda",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "admittedAt": "2026-12-25T18:09:51.461Z",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca384ef",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "admittedAt": "2026-12-26T16:05:23.119Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-25T18:09:51.466Z",
-  "updatedAt": "2026-12-25T18:09:51.466Z",
+  "createdAt": "2026-12-26T16:05:23.124Z",
+  "updatedAt": "2026-12-26T16:05:23.124Z",
   "patient": {
-   "id": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c37b18a255bca384ea",
    "uhid": "SDH26-000015",
    "name": "Unknown person",
    "gender": "MALE",
@@ -1226,53 +1230,53 @@ export const EXAMPLES: Record<string, unknown> = {
    {
     "bed": "ICU-1",
     "ward": "Intensive care",
-    "from": "2026-12-25T18:09:51.461Z",
-    "to": "2026-12-25T18:09:51.581Z"
+    "from": "2026-12-26T16:05:23.119Z",
+    "to": "2026-12-26T16:05:23.221Z"
    }
   ],
   "bed": {
    "bed": "ICU-2",
    "ward": "Intensive care",
-   "from": "2026-12-25T18:09:51.581Z",
+   "from": "2026-12-26T16:05:23.221Z",
    "to": null
   }
  },
  "POST /encounters/{id}/nursing": {
-  "recordId": "5dbb6748-84ab-4ac1-8ee9-bf3ee4e47a7c",
+  "recordId": "399946fe-314b-4d7d-8a38-948b58f0e05e",
   "version": 1,
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb16f3128b61aa7929dda",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca384ef",
   "kind": "NURSING_NOTE",
   "text": {
    "body": "Slept well"
   },
-  "authorId": "6b2eb16ac7bd657cc200289b",
-  "signedAt": "2026-12-25T18:09:51.633Z",
-  "id": "6b2eb16f3128b61aa7929de0",
+  "authorId": "6b2fe5bec7d01a28fba2cea7",
+  "signedAt": "2026-12-26T16:05:23.255Z",
+  "id": "6b2fe5c37b18a255bca384f5",
   "diagnoses": [],
-  "createdAt": "2026-12-25T18:09:51.633Z",
+  "createdAt": "2026-12-26T16:05:23.256Z",
   "author": "Dr Arjun Iyer"
  },
  "POST /admissions/{id}/discharge": {
   "balancePaise": 900000
  },
  "POST /my/appointments": {
-  "patientId": "6b2eb16d3128b61aa7929d8a",
-  "doctorId": "6b2eb16bc7bd657cc20028bc",
-  "departmentId": "6b2eb16ac7bd657cc2002871",
-  "startsAt": "2026-12-28T04:50:00.000Z",
-  "endsAt": "2026-12-28T05:10:00.000Z",
+  "patientId": "6b2fe5c17b18a255bca3849f",
+  "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+  "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+  "startsAt": "2026-12-29T04:50:00.000Z",
+  "endsAt": "2026-12-29T05:10:00.000Z",
   "kind": "NEW",
   "source": "APP",
   "reason": "Follow-up",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2eb16d98d156de58965edb",
-  "id": "6b2eb16f3128b61aa7929dec",
-  "createdAt": "2026-12-25T18:09:51.883Z",
-  "updatedAt": "2026-12-25T18:09:51.883Z",
+  "bookedBy": "6b2fe5c135383522353d6b8c",
+  "id": "6b2fe5c37b18a255bca38501",
+  "createdAt": "2026-12-26T16:05:23.448Z",
+  "updatedAt": "2026-12-26T16:05:23.448Z",
   "patient": {
-   "id": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c17b18a255bca3849f",
    "uhid": "SDH26-000013",
    "name": "Sunita Bose",
    "gender": "FEMALE",
@@ -1283,21 +1287,21 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /my/appointments": [
   {
-   "id": "6b2eb16f3128b61aa7929dec",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
-   "doctorId": "6b2eb16bc7bd657cc20028bc",
-   "departmentId": "6b2eb16ac7bd657cc2002871",
-   "startsAt": "2026-12-28T04:50:00.000Z",
-   "endsAt": "2026-12-28T05:10:00.000Z",
+   "id": "6b2fe5c37b18a255bca38501",
+   "patientId": "6b2fe5c17b18a255bca3849f",
+   "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+   "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+   "startsAt": "2026-12-29T04:50:00.000Z",
+   "endsAt": "2026-12-29T05:10:00.000Z",
    "kind": "NEW",
    "source": "APP",
    "reason": "Follow-up",
    "status": "BOOKED",
    "open": true,
-   "createdAt": "2026-12-25T18:09:51.883Z",
-   "updatedAt": "2026-12-25T18:09:51.883Z",
+   "createdAt": "2026-12-26T16:05:23.448Z",
+   "updatedAt": "2026-12-26T16:05:23.448Z",
    "patient": {
-    "id": "6b2eb16d3128b61aa7929d8a",
+    "id": "6b2fe5c17b18a255bca3849f",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -1326,17 +1330,17 @@ export const EXAMPLES: Record<string, unknown> = {
    "currentMedicines": [
     "Example inhaler, when needed"
    ],
-   "updatedAt": "2026-12-25T18:09:49.895Z"
+   "updatedAt": "2026-12-26T16:05:21.804Z"
   },
   "visits": [
    {
-    "id": "6b2eb16e3128b61aa7929dc2",
+    "id": "6b2fe5c27b18a255bca384d7",
     "number": "OP26-000001",
     "kind": "OPD",
-    "doctorId": "6b2eb16bc7bd657cc20028bc",
-    "startedAt": "2026-12-25T18:09:50.838Z",
+    "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+    "startedAt": "2026-12-26T16:05:22.602Z",
     "status": "CLOSED",
-    "endedAt": "2026-12-25T18:09:51.297Z",
+    "endedAt": "2026-12-26T16:05:22.983Z",
     "doctor": "Dr Arjun Iyer",
     "advice": "Drink enough, rest",
     "followUpOn": null
@@ -1347,7 +1351,7 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /lab/tests": [
   {
-   "id": "6b2eb16bc7bd657cc20028c1",
+   "id": "6b2fe5bfc7d01a28fba2cecd",
    "code": "FBS",
    "name": "Fasting blood sugar",
    "section": "BIOCHEMISTRY",
@@ -1370,8 +1374,8 @@ export const EXAMPLES: Record<string, unknown> = {
      ]
     }
    ],
-   "createdAt": "2026-12-25T18:09:47.396Z",
-   "updatedAt": "2026-12-25T18:09:47.396Z"
+   "createdAt": "2026-12-26T16:05:19.445Z",
+   "updatedAt": "2026-12-26T16:05:19.445Z"
   }
  ],
  "POST /lab/tests": {
@@ -1395,19 +1399,19 @@ export const EXAMPLES: Record<string, unknown> = {
     ]
    }
   ],
-  "id": "6b2eb1703128b61aa7929e07",
-  "createdAt": "2026-12-25T18:09:52.459Z",
-  "updatedAt": "2026-12-25T18:09:52.459Z"
+  "id": "6b2fe5c47b18a255bca3851c",
+  "createdAt": "2026-12-26T16:05:24.007Z",
+  "updatedAt": "2026-12-26T16:05:24.007Z"
  },
  "POST /lab/orders": {
   "number": "LB26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb1703128b61aa7929e03",
-  "orderedBy": "6b2eb16ac7bd657cc200289b",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca38518",
+  "orderedBy": "6b2fe5bec7d01a28fba2cea7",
   "priority": "URGENT",
   "tests": [
    {
-    "testId": "6b2eb16bc7bd657cc20028c0",
+    "testId": "6b2fe5bfc7d01a28fba2cecc",
     "code": "CBC",
     "name": "Complete blood count",
     "pricePaise": 35000,
@@ -1415,22 +1419,22 @@ export const EXAMPLES: Record<string, unknown> = {
    }
   ],
   "status": "ORDERED",
-  "id": "6b2eb1703128b61aa7929e0a",
-  "createdAt": "2026-12-25T18:09:52.516Z",
-  "updatedAt": "2026-12-25T18:09:52.516Z"
+  "id": "6b2fe5c47b18a255bca3851f",
+  "createdAt": "2026-12-26T16:05:24.060Z",
+  "updatedAt": "2026-12-26T16:05:24.060Z"
  },
  "GET /lab/orders": {
   "items": [
    {
-    "id": "6b2eb1703128b61aa7929e0a",
+    "id": "6b2fe5c47b18a255bca3851f",
     "number": "LB26-000001",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
-    "encounterId": "6b2eb1703128b61aa7929e03",
-    "orderedBy": "6b2eb16ac7bd657cc200289b",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "encounterId": "6b2fe5c37b18a255bca38518",
+    "orderedBy": "6b2fe5bec7d01a28fba2cea7",
     "priority": "URGENT",
     "tests": [
      {
-      "testId": "6b2eb16bc7bd657cc20028c0",
+      "testId": "6b2fe5bfc7d01a28fba2cecc",
       "code": "CBC",
       "name": "Complete blood count",
       "pricePaise": 35000,
@@ -1439,10 +1443,10 @@ export const EXAMPLES: Record<string, unknown> = {
      }
     ],
     "status": "ORDERED",
-    "createdAt": "2026-12-25T18:09:52.516Z",
-    "updatedAt": "2026-12-25T18:09:52.516Z",
+    "createdAt": "2026-12-26T16:05:24.060Z",
+    "updatedAt": "2026-12-26T16:05:24.060Z",
     "patient": {
-     "id": "6b2eb16f3128b61aa7929dd5",
+     "id": "6b2fe5c37b18a255bca384ea",
      "uhid": "SDH26-000015",
      "name": "Unknown person",
      "gender": "MALE",
@@ -1454,9 +1458,9 @@ export const EXAMPLES: Record<string, unknown> = {
   "total": 1
  },
  "PUT /lab/orders/{id}/results/{testId}": {
-  "orderId": "6b2eb1703128b61aa7929e0a",
-  "testId": "6b2eb16bc7bd657cc20028c0",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "orderId": "6b2fe5c47b18a255bca3851f",
+  "testId": "6b2fe5bfc7d01a28fba2cecc",
+  "patientId": "6b2fe5c37b18a255bca384ea",
   "version": 1,
   "values": [
    {
@@ -1468,18 +1472,18 @@ export const EXAMPLES: Record<string, unknown> = {
     "flag": "CRITICAL"
    }
   ],
-  "enteredBy": "6b2eb16bc7bd657cc20028a0",
+  "enteredBy": "6b2fe5bfc7d01a28fba2ceac",
   "critical": true,
-  "id": "6b2eb1703128b61aa7929e12",
-  "createdAt": "2026-12-25T18:09:52.667Z",
-  "updatedAt": "2026-12-25T18:09:52.667Z"
+  "id": "6b2fe5c47b18a255bca38527",
+  "createdAt": "2026-12-26T16:05:24.197Z",
+  "updatedAt": "2026-12-26T16:05:24.197Z"
  },
  "GET /lab/critical": [
   {
-   "id": "6b2eb1703128b61aa7929e12",
-   "orderId": "6b2eb1703128b61aa7929e0a",
+   "id": "6b2fe5c47b18a255bca38527",
+   "orderId": "6b2fe5c47b18a255bca3851f",
    "patient": {
-    "id": "6b2eb16f3128b61aa7929dd5",
+    "id": "6b2fe5c37b18a255bca384ea",
     "uhid": "SDH26-000015",
     "name": "Unknown person"
    },
@@ -1493,19 +1497,19 @@ export const EXAMPLES: Record<string, unknown> = {
      "flag": "CRITICAL"
     }
    ],
-   "at": "2026-12-25T18:09:52.667Z"
+   "at": "2026-12-26T16:05:24.197Z"
   }
  ],
  "GET /lab/orders/{id}": {
-  "id": "6b2eb1703128b61aa7929e0a",
+  "id": "6b2fe5c47b18a255bca3851f",
   "number": "LB26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "encounterId": "6b2eb1703128b61aa7929e03",
-  "orderedBy": "6b2eb16ac7bd657cc200289b",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "encounterId": "6b2fe5c37b18a255bca38518",
+  "orderedBy": "6b2fe5bec7d01a28fba2cea7",
   "priority": "URGENT",
   "tests": [
    {
-    "testId": "6b2eb16bc7bd657cc20028c0",
+    "testId": "6b2fe5bfc7d01a28fba2cecc",
     "code": "CBC",
     "name": "Complete blood count",
     "pricePaise": 35000,
@@ -1513,13 +1517,13 @@ export const EXAMPLES: Record<string, unknown> = {
    }
   ],
   "status": "PARTLY_RELEASED",
-  "createdAt": "2026-12-25T18:09:52.516Z",
-  "updatedAt": "2026-12-25T18:09:52.767Z",
-  "collectedAt": "2026-12-25T18:09:52.634Z",
-  "collectedBy": "6b2eb16bc7bd657cc20028a0",
+  "createdAt": "2026-12-26T16:05:24.060Z",
+  "updatedAt": "2026-12-26T16:05:24.274Z",
+  "collectedAt": "2026-12-26T16:05:24.166Z",
+  "collectedBy": "6b2fe5bfc7d01a28fba2ceac",
   "sampleBarcode": "LB26-000001",
   "patient": {
-   "id": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c37b18a255bca384ea",
    "name": "Unknown person",
    "uhid": "SDH26-000015",
    "gender": "MALE",
@@ -1527,7 +1531,7 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "definitions": [
    {
-    "id": "6b2eb16bc7bd657cc20028c0",
+    "id": "6b2fe5bfc7d01a28fba2cecc",
     "code": "CBC",
     "name": "Complete blood count",
     "section": "HAEMATOLOGY",
@@ -1551,16 +1555,16 @@ export const EXAMPLES: Record<string, unknown> = {
       ]
      }
     ],
-    "createdAt": "2026-12-25T18:09:47.396Z",
-    "updatedAt": "2026-12-25T18:09:47.396Z"
+    "createdAt": "2026-12-26T16:05:19.445Z",
+    "updatedAt": "2026-12-26T16:05:19.445Z"
    }
   ],
   "results": [
    {
-    "id": "6b2eb1703128b61aa7929e12",
-    "orderId": "6b2eb1703128b61aa7929e0a",
-    "testId": "6b2eb16bc7bd657cc20028c0",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
+    "id": "6b2fe5c47b18a255bca38527",
+    "orderId": "6b2fe5c47b18a255bca3851f",
+    "testId": "6b2fe5bfc7d01a28fba2cecc",
+    "patientId": "6b2fe5c37b18a255bca384ea",
     "version": 1,
     "values": [
      {
@@ -1572,14 +1576,14 @@ export const EXAMPLES: Record<string, unknown> = {
       "flag": "CRITICAL"
      }
     ],
-    "enteredBy": "6b2eb16bc7bd657cc20028a0",
+    "enteredBy": "6b2fe5bfc7d01a28fba2ceac",
     "critical": true,
-    "createdAt": "2026-12-25T18:09:52.667Z",
-    "updatedAt": "2026-12-25T18:09:52.770Z",
-    "acknowledgedAt": "2026-12-25T18:09:52.734Z",
-    "acknowledgedBy": "6b2eb16ac7bd657cc200289b",
-    "releasedAt": "2026-12-25T18:09:52.770Z",
-    "releasedBy": "6b2eb16ac7bd657cc200289b"
+    "createdAt": "2026-12-26T16:05:24.197Z",
+    "updatedAt": "2026-12-26T16:05:24.278Z",
+    "acknowledgedAt": "2026-12-26T16:05:24.251Z",
+    "acknowledgedBy": "6b2fe5bec7d01a28fba2cea7",
+    "releasedAt": "2026-12-26T16:05:24.278Z",
+    "releasedBy": "6b2fe5bec7d01a28fba2cea7"
    }
   ]
  },
@@ -1588,10 +1592,10 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /lab/patients/{id}/results": [
   {
-   "id": "6b2eb1703128b61aa7929e12",
-   "orderId": "6b2eb1703128b61aa7929e0a",
-   "testId": "6b2eb16bc7bd657cc20028c0",
-   "patientId": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c47b18a255bca38527",
+   "orderId": "6b2fe5c47b18a255bca3851f",
+   "testId": "6b2fe5bfc7d01a28fba2cecc",
+   "patientId": "6b2fe5c37b18a255bca384ea",
    "version": 1,
    "values": [
     {
@@ -1603,14 +1607,14 @@ export const EXAMPLES: Record<string, unknown> = {
      "flag": "CRITICAL"
     }
    ],
-   "enteredBy": "6b2eb16bc7bd657cc20028a0",
+   "enteredBy": "6b2fe5bfc7d01a28fba2ceac",
    "critical": true,
-   "createdAt": "2026-12-25T18:09:52.667Z",
-   "updatedAt": "2026-12-25T18:09:52.770Z",
-   "acknowledgedAt": "2026-12-25T18:09:52.734Z",
-   "acknowledgedBy": "6b2eb16ac7bd657cc200289b",
-   "releasedAt": "2026-12-25T18:09:52.770Z",
-   "releasedBy": "6b2eb16ac7bd657cc200289b",
+   "createdAt": "2026-12-26T16:05:24.197Z",
+   "updatedAt": "2026-12-26T16:05:24.278Z",
+   "acknowledgedAt": "2026-12-26T16:05:24.251Z",
+   "acknowledgedBy": "6b2fe5bec7d01a28fba2cea7",
+   "releasedAt": "2026-12-26T16:05:24.278Z",
+   "releasedBy": "6b2fe5bec7d01a28fba2cea7",
    "order": "LB26-000001",
    "test": "Complete blood count",
    "section": "HAEMATOLOGY"
@@ -1618,7 +1622,7 @@ export const EXAMPLES: Record<string, unknown> = {
  ],
  "GET /medicines/names": [
   {
-   "id": "6b2eb16bc7bd657cc20028d2",
+   "id": "6b2fe5bfc7d01a28fba2cede",
    "name": "Amlodipine",
    "form": "tablet",
    "strength": "5 mg",
@@ -1628,7 +1632,7 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /medicines": {
   "items": [
    {
-    "id": "6b2eb16bc7bd657cc20028c7",
+    "id": "6b2fe5bfc7d01a28fba2ced3",
     "code": "PARA500",
     "name": "Paracetamol",
     "generic": "Paracetamol",
@@ -1639,10 +1643,10 @@ export const EXAMPLES: Record<string, unknown> = {
     "unit": "tablet",
     "reorderLevel": 200,
     "active": true,
-    "createdAt": "2026-12-25T18:09:47.404Z",
-    "updatedAt": "2026-12-25T18:09:47.404Z",
+    "createdAt": "2026-12-26T16:05:19.452Z",
+    "updatedAt": "2026-12-26T16:05:19.452Z",
     "stock": 890,
-    "nextExpiry": "2027-02-22T18:30:00.000Z",
+    "nextExpiry": "2027-02-23T18:30:00.000Z",
     "mrpPaise": 210,
     "low": false,
     "expiring": true
@@ -1661,9 +1665,9 @@ export const EXAMPLES: Record<string, unknown> = {
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "id": "6b2eb1713128b61aa7929e1f",
-  "createdAt": "2026-12-25T18:09:53.030Z",
-  "updatedAt": "2026-12-25T18:09:53.030Z"
+  "id": "6b2fe5c47b18a255bca38534",
+  "createdAt": "2026-12-26T16:05:24.515Z",
+  "updatedAt": "2026-12-26T16:05:24.515Z"
  },
  "POST /vendors": {
   "name": "City Pharma Distributors",
@@ -1671,28 +1675,28 @@ export const EXAMPLES: Record<string, unknown> = {
   "mobile": "+918000000098",
   "paymentDays": 30,
   "active": true,
-  "id": "6b2eb1713128b61aa7929e22",
-  "createdAt": "2026-12-25T18:09:53.086Z",
-  "updatedAt": "2026-12-25T18:09:53.086Z"
+  "id": "6b2fe5c47b18a255bca38537",
+  "createdAt": "2026-12-26T16:05:24.561Z",
+  "updatedAt": "2026-12-26T16:05:24.561Z"
  },
  "GET /vendors": [
   {
-   "id": "6b2eb1713128b61aa7929e22",
+   "id": "6b2fe5c47b18a255bca38537",
    "name": "City Pharma Distributors",
    "contact": "Mr Example",
    "mobile": "+918000000098",
    "paymentDays": 30,
    "active": true,
-   "createdAt": "2026-12-25T18:09:53.086Z",
-   "updatedAt": "2026-12-25T18:09:53.086Z"
+   "createdAt": "2026-12-26T16:05:24.561Z",
+   "updatedAt": "2026-12-26T16:05:24.561Z"
   }
  ],
  "POST /purchase-orders": {
   "number": "PO26-000001",
-  "vendorId": "6b2eb1713128b61aa7929e22",
+  "vendorId": "6b2fe5c47b18a255bca38537",
   "items": [
    {
-    "medicineId": "6b2eb1713128b61aa7929e1f",
+    "medicineId": "6b2fe5c47b18a255bca38534",
     "quantity": 500,
     "received": 0,
     "costPaise": 90,
@@ -1700,22 +1704,22 @@ export const EXAMPLES: Record<string, unknown> = {
    }
   ],
   "status": "DRAFT",
-  "expectedOn": "2026-12-29T18:30:00.000Z",
-  "createdBy": "6b2eb16bc7bd657cc200289f",
+  "expectedOn": "2026-12-30T18:30:00.000Z",
+  "createdBy": "6b2fe5bfc7d01a28fba2ceab",
   "totalPaise": 45000,
-  "id": "6b2eb1713128b61aa7929e25",
-  "createdAt": "2026-12-25T18:09:53.164Z",
-  "updatedAt": "2026-12-25T18:09:53.164Z"
+  "id": "6b2fe5c47b18a255bca3853a",
+  "createdAt": "2026-12-26T16:05:24.631Z",
+  "updatedAt": "2026-12-26T16:05:24.631Z"
  },
  "GET /purchase-orders": {
   "items": [
    {
-    "id": "6b2eb1713128b61aa7929e25",
+    "id": "6b2fe5c47b18a255bca3853a",
     "number": "PO26-000001",
-    "vendorId": "6b2eb1713128b61aa7929e22",
+    "vendorId": "6b2fe5c47b18a255bca38537",
     "items": [
      {
-      "medicineId": "6b2eb1713128b61aa7929e1f",
+      "medicineId": "6b2fe5c47b18a255bca38534",
       "quantity": 500,
       "received": 200,
       "costPaise": 90,
@@ -1724,19 +1728,19 @@ export const EXAMPLES: Record<string, unknown> = {
      }
     ],
     "status": "PARTLY_RECEIVED",
-    "expectedOn": "2026-12-29T18:30:00.000Z",
-    "createdBy": "6b2eb16bc7bd657cc200289f",
+    "expectedOn": "2026-12-30T18:30:00.000Z",
+    "createdBy": "6b2fe5bfc7d01a28fba2ceab",
     "totalPaise": 45000,
-    "createdAt": "2026-12-25T18:09:53.164Z",
-    "updatedAt": "2026-12-25T18:09:53.227Z",
-    "approvedBy": "6b2eb16bc7bd657cc20028a2",
+    "createdAt": "2026-12-26T16:05:24.631Z",
+    "updatedAt": "2026-12-26T16:05:24.686Z",
+    "approvedBy": "6b2fe5bfc7d01a28fba2ceae",
     "vendor": "City Pharma Distributors"
    }
   ],
   "total": 1
  },
  "GET /medicines/{id}": {
-  "id": "6b2eb1713128b61aa7929e1f",
+  "id": "6b2fe5c47b18a255bca38534",
   "code": "CETI10",
   "name": "Cetirizine",
   "generic": "Cetirizine",
@@ -1747,35 +1751,35 @@ export const EXAMPLES: Record<string, unknown> = {
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "createdAt": "2026-12-25T18:09:53.030Z",
-  "updatedAt": "2026-12-25T18:09:53.058Z",
+  "createdAt": "2026-12-26T16:05:24.515Z",
+  "updatedAt": "2026-12-26T16:05:24.538Z",
   "rack": "B4",
   "batches": [
    {
-    "id": "6b2eb1713128b61aa7929e28",
-    "medicineId": "6b2eb1713128b61aa7929e1f",
+    "id": "6b2fe5c47b18a255bca3853d",
+    "medicineId": "6b2fe5c47b18a255bca38534",
     "batch": "CT-55",
-    "expiresOn": "2028-05-07T18:30:00.000Z",
+    "expiresOn": "2028-05-08T18:30:00.000Z",
     "quantity": 200,
     "costPaise": 90,
     "mrpPaise": 180,
-    "vendorId": "6b2eb1713128b61aa7929e22",
-    "purchaseOrderId": "6b2eb1713128b61aa7929e25",
-    "createdAt": "2026-12-25T18:09:53.222Z",
-    "updatedAt": "2026-12-25T18:09:53.224Z"
+    "vendorId": "6b2fe5c47b18a255bca38537",
+    "purchaseOrderId": "6b2fe5c47b18a255bca3853a",
+    "createdAt": "2026-12-26T16:05:24.680Z",
+    "updatedAt": "2026-12-26T16:05:24.684Z"
    }
   ],
   "movements": [
    {
-    "id": "6b2eb1713128b61aa7929e29",
-    "medicineId": "6b2eb1713128b61aa7929e1f",
-    "batchId": "6b2eb1713128b61aa7929e28",
+    "id": "6b2fe5c47b18a255bca3853e",
+    "medicineId": "6b2fe5c47b18a255bca38534",
+    "batchId": "6b2fe5c47b18a255bca3853d",
     "kind": "PURCHASE",
     "change": 200,
     "balance": 200,
-    "referenceId": "6b2eb1713128b61aa7929e25",
-    "userId": "6b2eb16bc7bd657cc200289f",
-    "createdAt": "2026-12-25T18:09:53.226Z",
+    "referenceId": "6b2fe5c47b18a255bca3853a",
+    "userId": "6b2fe5bfc7d01a28fba2ceab",
+    "createdAt": "2026-12-26T16:05:24.685Z",
     "batch": "CT-55",
     "user": "Rahul Shetty"
    }
@@ -1784,12 +1788,12 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /pharmacy/queue": {
   "items": [
    {
-    "id": "6b2eb1713128b61aa7929e30",
+    "id": "6b2fe5c47b18a255bca38545",
     "number": "RX26-000002",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
-    "encounterId": "6b2eb1703128b61aa7929e03",
-    "doctorId": "6b2eb16bc7bd657cc20028bc",
-    "signedAt": "2026-12-25T18:09:53.402Z",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "encounterId": "6b2fe5c37b18a255bca38518",
+    "doctorId": "6b2fe5bfc7d01a28fba2cec8",
+    "signedAt": "2026-12-26T16:05:24.847Z",
     "status": "ACTIVE",
     "items": [
      {
@@ -1801,10 +1805,10 @@ export const EXAMPLES: Record<string, unknown> = {
       "dispensed": 0
      }
     ],
-    "createdAt": "2026-12-25T18:09:53.403Z",
-    "updatedAt": "2026-12-25T18:09:53.403Z",
+    "createdAt": "2026-12-26T16:05:24.848Z",
+    "updatedAt": "2026-12-26T16:05:24.848Z",
     "patient": {
-     "id": "6b2eb16f3128b61aa7929dd5",
+     "id": "6b2fe5c37b18a255bca384ea",
      "uhid": "SDH26-000015",
      "name": "Unknown person",
      "gender": "MALE",
@@ -1819,7 +1823,7 @@ export const EXAMPLES: Record<string, unknown> = {
    {
     "medicine": "Paracetamol 500 mg tablet",
     "batch": "PT-088",
-    "expiresOn": "2027-02-22T18:30:00.000Z",
+    "expiresOn": "2027-02-23T18:30:00.000Z",
     "quantity": 6,
     "totalPaise": 1260
    }
@@ -1828,7 +1832,7 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /billing/services": [
   {
-   "id": "6b2eb16ac7bd657cc2002894",
+   "id": "6b2fe5bec7d01a28fba2cea0",
    "code": "CONS-CARD",
    "name": "Consultation, cardiology",
    "kind": "CONSULTATION",
@@ -1841,7 +1845,7 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /billing/patients/{id}": {
   "patient": {
-   "id": "6b2eb16f3128b61aa7929dd5",
+   "id": "6b2fe5c37b18a255bca384ea",
    "uhid": "SDH26-000015",
    "name": "Unknown person"
   },
@@ -1851,8 +1855,8 @@ export const EXAMPLES: Record<string, unknown> = {
   "balancePaise": 1156260,
   "items": [
    {
-    "id": "6b2eb16f3128b61aa7929de6",
-    "description": "Intensive care, bed ICU-2, 25 Dec 2026",
+    "id": "6b2fe5c37b18a255bca384fb",
+    "description": "Intensive care, bed ICU-2, 26 Dec 2026",
     "kind": "BED",
     "quantity": 1,
     "unitPaise": 900000,
@@ -1861,14 +1865,14 @@ export const EXAMPLES: Record<string, unknown> = {
     "taxablePaise": 900000,
     "taxPaise": 0,
     "totalPaise": 900000,
-    "referenceId": "f1c1c99d3db4307635780106",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
-    "encounterId": "6b2eb16f3128b61aa7929dda",
-    "admissionId": "6b2eb16f3128b61aa7929ddb",
-    "addedBy": "6b2eb16bc7bd657cc200289d",
-    "serviceDay": "2026-12-25",
-    "createdAt": "2026-12-25T18:09:51.754Z",
-    "updatedAt": "2026-12-25T18:09:51.754Z"
+    "referenceId": "e76a5ee327e884d6803618e4",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "encounterId": "6b2fe5c37b18a255bca384ef",
+    "admissionId": "6b2fe5c37b18a255bca384f0",
+    "addedBy": "6b2fe5bfc7d01a28fba2cea9",
+    "serviceDay": "2026-12-26",
+    "createdAt": "2026-12-26T16:05:23.341Z",
+    "updatedAt": "2026-12-26T16:05:23.341Z"
    }
   ],
   "invoices": [],
@@ -1877,29 +1881,29 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "POST /payments": {
   "receiptNumber": "RC26-000001",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "patientId": "6b2fe5c37b18a255bca384ea",
   "purpose": "DEPOSIT",
   "method": "UPI",
   "amountPaise": 50000,
   "status": "PAID",
   "idempotencyKey": "desk-1-000001",
   "reference": "UPI 4401",
-  "receivedBy": "6b2eb16bc7bd657cc20028a1",
-  "paidAt": "2026-12-25T18:09:53.623Z",
+  "receivedBy": "6b2fe5bfc7d01a28fba2cead",
+  "paidAt": "2026-12-26T16:05:25.055Z",
   "refundedPaise": 0,
-  "id": "6b2eb1713128b61aa7929e39",
-  "createdAt": "2026-12-25T18:09:53.623Z",
-  "updatedAt": "2026-12-25T18:09:53.623Z"
+  "id": "6b2fe5c57b18a255bca3854e",
+  "createdAt": "2026-12-26T16:05:25.056Z",
+  "updatedAt": "2026-12-26T16:05:25.056Z"
  },
  "POST /invoices": {
-  "id": "6b2eb1713128b61aa7929e3b",
+  "id": "6b2fe5c57b18a255bca38550",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "admissionId": "6b2eb16f3128b61aa7929ddb",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "admissionId": "6b2fe5c37b18a255bca384f0",
   "status": "PARTLY_PAID",
-  "issuedAt": "2026-12-25T18:09:53.674Z",
-  "issuedBy": "6b2eb16bc7bd657cc20028a1",
+  "issuedAt": "2026-12-26T16:05:25.102Z",
+  "issuedBy": "6b2fe5bfc7d01a28fba2cead",
   "billedTo": {
    "name": "Unknown person",
    "uhid": "SDH26-000015",
@@ -1907,7 +1911,7 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "lines": [
    {
-    "description": "Intensive care, bed ICU-2, 25 Dec 2026",
+    "description": "Intensive care, bed ICU-2, 26 Dec 2026",
     "kind": "BED",
     "quantity": 1,
     "unitPaise": 900000,
@@ -1916,7 +1920,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "taxablePaise": 895000,
     "taxPaise": 0,
     "totalPaise": 895000,
-    "referenceId": "f1c1c99d3db4307635780106"
+    "referenceId": "e76a5ee327e884d6803618e4"
    }
   ],
   "taxablePaise": 1071200,
@@ -1928,21 +1932,21 @@ export const EXAMPLES: Record<string, unknown> = {
   "paidPaise": 0,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-25T18:09:53.676Z",
-  "updatedAt": "2026-12-25T18:09:53.689Z",
+  "createdAt": "2026-12-26T16:05:25.105Z",
+  "updatedAt": "2026-12-26T16:05:25.118Z",
   "duePaise": 1021300
  },
  "GET /invoices": {
   "items": [
    {
-    "id": "6b2eb1713128b61aa7929e3b",
+    "id": "6b2fe5c57b18a255bca38550",
     "number": "INV26-000001",
     "kind": "INVOICE",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
-    "admissionId": "6b2eb16f3128b61aa7929ddb",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "admissionId": "6b2fe5c37b18a255bca384f0",
     "status": "PAID",
-    "issuedAt": "2026-12-25T18:09:53.674Z",
-    "issuedBy": "6b2eb16bc7bd657cc20028a1",
+    "issuedAt": "2026-12-26T16:05:25.102Z",
+    "issuedBy": "6b2fe5bfc7d01a28fba2cead",
     "billedTo": {
      "name": "Unknown person",
      "uhid": "SDH26-000015",
@@ -1957,22 +1961,22 @@ export const EXAMPLES: Record<string, unknown> = {
     "paidPaise": 1021300,
     "depositPaise": 50000,
     "refundedPaise": 0,
-    "createdAt": "2026-12-25T18:09:53.676Z",
-    "updatedAt": "2026-12-25T18:09:53.724Z",
+    "createdAt": "2026-12-26T16:05:25.105Z",
+    "updatedAt": "2026-12-26T16:05:25.153Z",
     "duePaise": 0
    }
   ],
   "total": 1
  },
  "GET /invoices/{id}": {
-  "id": "6b2eb1713128b61aa7929e3b",
+  "id": "6b2fe5c57b18a255bca38550",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
-  "admissionId": "6b2eb16f3128b61aa7929ddb",
+  "patientId": "6b2fe5c37b18a255bca384ea",
+  "admissionId": "6b2fe5c37b18a255bca384f0",
   "status": "PAID",
-  "issuedAt": "2026-12-25T18:09:53.674Z",
-  "issuedBy": "6b2eb16bc7bd657cc20028a1",
+  "issuedAt": "2026-12-26T16:05:25.102Z",
+  "issuedBy": "6b2fe5bfc7d01a28fba2cead",
   "billedTo": {
    "name": "Unknown person",
    "uhid": "SDH26-000015",
@@ -1980,7 +1984,7 @@ export const EXAMPLES: Record<string, unknown> = {
   },
   "lines": [
    {
-    "description": "Intensive care, bed ICU-2, 25 Dec 2026",
+    "description": "Intensive care, bed ICU-2, 26 Dec 2026",
     "kind": "BED",
     "quantity": 1,
     "unitPaise": 900000,
@@ -1989,7 +1993,7 @@ export const EXAMPLES: Record<string, unknown> = {
     "taxablePaise": 895000,
     "taxPaise": 0,
     "totalPaise": 895000,
-    "referenceId": "f1c1c99d3db4307635780106"
+    "referenceId": "e76a5ee327e884d6803618e4"
    }
   ],
   "taxablePaise": 1071200,
@@ -2001,40 +2005,40 @@ export const EXAMPLES: Record<string, unknown> = {
   "paidPaise": 1021300,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-25T18:09:53.676Z",
-  "updatedAt": "2026-12-25T18:09:53.724Z",
+  "createdAt": "2026-12-26T16:05:25.105Z",
+  "updatedAt": "2026-12-26T16:05:25.153Z",
   "duePaise": 0
  },
  "GET /invoices/{id}/pdf": {
   "file": "invoice.pdf"
  },
  "POST /refunds": {
-  "paymentId": "6b2eb1713128b61aa7929e3d",
-  "invoiceId": "6b2eb1713128b61aa7929e3b",
-  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "paymentId": "6b2fe5c57b18a255bca38552",
+  "invoiceId": "6b2fe5c57b18a255bca38550",
+  "patientId": "6b2fe5c37b18a255bca384ea",
   "amountPaise": 1000,
   "reason": "Charged too much",
   "status": "REQUESTED",
-  "requestedBy": "6b2eb16bc7bd657cc20028a1",
-  "id": "6b2eb1713128b61aa7929e3f",
-  "createdAt": "2026-12-25T18:09:53.872Z",
-  "updatedAt": "2026-12-25T18:09:53.872Z"
+  "requestedBy": "6b2fe5bfc7d01a28fba2cead",
+  "id": "6b2fe5c57b18a255bca38554",
+  "createdAt": "2026-12-26T16:05:25.290Z",
+  "updatedAt": "2026-12-26T16:05:25.290Z"
  },
  "GET /refunds": {
   "items": [
    {
-    "id": "6b2eb1713128b61aa7929e3f",
-    "paymentId": "6b2eb1713128b61aa7929e3d",
-    "invoiceId": "6b2eb1713128b61aa7929e3b",
-    "patientId": "6b2eb16f3128b61aa7929dd5",
+    "id": "6b2fe5c57b18a255bca38554",
+    "paymentId": "6b2fe5c57b18a255bca38552",
+    "invoiceId": "6b2fe5c57b18a255bca38550",
+    "patientId": "6b2fe5c37b18a255bca384ea",
     "amountPaise": 1000,
     "reason": "Charged too much",
     "status": "REQUESTED",
-    "requestedBy": "6b2eb16bc7bd657cc20028a1",
-    "createdAt": "2026-12-25T18:09:53.872Z",
-    "updatedAt": "2026-12-25T18:09:53.872Z",
+    "requestedBy": "6b2fe5bfc7d01a28fba2cead",
+    "createdAt": "2026-12-26T16:05:25.290Z",
+    "updatedAt": "2026-12-26T16:05:25.290Z",
     "patient": {
-     "id": "6b2eb16f3128b61aa7929dd5",
+     "id": "6b2fe5c37b18a255bca384ea",
      "uhid": "SDH26-000015",
      "name": "Unknown person"
     },
@@ -2050,14 +2054,21 @@ export const EXAMPLES: Record<string, unknown> = {
   "gateways": [
    "MOCK"
   ],
+  "ways": [
+   {
+    "code": "MOCK",
+    "name": "Test payment, no money",
+    "test": true
+   }
+  ],
   "invoices": [
    {
-    "id": "6b2eb1723128b61aa7929e45",
+    "id": "6b2fe5c57b18a255bca3855a",
     "number": "INV26-000002",
     "kind": "INVOICE",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "status": "ISSUED",
-    "issuedAt": "2026-12-25T18:09:54.007Z",
+    "issuedAt": "2026-12-26T16:05:25.419Z",
     "billedTo": {
      "name": "Sunita Bose",
      "uhid": "SDH26-000013",
@@ -2074,7 +2085,7 @@ export const EXAMPLES: Record<string, unknown> = {
       "taxablePaise": 80000,
       "taxPaise": 0,
       "totalPaise": 80000,
-      "referenceId": "6b2eb16e3128b61aa7929dc1"
+      "referenceId": "6b2fe5c27b18a255bca384d6"
      }
     ],
     "taxablePaise": 160000,
@@ -2086,8 +2097,8 @@ export const EXAMPLES: Record<string, unknown> = {
     "paidPaise": 0,
     "depositPaise": 0,
     "refundedPaise": 0,
-    "createdAt": "2026-12-25T18:09:54.009Z",
-    "updatedAt": "2026-12-25T18:09:54.009Z",
+    "createdAt": "2026-12-26T16:05:25.421Z",
+    "updatedAt": "2026-12-26T16:05:25.421Z",
     "duePaise": 160000
    }
   ],
@@ -2097,7 +2108,7 @@ export const EXAMPLES: Record<string, unknown> = {
   "file": "invoice.pdf"
  },
  "POST /my/billing/payments": {
-  "id": "6b2eb1723128b61aa7929e47",
+  "id": "6b2fe5c57b18a255bca3855c",
   "gateway": "MOCK",
   "amountPaise": 160000,
   "checkout": {
@@ -2110,16 +2121,16 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /my/results/{patientId}": [
   {
-   "id": "6b2eb1723128b61aa7929e55",
-   "orderId": "6b2eb1723128b61aa7929e52",
-   "testId": "6b2eb16bc7bd657cc20028c4",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c57b18a255bca3856a",
+   "orderId": "6b2fe5c57b18a255bca38567",
+   "testId": "6b2fe5bfc7d01a28fba2ced0",
+   "patientId": "6b2fe5c17b18a255bca3849f",
    "version": 1,
    "values": [],
    "impression": "Heart and lungs normal",
-   "createdAt": "2026-12-25T18:09:54.292Z",
-   "updatedAt": "2026-12-25T18:09:54.332Z",
-   "releasedAt": "2026-12-25T18:09:54.332Z",
+   "createdAt": "2026-12-26T16:05:25.691Z",
+   "updatedAt": "2026-12-26T16:05:25.721Z",
+   "releasedAt": "2026-12-26T16:05:25.721Z",
    "order": "LB26-000003",
    "test": "X-ray, chest",
    "section": "RADIOLOGY"
@@ -2130,7 +2141,7 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "POST /claims": {
   "number": "CL26-000001",
-  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "patientId": "6b2fe5c17b18a255bca3849f",
   "insurer": "Example Insurance",
   "policyNumber": "POL-778",
   "kind": "CASHLESS",
@@ -2138,21 +2149,21 @@ export const EXAMPLES: Record<string, unknown> = {
   "history": [
    {
     "status": "DRAFT",
-    "userId": "6b2eb16bc7bd657cc20028a1",
-    "at": "2026-12-25T18:09:54.497Z"
+    "userId": "6b2fe5bfc7d01a28fba2cead",
+    "at": "2026-12-26T16:05:25.876Z"
    }
   ],
   "documentIds": [],
-  "id": "6b2eb1723128b61aa7929e60",
-  "createdAt": "2026-12-25T18:09:54.498Z",
-  "updatedAt": "2026-12-25T18:09:54.498Z"
+  "id": "6b2fe5c57b18a255bca38575",
+  "createdAt": "2026-12-26T16:05:25.877Z",
+  "updatedAt": "2026-12-26T16:05:25.877Z"
  },
  "GET /claims": {
   "items": [
    {
-    "id": "6b2eb1723128b61aa7929e60",
+    "id": "6b2fe5c57b18a255bca38575",
     "number": "CL26-000001",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "insurer": "Example Insurance",
     "policyNumber": "POL-778",
     "kind": "CASHLESS",
@@ -2160,17 +2171,17 @@ export const EXAMPLES: Record<string, unknown> = {
     "history": [
      {
       "status": "DRAFT",
-      "userId": "6b2eb16bc7bd657cc20028a1",
-      "at": "2026-12-25T18:09:54.497Z"
+      "userId": "6b2fe5bfc7d01a28fba2cead",
+      "at": "2026-12-26T16:05:25.876Z"
      }
     ],
     "documentIds": [],
-    "createdAt": "2026-12-25T18:09:54.498Z",
-    "updatedAt": "2026-12-25T18:09:54.528Z",
+    "createdAt": "2026-12-26T16:05:25.877Z",
+    "updatedAt": "2026-12-26T16:05:25.904Z",
     "claimedPaise": 30000,
-    "invoiceId": "6b2eb1723128b61aa7929e5e",
+    "invoiceId": "6b2fe5c57b18a255bca38573",
     "patient": {
-     "id": "6b2eb16d3128b61aa7929d8a",
+     "id": "6b2fe5c17b18a255bca3849f",
      "uhid": "SDH26-000013",
      "name": "Sunita Bose"
     },
@@ -2184,18 +2195,18 @@ export const EXAMPLES: Record<string, unknown> = {
   "total": 1
  },
  "POST /operations": {
-  "patientId": "6b2eb16f3128b61aa7929dd5",
+  "patientId": "6b2fe5c37b18a255bca384ea",
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
-  "surgeonId": "6b2eb16bc7bd657cc20028bc",
-  "startsAt": "2026-12-25T19:00:00.000Z",
-  "endsAt": "2026-12-25T20:00:00.000Z",
+  "surgeonId": "6b2fe5bfc7d01a28fba2cec8",
+  "startsAt": "2026-12-26T17:00:00.000Z",
+  "endsAt": "2026-12-26T18:00:00.000Z",
   "status": "PLANNED",
-  "id": "6b2eb1723128b61aa7929e64",
+  "id": "6b2fe5c57b18a255bca38579",
   "team": [],
   "checklist": [],
-  "createdAt": "2026-12-25T18:09:54.620Z",
-  "updatedAt": "2026-12-25T18:09:54.620Z"
+  "createdAt": "2026-12-26T16:05:25.982Z",
+  "updatedAt": "2026-12-26T16:05:25.982Z"
  },
  "GET /operations": {
   "checklist": [
@@ -2204,7 +2215,30 @@ export const EXAMPLES: Record<string, unknown> = {
    "Allergies checked",
    "Site marked"
   ],
-  "items": []
+  "items": [
+   {
+    "id": "6b2fe5c57b18a255bca38579",
+    "patientId": "6b2fe5c37b18a255bca384ea",
+    "theatre": "OT 1",
+    "procedure": "Repair of a small wound",
+    "surgeonId": "6b2fe5bfc7d01a28fba2cec8",
+    "startsAt": "2026-12-26T17:00:00.000Z",
+    "endsAt": "2026-12-26T18:00:00.000Z",
+    "status": "PLANNED",
+    "team": [],
+    "checklist": [],
+    "createdAt": "2026-12-26T16:05:25.982Z",
+    "updatedAt": "2026-12-26T16:05:25.982Z",
+    "patient": {
+     "id": "6b2fe5c37b18a255bca384ea",
+     "uhid": "SDH26-000015",
+     "name": "Unknown person",
+     "gender": "MALE",
+     "dateOfBirth": "1991-01-01T00:00:00.000Z"
+    },
+    "surgeon": "Dr Arjun Iyer"
+   }
+  ]
  },
  "POST /ambulances": {
   "plate": "KA05MH2020",
@@ -2215,12 +2249,12 @@ export const EXAMPLES: Record<string, unknown> = {
   "baseFarePaise": 90000,
   "freeKm": 10,
   "perKmPaise": 2500,
-  "insuranceUntil": "2027-07-13",
+  "insuranceUntil": "2027-07-14",
   "outOfService": false,
   "active": true,
-  "id": "6b2eb1723128b61aa7929e68",
-  "createdAt": "2026-12-25T18:09:54.741Z",
-  "updatedAt": "2026-12-25T18:09:54.741Z"
+  "id": "6b2fe5c67b18a255bca3857d",
+  "createdAt": "2026-12-26T16:05:26.083Z",
+  "updatedAt": "2026-12-26T16:05:26.083Z"
  },
  "POST /ambulance-trips": {
   "number": "AM26-000001",
@@ -2235,14 +2269,14 @@ export const EXAMPLES: Record<string, unknown> = {
   "status": "REQUESTED",
   "open": true,
   "busy": false,
-  "takenBy": "6b2eb16bc7bd657cc200289d",
-  "id": "6b2eb1723128b61aa7929e6b",
-  "createdAt": "2026-12-25T18:09:54.796Z",
-  "updatedAt": "2026-12-25T18:09:54.796Z"
+  "takenBy": "6b2fe5bfc7d01a28fba2cea9",
+  "id": "6b2fe5c67b18a255bca38580",
+  "createdAt": "2026-12-26T16:05:26.130Z",
+  "updatedAt": "2026-12-26T16:05:26.130Z"
  },
  "GET /ambulances": [
   {
-   "id": "6b2eb16bc7bd657cc20028f4",
+   "id": "6b2fe5bfc7d01a28fba2cf00",
    "plate": "KA01AA0001",
    "name": "Ambulance 1",
    "kind": "ADVANCED",
@@ -2252,19 +2286,19 @@ export const EXAMPLES: Record<string, unknown> = {
    "baseFarePaise": 150000,
    "freeKm": 10,
    "perKmPaise": 4000,
-   "insuranceUntil": "2027-07-13",
-   "fitnessUntil": "2027-10-21",
-   "pollutionUntil": "2027-01-14",
+   "insuranceUntil": "2027-07-14",
+   "fitnessUntil": "2027-10-22",
+   "pollutionUntil": "2027-01-15",
    "outOfService": false,
    "active": true,
-   "createdAt": "2026-12-25T18:09:47.488Z",
-   "updatedAt": "2026-12-25T18:09:47.488Z",
+   "createdAt": "2026-12-26T16:05:19.524Z",
+   "updatedAt": "2026-12-26T16:05:19.524Z",
    "state": "FREE",
    "trip": null,
    "papers": [
     {
      "paper": "pollution",
-     "until": "2027-01-14",
+     "until": "2027-01-15",
      "over": false
     }
    ]
@@ -2277,7 +2311,7 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /ambulance-trips": {
   "items": [
    {
-    "id": "6b2eb1723128b61aa7929e6b",
+    "id": "6b2fe5c67b18a255bca38580",
     "number": "AM26-000001",
     "kind": "PICKUP",
     "urgent": true,
@@ -2290,27 +2324,27 @@ export const EXAMPLES: Record<string, unknown> = {
     "status": "COMPLETED",
     "open": false,
     "busy": false,
-    "takenBy": "6b2eb16bc7bd657cc200289d",
-    "createdAt": "2026-12-25T18:09:54.796Z",
-    "updatedAt": "2026-12-25T18:09:54.978Z",
-    "ambulanceId": "6b2eb1723128b61aa7929e68",
-    "assignedAt": "2026-12-25T18:09:54.825Z",
+    "takenBy": "6b2fe5bfc7d01a28fba2cea9",
+    "createdAt": "2026-12-26T16:05:26.130Z",
+    "updatedAt": "2026-12-26T16:05:26.264Z",
+    "ambulanceId": "6b2fe5c67b18a255bca3857d",
+    "assignedAt": "2026-12-26T16:05:26.151Z",
     "attendant": "Mary Thomas",
     "driver": "Ganesh Rao",
     "driverMobile": "+919812300011",
-    "leftAt": "2026-12-25T18:09:54.879Z",
-    "onBoardAt": "2026-12-25T18:09:54.909Z",
-    "endedAt": "2026-12-25T18:09:54.942Z",
+    "leftAt": "2026-12-26T16:05:26.194Z",
+    "onBoardAt": "2026-12-26T16:05:26.216Z",
+    "endedAt": "2026-12-26T16:05:26.239Z",
     "farePaise": 101250,
     "km": 14.5,
-    "patientId": "6b2eb16f3128b61aa7929dd5",
+    "patientId": "6b2fe5c37b18a255bca384ea",
     "ambulance": {
-     "id": "6b2eb1723128b61aa7929e68",
+     "id": "6b2fe5c67b18a255bca3857d",
      "plate": "KA05MH2020",
      "name": "Ambulance 3"
     },
     "patient": {
-     "id": "6b2eb16f3128b61aa7929dd5",
+     "id": "6b2fe5c37b18a255bca384ea",
      "uhid": "SDH26-000015",
      "name": "Unknown person",
      "gender": "MALE",
@@ -2323,16 +2357,16 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /employees": [
   {
-   "id": "6b2eb16bc7bd657cc20028de",
-   "userId": "6b2eb16ac7bd657cc200289b",
+   "id": "6b2fe5bfc7d01a28fba2ceea",
+   "userId": "6b2fe5bec7d01a28fba2cea7",
    "employeeNumber": "EMP26-000001",
    "name": "Dr Arjun Iyer",
    "designation": "Consultant",
-   "departmentId": "6b2eb16ac7bd657cc2002871",
+   "departmentId": "6b2fe5bec7d01a28fba2ce7d",
    "joinedOn": "2024-03-31T18:30:00.000Z",
    "kind": "PERMANENT",
-   "createdAt": "2026-12-25T18:09:47.449Z",
-   "updatedAt": "2026-12-25T18:09:47.449Z"
+   "createdAt": "2026-12-26T16:05:19.491Z",
+   "updatedAt": "2026-12-26T16:05:19.491Z"
   }
  ],
  "POST /employees": {
@@ -2341,15 +2375,15 @@ export const EXAMPLES: Record<string, unknown> = {
   "designation": "Electrician",
   "joinedOn": "2026-03-31T18:30:00.000Z",
   "kind": "CONTRACT",
-  "id": "6b2eb1733128b61aa7929e73",
-  "createdAt": "2026-12-25T18:09:55.066Z",
-  "updatedAt": "2026-12-25T18:09:55.066Z"
+  "id": "6b2fe5c67b18a255bca38588",
+  "createdAt": "2026-12-26T16:05:26.334Z",
+  "updatedAt": "2026-12-26T16:05:26.334Z"
  },
  "GET /attendance": [
   {
-   "employeeId": "6b2eb1733128b61aa7929e73",
+   "employeeId": "6b2fe5c67b18a255bca38588",
    "days": {
-    "2026-12-25": "PRESENT"
+    "2026-12-26": "PRESENT"
    },
    "totals": {
     "PRESENT": 1
@@ -2357,43 +2391,43 @@ export const EXAMPLES: Record<string, unknown> = {
   }
  ],
  "POST /me/leaves": {
-  "employeeId": "6b2eb16bc7bd657cc20028de",
+  "employeeId": "6b2fe5bfc7d01a28fba2ceea",
   "kind": "CASUAL",
-  "from": "2027-01-13T18:30:00.000Z",
-  "to": "2027-01-14T18:30:00.000Z",
+  "from": "2027-01-14T18:30:00.000Z",
+  "to": "2027-01-15T18:30:00.000Z",
   "reason": "Family",
   "status": "REQUESTED",
-  "id": "6b2eb1733128b61aa7929e77",
-  "createdAt": "2026-12-25T18:09:55.189Z",
-  "updatedAt": "2026-12-25T18:09:55.189Z"
+  "id": "6b2fe5c67b18a255bca3858c",
+  "createdAt": "2026-12-26T16:05:26.442Z",
+  "updatedAt": "2026-12-26T16:05:26.442Z"
  },
  "GET /me/leaves": [
   {
-   "id": "6b2eb1733128b61aa7929e77",
-   "employeeId": "6b2eb16bc7bd657cc20028de",
+   "id": "6b2fe5c67b18a255bca3858c",
+   "employeeId": "6b2fe5bfc7d01a28fba2ceea",
    "kind": "CASUAL",
-   "from": "2027-01-13T18:30:00.000Z",
-   "to": "2027-01-14T18:30:00.000Z",
+   "from": "2027-01-14T18:30:00.000Z",
+   "to": "2027-01-15T18:30:00.000Z",
    "reason": "Family",
    "status": "REQUESTED",
-   "createdAt": "2026-12-25T18:09:55.189Z",
-   "updatedAt": "2026-12-25T18:09:55.189Z"
+   "createdAt": "2026-12-26T16:05:26.442Z",
+   "updatedAt": "2026-12-26T16:05:26.442Z"
   }
  ],
  "GET /leaves": {
   "items": [
    {
-    "id": "6b2eb1733128b61aa7929e77",
-    "employeeId": "6b2eb16bc7bd657cc20028de",
+    "id": "6b2fe5c67b18a255bca3858c",
+    "employeeId": "6b2fe5bfc7d01a28fba2ceea",
     "kind": "CASUAL",
-    "from": "2027-01-13T18:30:00.000Z",
-    "to": "2027-01-14T18:30:00.000Z",
+    "from": "2027-01-14T18:30:00.000Z",
+    "to": "2027-01-15T18:30:00.000Z",
     "reason": "Family",
     "status": "REQUESTED",
-    "createdAt": "2026-12-25T18:09:55.189Z",
-    "updatedAt": "2026-12-25T18:09:55.189Z",
+    "createdAt": "2026-12-26T16:05:26.442Z",
+    "updatedAt": "2026-12-26T16:05:26.442Z",
     "employee": {
-     "id": "6b2eb16bc7bd657cc20028de",
+     "id": "6b2fe5bfc7d01a28fba2ceea",
      "employeeNumber": "EMP26-000001",
      "name": "Dr Arjun Iyer",
      "designation": "Consultant"
@@ -2406,13 +2440,13 @@ export const EXAMPLES: Record<string, unknown> = {
   "category": "Electricity",
   "description": "Bill of the last month",
   "amountPaise": 8450000,
-  "paidOn": "2026-12-24T18:30:00.000Z",
+  "paidOn": "2026-12-25T18:30:00.000Z",
   "method": "BANK",
   "status": "PENDING",
-  "enteredBy": "6b2eb16bc7bd657cc20028a2",
-  "id": "6b2eb1733128b61aa7929e79",
-  "createdAt": "2026-12-25T18:09:55.295Z",
-  "updatedAt": "2026-12-25T18:09:55.295Z"
+  "enteredBy": "6b2fe5bfc7d01a28fba2ceae",
+  "id": "6b2fe5c67b18a255bca3858e",
+  "createdAt": "2026-12-26T16:05:26.533Z",
+  "updatedAt": "2026-12-26T16:05:26.533Z"
  },
  "GET /places/states": [
   "Andaman and Nicobar Islands",
@@ -2435,23 +2469,23 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /expenses": {
   "items": [
    {
-    "id": "6b2eb1733128b61aa7929e79",
+    "id": "6b2fe5c67b18a255bca3858e",
     "category": "Electricity",
     "description": "Bill of the last month",
     "amountPaise": 8450000,
-    "paidOn": "2026-12-24T18:30:00.000Z",
+    "paidOn": "2026-12-25T18:30:00.000Z",
     "method": "BANK",
     "status": "PENDING",
-    "enteredBy": "6b2eb16bc7bd657cc20028a2",
-    "createdAt": "2026-12-25T18:09:55.295Z",
-    "updatedAt": "2026-12-25T18:09:55.295Z"
+    "enteredBy": "6b2fe5bfc7d01a28fba2ceae",
+    "createdAt": "2026-12-26T16:05:26.533Z",
+    "updatedAt": "2026-12-26T16:05:26.533Z"
    }
   ],
   "total": 1
  },
  "GET /finance": {
-  "from": "2026-11-26",
-  "to": "2026-12-25",
+  "from": "2026-11-27",
+  "to": "2026-12-26",
   "beforePaise": 0,
   "incomePaise": 1231300,
   "refundPaise": 1000,
@@ -2462,7 +2496,7 @@ export const EXAMPLES: Record<string, unknown> = {
   "refundsToDecide": 0,
   "days": [
    {
-    "name": "2026-12-25",
+    "name": "2026-12-26",
     "paise": 1231300,
     "count": 3
    }
@@ -2522,32 +2556,33 @@ export const EXAMPLES: Record<string, unknown> = {
   "newFeedback": 0,
   "ambulancePapers": 1,
   "ambulanceWaiting": 0,
+  "backupLate": 0,
   "appointmentsToday": 3
  },
  "GET /reports/csv": {
   "file": "payments.csv"
  },
  "POST /my/feedback": {
-  "patientId": "6b2eb16d3128b61aa7929d8a",
+  "patientId": "6b2fe5c17b18a255bca3849f",
   "rating": 5,
   "comment": "Very kind staff",
   "status": "NEW",
-  "id": "6b2eb1733128b61aa7929e7d",
-  "createdAt": "2026-12-25T18:09:55.591Z",
-  "updatedAt": "2026-12-25T18:09:55.591Z"
+  "id": "6b2fe5c67b18a255bca38592",
+  "createdAt": "2026-12-26T16:05:26.802Z",
+  "updatedAt": "2026-12-26T16:05:26.802Z"
  },
  "GET /feedback": {
   "items": [
    {
-    "id": "6b2eb1733128b61aa7929e7d",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "id": "6b2fe5c67b18a255bca38592",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "rating": 5,
     "comment": "Very kind staff",
     "status": "NEW",
-    "createdAt": "2026-12-25T18:09:55.591Z",
-    "updatedAt": "2026-12-25T18:09:55.591Z",
+    "createdAt": "2026-12-26T16:05:26.802Z",
+    "updatedAt": "2026-12-26T16:05:26.802Z",
     "patient": {
-     "id": "6b2eb16d3128b61aa7929d8a",
+     "id": "6b2fe5c17b18a255bca3849f",
      "uhid": "SDH26-000013",
      "name": "Sunita Bose",
      "mobile": "+919812345678"
@@ -2559,13 +2594,13 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /my/feedback": [
   {
-   "id": "6b2eb1733128b61aa7929e7d",
-   "patientId": "6b2eb16d3128b61aa7929d8a",
+   "id": "6b2fe5c67b18a255bca38592",
+   "patientId": "6b2fe5c17b18a255bca3849f",
    "rating": 5,
    "comment": "Very kind staff",
    "status": "CLOSED",
-   "createdAt": "2026-12-25T18:09:55.591Z",
-   "updatedAt": "2026-12-25T18:09:55.632Z",
+   "createdAt": "2026-12-26T16:05:26.802Z",
+   "updatedAt": "2026-12-26T16:05:26.852Z",
    "reply": "Thank you very much"
   }
  ],
@@ -2577,48 +2612,48 @@ export const EXAMPLES: Record<string, unknown> = {
   "body": "Please come without breakfast.\n\n- Blood sugar\n- Kidney function",
   "pricePaise": 120000,
   "order": 0,
-  "publishedAt": "2026-12-25T18:09:55.691Z",
-  "id": "6b2eb1733128b61aa7929e7f",
-  "createdAt": "2026-12-25T18:09:55.692Z",
-  "updatedAt": "2026-12-25T18:09:55.692Z"
+  "publishedAt": "2026-12-26T16:05:26.928Z",
+  "id": "6b2fe5c67b18a255bca38594",
+  "createdAt": "2026-12-26T16:05:26.928Z",
+  "updatedAt": "2026-12-26T16:05:26.928Z"
  },
  "GET /website/pages": [
   {
-   "id": "6b2eb16bc7bd657cc20028f3",
+   "id": "6b2fe5bfc7d01a28fba2ceff",
    "kind": "CAREER",
    "slug": "staff-nurse-intensive-care",
    "title": "Staff nurse, intensive care",
    "summary": "Full time, in shifts.",
    "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
    "order": 15,
-   "publishedAt": "2026-12-25T18:09:47.476Z",
-   "createdAt": "2026-12-25T18:09:47.478Z",
-   "updatedAt": "2026-12-25T18:09:47.478Z"
+   "publishedAt": "2026-12-26T16:05:19.514Z",
+   "createdAt": "2026-12-26T16:05:19.515Z",
+   "updatedAt": "2026-12-26T16:05:19.515Z"
   }
  ],
  "GET /website": [
   {
-   "id": "6b2eb16bc7bd657cc20028f3",
+   "id": "6b2fe5bfc7d01a28fba2ceff",
    "kind": "CAREER",
    "slug": "staff-nurse-intensive-care",
    "title": "Staff nurse, intensive care",
    "summary": "Full time, in shifts.",
    "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
-   "publishedAt": "2026-12-25T18:09:47.476Z",
-   "updatedAt": "2026-12-25T18:09:47.478Z"
+   "publishedAt": "2026-12-26T16:05:19.514Z",
+   "updatedAt": "2026-12-26T16:05:19.515Z"
   }
  ],
  "GET /duties": [
   {
-   "id": "6b2eb17398d156de58965edd",
-   "day": "2026-12-26",
-   "employeeId": "6b2eb1733128b61aa7929e73",
+   "id": "6b2fe5c735383522353d6b8e",
+   "day": "2026-12-27",
+   "employeeId": "6b2fe5c67b18a255bca38588",
    "shift": "NIGHT"
   }
  ],
  "GET /me/duty": [
   {
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "shift": null,
    "leave": false,
    "holiday": null,
@@ -2640,7 +2675,7 @@ export const EXAMPLES: Record<string, unknown> = {
   {
    "purpose": "HEALTH_MESSAGES",
    "given": true,
-   "at": "2026-12-25T18:09:49.863Z",
+   "at": "2026-12-26T16:05:21.778Z",
    "noticeVersion": "1"
   }
  ],
@@ -2648,7 +2683,7 @@ export const EXAMPLES: Record<string, unknown> = {
   {
    "purpose": "HEALTH_MESSAGES",
    "given": true,
-   "at": "2026-12-25T18:09:55.958Z",
+   "at": "2026-12-26T16:05:27.163Z",
    "noticeVersion": "1"
   }
  ],
@@ -2656,12 +2691,13 @@ export const EXAMPLES: Record<string, unknown> = {
   {
    "name": "Dr Arjun Iyer",
    "role": "DOCTOR",
+   "roleName": "Doctor",
    "emergency": false,
-   "at": "2026-12-25T18:09:51.301Z"
+   "at": "2026-12-26T16:05:22.986Z"
   }
  ],
  "GET /departments/{id}": {
-  "id": "6b2eb16e3128b61aa7929da4",
+  "id": "6b2fe5c27b18a255bca384b9",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -2669,8 +2705,8 @@ export const EXAMPLES: Record<string, unknown> = {
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-25T18:09:50.254Z",
-  "updatedAt": "2026-12-25T18:09:50.292Z",
+  "createdAt": "2026-12-26T16:05:22.126Z",
+  "updatedAt": "2026-12-26T16:05:22.157Z",
   "extension": "204",
   "head": null,
   "staff": [],
@@ -2685,22 +2721,22 @@ export const EXAMPLES: Record<string, unknown> = {
   "gender": "ANY",
   "dailyRatePaise": 150000,
   "active": true,
-  "id": "6b2eb1743128b61aa7929e89",
-  "createdAt": "2026-12-25T18:09:56.095Z",
-  "updatedAt": "2026-12-25T18:09:56.095Z",
+  "id": "6b2fe5c77b18a255bca3859e",
+  "createdAt": "2026-12-26T16:05:27.281Z",
+  "updatedAt": "2026-12-26T16:05:27.281Z",
   "beds": []
  },
  "POST /wards/{id}/beds": [
   {
-   "id": "6b2eb1743128b61aa7929e8b",
+   "id": "6b2fe5c77b18a255bca385a0",
    "number": "901",
    "status": "AVAILABLE"
   }
  ],
  "GET /wards": [
   {
-   "id": "6b2eb16ac7bd657cc2002889",
-   "departmentId": "6b2eb16ac7bd657cc2002875",
+   "id": "6b2fe5bec7d01a28fba2ce95",
+   "departmentId": "6b2fe5bec7d01a28fba2ce81",
    "code": "ICU",
    "name": "Intensive care",
    "kind": "ICU",
@@ -2708,11 +2744,11 @@ export const EXAMPLES: Record<string, unknown> = {
    "gender": "ANY",
    "dailyRatePaise": 900000,
    "active": true,
-   "createdAt": "2026-12-25T18:09:46.837Z",
-   "updatedAt": "2026-12-25T18:09:46.837Z",
+   "createdAt": "2026-12-26T16:05:18.868Z",
+   "updatedAt": "2026-12-26T16:05:18.868Z",
    "beds": [
     {
-     "id": "6b2eb16ac7bd657cc200288a",
+     "id": "6b2fe5bec7d01a28fba2ce96",
      "number": "ICU-1",
      "status": "CLEANING"
     }
@@ -2726,24 +2762,24 @@ export const EXAMPLES: Record<string, unknown> = {
   "pricePaise": 30000,
   "gstBps": 0,
   "active": true,
-  "id": "6b2eb1743128b61aa7929e92",
-  "createdAt": "2026-12-25T18:09:56.249Z",
-  "updatedAt": "2026-12-25T18:09:56.249Z"
+  "id": "6b2fe5c77b18a255bca385a7",
+  "createdAt": "2026-12-26T16:05:27.421Z",
+  "updatedAt": "2026-12-26T16:05:27.421Z"
  },
  "GET /services": {
   "items": [
    {
-    "id": "6b2eb16ac7bd657cc2002896",
+    "id": "6b2fe5bec7d01a28fba2cea2",
     "code": "ECG",
     "name": "ECG",
-    "departmentId": "6b2eb16ac7bd657cc2002871",
+    "departmentId": "6b2fe5bec7d01a28fba2ce7d",
     "kind": "PROCEDURE",
     "pricePaise": 30000,
     "gstBps": 0,
     "note": "Example price",
     "active": true,
-    "createdAt": "2026-12-25T18:09:46.845Z",
-    "updatedAt": "2026-12-25T18:09:46.845Z"
+    "createdAt": "2026-12-26T16:05:18.878Z",
+    "updatedAt": "2026-12-26T16:05:18.878Z"
    }
   ],
   "total": 2
@@ -2751,17 +2787,17 @@ export const EXAMPLES: Record<string, unknown> = {
  "POST /holidays": {
   "day": "2027-08-15",
   "name": "Independence Day",
-  "id": "6b2eb1743128b61aa7929e95",
-  "createdAt": "2026-12-25T18:09:56.320Z",
-  "updatedAt": "2026-12-25T18:09:56.320Z"
+  "id": "6b2fe5c77b18a255bca385aa",
+  "createdAt": "2026-12-26T16:05:27.489Z",
+  "updatedAt": "2026-12-26T16:05:27.489Z"
  },
  "GET /holidays": [
   {
-   "id": "6b2eb1743128b61aa7929e95",
+   "id": "6b2fe5c77b18a255bca385aa",
    "day": "2027-08-15",
    "name": "Independence Day",
-   "createdAt": "2026-12-25T18:09:56.320Z",
-   "updatedAt": "2026-12-25T18:09:56.320Z"
+   "createdAt": "2026-12-26T16:05:27.489Z",
+   "updatedAt": "2026-12-26T16:05:27.489Z"
   }
  ],
  "GET /messages/templates": [
@@ -2815,7 +2851,7 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /messages": {
   "items": [
    {
-    "id": "6b2eb1723128b61aa7929e59",
+    "id": "6b2fe5c57b18a255bca3856e",
     "event": "LAB_REPORT_READY",
     "channel": "SMS",
     "to": "+9198...5678",
@@ -2823,9 +2859,9 @@ export const EXAMPLES: Record<string, unknown> = {
     "body": "Dear Sunita Bose, a report from Sanjeevani Demo Hospital is ready. You can read it in the patient app or collect it from the laboratory.",
     "status": "SENT",
     "attempts": 1,
-    "sendAfter": "2026-12-25T18:09:54.340Z",
-    "createdAt": "2026-12-25T18:09:54.342Z",
-    "sentAt": "2026-12-25T18:09:54.843Z"
+    "sendAfter": "2026-12-26T16:05:25.728Z",
+    "createdAt": "2026-12-26T16:05:25.730Z",
+    "sentAt": "2026-12-26T16:05:26.823Z"
    }
   ],
   "total": 15
@@ -2848,11 +2884,11 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /notifications": {
   "items": [
    {
-    "id": "6b2eb1743128b61aa7929e9a",
+    "id": "6b2fe5c77b18a255bca385af",
     "event": "ANNOUNCEMENT",
     "title": "Fire drill",
     "body": "Fire drill today at 4 pm.",
-    "createdAt": "2026-12-25T18:09:56.575Z",
+    "createdAt": "2026-12-26T16:05:27.739Z",
     "read": false
    }
   ],
@@ -2861,14 +2897,14 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /dashboard": {
   "from": "2026-11-30T18:30:00.000Z",
-  "to": "2026-12-25T18:09:56.652Z",
+  "to": "2026-12-26T16:05:27.808Z",
   "before": {
    "patients": 0,
    "opd": 0
   },
   "hours": [
    {
-    "hour": 23,
+    "hour": 21,
     "appointments": 3,
     "done": 1
    }
@@ -2930,29 +2966,30 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /server-logs": {
   "on": true,
   "days": [
+   "2026-12-26",
    "2026-12-25"
   ],
   "items": [
    {
     "id": "0",
-    "time": "2026-12-25T18:09:56.705Z",
+    "time": "2026-12-26T16:05:27.868Z",
     "level": "info",
     "area": "Request",
-    "message": "GET /api/v1/dashboard 200 59 ms",
-    "requestId": "6a191b29-90d3-4007-bb15-c4460aae371f",
-    "userId": "6b2eb16ac7bd657cc200286f",
+    "message": "GET /api/v1/dashboard 200 65 ms",
+    "requestId": "9250f773-cc57-4e7f-8634-94acf5e3a021",
+    "userId": "6b2fe5bec7d01a28fba2ce7b",
     "role": "SUPER_ADMIN",
     "method": "GET",
     "path": "/api/v1/dashboard",
     "status": 200,
-    "ms": 59,
+    "ms": 65,
     "ip": "127.0.0.1",
     "query": {
      "from": "2026-12-01T00:00:00+05:30"
     },
     "response": {
      "from": "2026-11-30T18:30:00.000Z",
-     "to": "2026-12-25T18:09:56.652Z",
+     "to": "2026-12-26T16:05:27.808Z",
      "before": {
       "patients": "[number]",
       "opd": "[number]"
@@ -3020,10 +3057,10 @@ export const EXAMPLES: Record<string, unknown> = {
     }
    }
   ],
-  "total": 8978
+  "total": 17163
  },
  "POST /staff": {
-  "id": "6b2eb1743128b61aa7929e9f",
+  "id": "6b2fe5c87b18a255bca385b4",
   "name": "Ritu Das",
   "email": "ritu@example.com",
   "role": "NURSE",
@@ -3032,13 +3069,13 @@ export const EXAMPLES: Record<string, unknown> = {
  "GET /staff": {
   "items": [
    {
-    "id": "6b2eb16bc7bd657cc200289e",
+    "id": "6b2fe5bfc7d01a28fba2ceaa",
     "role": "NURSE",
     "status": "ACTIVE",
     "name": "Mary Thomas",
     "email": "nurse@test.local",
-    "departmentId": "6b2eb16ac7bd657cc2002871",
-    "createdAt": "2026-12-25T18:09:47.042Z",
+    "departmentId": "6b2fe5bec7d01a28fba2ce7d",
+    "createdAt": "2026-12-26T16:05:19.100Z",
     "mfaOn": false
    }
   ],
@@ -3048,8 +3085,10 @@ export const EXAMPLES: Record<string, unknown> = {
   "roles": [
    {
     "id": "SUPER_ADMIN",
-    "createdAt": "2026-12-25T18:09:46.727Z",
+    "createdAt": "2026-12-26T16:05:18.763Z",
     "name": "Super admin",
+    "needsMfa": false,
+    "off": [],
     "permissions": [
      "patients.read",
      "patients.write",
@@ -3057,33 +3096,993 @@ export const EXAMPLES: Record<string, unknown> = {
      "clinical.read"
     ],
     "system": true,
-    "updatedAt": "2026-12-25T18:09:48.631Z"
+    "updatedAt": "2026-12-26T16:05:20.637Z",
+    "worksAs": "OTHER",
+    "people": 1
    }
   ],
   "permissions": [
    {
     "id": "patients.read",
-    "createdAt": "2026-12-25T18:09:46.648Z",
+    "createdAt": "2026-12-26T16:05:18.684Z",
     "description": "Find patients and see their personal details",
     "module": "Patients",
-    "updatedAt": "2026-12-25T18:09:48.519Z"
+    "updatedAt": "2026-12-26T16:05:20.500Z",
+    "operations": [
+     "view"
+    ],
+    "onlySuperAdmin": false
    }
   ]
+ },
+ "POST /roles": {
+  "id": "HEAD_NURSE",
+  "name": "Head nurse",
+  "description": "Leads a ward",
+  "worksAs": "NURSE",
+  "needsMfa": false,
+  "permissions": [
+   "patients.read",
+   "clinical.read",
+   "appointments.read",
+   "admissions.read"
+  ],
+  "off": [],
+  "system": false,
+  "createdAt": "2026-12-26T16:05:28.268Z",
+  "updatedAt": "2026-12-26T16:05:28.268Z"
+ },
+ "GET /me/roles": [
+  {
+   "id": "SUPER_ADMIN",
+   "name": "Super admin",
+   "worksAs": "OTHER"
+  }
+ ],
+ "GET /me/attendance": {
+  "employee": true,
+  "selfService": true,
+  "here": true,
+  "checkedIn": false,
+  "since": null,
+  "shift": "GENERAL",
+  "begins": "2026-12-26T03:30:00.000Z",
+  "ends": "2026-12-26T12:30:00.000Z",
+  "month": "2026-12",
+  "days": {
+   "2026-12-01": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-02": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-03": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-04": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-05": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-06": {
+    "status": "WEEK_OFF",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-07": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-08": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-09": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-10": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-11": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-12": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-13": {
+    "status": "WEEK_OFF",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-14": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-15": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-16": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-17": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-18": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-19": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-20": {
+    "status": "WEEK_OFF",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-21": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-22": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-23": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-24": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-25": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-26": {
+    "status": "OPEN",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   },
+   "2026-12-27": {
+    "status": "WEEK_OFF",
+    "shift": null,
+    "inAt": null,
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 0,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   }
+  },
+  "totals": {
+   "present": 0,
+   "halfDays": 0,
+   "absent": 0,
+   "leave": 0,
+   "unpaidLeave": 0,
+   "holidays": 0,
+   "weekOff": 3,
+   "open": 23,
+   "late": 0,
+   "lateMinutes": 0,
+   "workedMinutes": 0,
+   "payDays": 3
+  },
+  "requests": []
+ },
+ "POST /me/attendance/in": {
+  "day": "2026-12-26",
+  "shift": "GENERAL",
+  "checkedIn": true,
+  "at": "2026-12-26T16:05:28.428Z",
+  "lateMinutes": 755,
+  "workedMinutes": 0
+ },
+ "POST /me/attendance/corrections": {
+  "employeeId": "6b2fe5bfc7d01a28fba2ceea",
+  "day": "2026-12-25",
+  "inAt": "2026-12-25T03:30:00.000Z",
+  "outAt": "2026-12-25T12:30:00.000Z",
+  "reason": "Forgot to check in",
+  "status": "REQUESTED",
+  "id": "6b2fe5c87b18a255bca385c4",
+  "createdAt": "2026-12-26T16:05:28.458Z",
+  "updatedAt": "2026-12-26T16:05:28.458Z"
+ },
+ "GET /attendance/corrections": [
+  {
+   "id": "6b2fe5c87b18a255bca385c4",
+   "employeeId": "6b2fe5bfc7d01a28fba2ceea",
+   "day": "2026-12-25",
+   "inAt": "2026-12-25T03:30:00.000Z",
+   "outAt": "2026-12-25T12:30:00.000Z",
+   "reason": "Forgot to check in",
+   "status": "REQUESTED",
+   "createdAt": "2026-12-26T16:05:28.458Z",
+   "updatedAt": "2026-12-26T16:05:28.458Z",
+   "employee": {
+    "id": "6b2fe5bfc7d01a28fba2ceea",
+    "userId": "6b2fe5bec7d01a28fba2cea7",
+    "employeeNumber": "EMP26-000001",
+    "name": "Dr Arjun Iyer",
+    "designation": "Consultant"
+   },
+   "now": null
+  }
+ ],
+ "POST /attendance/punch": {
+  "day": "2026-12-26",
+  "shift": "GENERAL",
+  "checkedIn": true,
+  "at": "2026-12-26T16:05:28.579Z",
+  "lateMinutes": 755,
+  "workedMinutes": 0
+ },
+ "GET /attendance/day": {
+  "day": "2026-12-26",
+  "counts": {
+   "all": 7,
+   "hereNow": 2,
+   "came": 2,
+   "late": 2,
+   "leave": 0,
+   "missing": 5,
+   "requests": 0
+  },
+  "items": [
+   {
+    "employeeId": "6b2fe5bfc7d01a28fba2ceea",
+    "number": "EMP26-000001",
+    "name": "Dr Arjun Iyer",
+    "designation": "Consultant",
+    "department": "Cardiology",
+    "hereNow": true,
+    "status": "PRESENT",
+    "shift": "GENERAL",
+    "inAt": "2026-12-26T16:05:28.428Z",
+    "outAt": null,
+    "workedMinutes": 0,
+    "lateMinutes": 755,
+    "earlyMinutes": 0,
+    "forgot": false,
+    "byHand": false,
+    "note": null,
+    "holiday": null
+   }
+  ]
+ },
+ "GET /attendance/register": {
+  "month": "2026-12",
+  "items": [
+   {
+    "employeeId": "6b2fe5bfc7d01a28fba2ceea",
+    "number": "EMP26-000001",
+    "name": "Dr Arjun Iyer",
+    "designation": "Consultant",
+    "days": {
+     "2026-12-01": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-02": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-03": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-04": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-05": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-06": {
+      "status": "WEEK_OFF",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-07": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-08": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-09": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-10": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-11": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-12": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-13": {
+      "status": "WEEK_OFF",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-14": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-15": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-16": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-17": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-18": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-19": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-20": {
+      "status": "WEEK_OFF",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-21": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-22": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-23": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-24": {
+      "status": "OPEN",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-25": {
+      "status": "PRESENT",
+      "shift": "GENERAL",
+      "inAt": "2026-12-25T03:30:00.000Z",
+      "outAt": "2026-12-25T12:30:00.000Z",
+      "workedMinutes": 540,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": "Forgot to check in",
+      "holiday": null
+     },
+     "2026-12-26": {
+      "status": "PRESENT",
+      "shift": "GENERAL",
+      "inAt": "2026-12-26T16:05:28.428Z",
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 755,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     },
+     "2026-12-27": {
+      "status": "WEEK_OFF",
+      "shift": null,
+      "inAt": null,
+      "outAt": null,
+      "workedMinutes": 0,
+      "lateMinutes": 0,
+      "earlyMinutes": 0,
+      "forgot": false,
+      "byHand": false,
+      "note": null,
+      "holiday": null
+     }
+    },
+    "totals": {
+     "present": 2,
+     "halfDays": 0,
+     "absent": 0,
+     "leave": 0,
+     "unpaidLeave": 0,
+     "holidays": 0,
+     "weekOff": 3,
+     "open": 21,
+     "late": 1,
+     "lateMinutes": 755,
+     "workedMinutes": 540,
+     "payDays": 5
+    }
+   }
+  ]
+ },
+ "GET /attendance/csv": {
+  "file": "attendance.csv"
+ },
+ "GET /attendance/settings": {
+  "autoAbsent": false,
+  "graceMinutes": 10,
+  "halfDayMinutes": 240,
+  "networks": [],
+  "selfService": true,
+  "shifts": {
+   "MORNING": {
+    "from": 420,
+    "to": 840
+   },
+   "EVENING": {
+    "from": 840,
+    "to": 1260
+   },
+   "NIGHT": {
+    "from": 1260,
+    "to": 420
+   },
+   "GENERAL": {
+    "from": 540,
+    "to": 1080
+   }
+  },
+  "weeklyOff": [
+   0
+  ],
+  "yourAddress": "127.0.0.1"
+ },
+ "GET /payment-gateways": [
+  {
+   "code": "RAZORPAY",
+   "enabled": false,
+   "name": "UPI, card or net banking",
+   "order": 0,
+   "source": null,
+   "keyId": null,
+   "live": false,
+   "hasWebhookSecret": false,
+   "webhook": "http://localhost:4000/api/v1/webhooks/razorpay",
+   "checkedAt": null,
+   "checkError": null,
+   "last30Days": {
+    "paid": 0,
+    "paidPaise": 0,
+    "started": 0
+   }
+  }
+ ],
+ "POST /payment-gateways/{code}/check": {
+  "ok": false,
+  "error": "No keys are entered yet"
+ },
+ "POST /backups": {
+  "id": "6b2fe5c87b18a255bca385cc"
+ },
+ "GET /backups": {
+  "settings": {
+   "catchUp": false,
+   "enabled": true,
+   "fromHour": 2,
+   "keepDays": 14,
+   "toHour": 4
+  },
+  "folder": "/home/claude/hms/.data/backups-docs",
+  "copyFolder": null,
+  "late": false,
+  "running": null,
+  "items": [
+   {
+    "name": "hms-20261226-213531-manual.hmsbackup",
+    "bytes": 993888,
+    "at": "2026-12-26T16:05:31.000Z",
+    "kind": "MANUAL",
+    "records": 15861,
+    "by": "Hospital owner",
+    "warning": null
+   }
+  ],
+  "history": []
+ },
+ "POST /backups/{name}/check": {
+  "at": "2026-12-26T16:05:31.353Z",
+  "records": 15861,
+  "patients": 16
+ },
+ "GET /backups/{name}/file": {
+  "file": "backup.hmsbackup"
  },
  "GET /audit-logs": {
   "items": [
    {
-    "id": "6b2eb1733128b61aa7929e86",
-    "actorId": "6b2eb16d98d156de58965edb",
+    "id": "6b2fe5c77b18a255bca3859b",
+    "actorId": "6b2fe5c135383522353d6b8c",
     "actorRole": "PATIENT",
     "action": "patient.consent",
-    "patientId": "6b2eb16d3128b61aa7929d8a",
+    "patientId": "6b2fe5c17b18a255bca3849f",
     "data": {
      "purpose": "HEALTH_MESSAGES",
      "given": true
     },
     "ip": "127.0.0.1",
-    "createdAt": "2026-12-25T18:09:55.961Z",
+    "createdAt": "2026-12-26T16:05:27.164Z",
     "actor": "+919812345678",
     "uhid": "SDH26-000013"
    }
@@ -3092,14 +4091,25 @@ export const EXAMPLES: Record<string, unknown> = {
  },
  "GET /me/sessions": [
   {
-   "id": "6b2eb16d3128b61aa7929d7f",
+   "id": "6b2fe5c17b18a255bca38494",
    "device": "curl/8.5.0",
    "ip": "127.0.0.1",
-   "lastUsedAt": "2026-12-25T18:09:49.495Z",
-   "createdAt": "2026-12-25T18:09:49.269Z",
+   "lastUsedAt": "2026-12-26T16:05:21.498Z",
+   "createdAt": "2026-12-26T16:05:21.292Z",
    "current": true
   }
- ]
+ ],
+ "POST /me/attendance/out": {
+  "day": "2026-12-26",
+  "shift": "GENERAL",
+  "checkedIn": false,
+  "at": "2026-12-26T16:06:29.480Z",
+  "lateMinutes": 755,
+  "workedMinutes": 1
+ },
+ "POST /backups/{name}/restore": {
+  "id": "6b2fe6057b18a255bca385d7"
+ }
 };
 /** Bodies that work, for "Try it out". */
 export const BODIES: Record<string, unknown> = {
@@ -3237,8 +4247,8 @@ export const BODIES: Record<string, unknown> = {
   "consultationFeePaise": 65000
  },
  "POST /doctors/{id}/leaves": {
-  "from": "2027-01-04",
-  "to": "2027-01-06",
+  "from": "2027-01-05",
+  "to": "2027-01-07",
   "reason": "Conference"
  },
  "POST /appointments": {
@@ -3302,7 +4312,7 @@ export const BODIES: Record<string, unknown> = {
   ]
  },
  "POST /encounters/{id}/finish": {
-  "followUpOn": "2027-01-08"
+  "followUpOn": "2027-01-09"
  },
  "POST /emergency": {
   "triage": "RED",
@@ -3426,14 +4436,14 @@ export const BODIES: Record<string, unknown> = {
     "costPaise": 90
    }
   ],
-  "expectedOn": "2026-12-30"
+  "expectedOn": "2026-12-31"
  },
  "POST /purchase-orders/{id}/receive": {
   "items": [
    {
     "medicineId": "$NEW_MEDICINE",
     "batch": "CT-55",
-    "expiresOn": "2028-05-08",
+    "expiresOn": "2028-05-09",
     "quantity": 200,
     "costPaise": 90,
     "mrpPaise": 180
@@ -3512,7 +4522,7 @@ export const BODIES: Record<string, unknown> = {
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
   "surgeonId": "$DOCTOR_PROFILE",
-  "startsAt": "2026-12-25T19:00:00.000Z",
+  "startsAt": "2026-12-26T17:00:00.000Z",
   "minutes": 60
  },
  "POST /operations/{id}/check": {
@@ -3530,11 +4540,11 @@ export const BODIES: Record<string, unknown> = {
   "baseFarePaise": 90000,
   "freeKm": 10,
   "perKmPaise": 2500,
-  "insuranceUntil": "2027-07-13"
+  "insuranceUntil": "2027-07-14"
  },
  "PATCH /ambulances/{id}": {
   "equipment": "Oxygen, stretcher",
-  "fitnessUntil": "2027-03-25"
+  "fitnessUntil": "2027-03-26"
  },
  "POST /ambulance-trips": {
   "kind": "PICKUP",
@@ -3569,7 +4579,7 @@ export const BODIES: Record<string, unknown> = {
   "kind": "CONTRACT"
  },
  "PUT /attendance": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "marks": [
    {
     "employeeId": "$EMPLOYEE",
@@ -3580,8 +4590,8 @@ export const BODIES: Record<string, unknown> = {
  },
  "POST /me/leaves": {
   "kind": "CASUAL",
-  "from": "2027-01-14",
-  "to": "2027-01-15",
+  "from": "2027-01-15",
+  "to": "2027-01-16",
   "reason": "Family"
  },
  "POST /leaves/{id}/decide": {
@@ -3591,7 +4601,7 @@ export const BODIES: Record<string, unknown> = {
   "category": "Electricity",
   "description": "Bill of the last month",
   "amountPaise": 8450000,
-  "paidOn": "2026-12-25",
+  "paidOn": "2026-12-26",
   "method": "BANK"
  },
  "POST /expenses/{id}/decide": {
@@ -3621,7 +4631,7 @@ export const BODIES: Record<string, unknown> = {
   "duties": [
    {
     "employeeId": "$EMPLOYEE",
-    "day": "2026-12-26",
+    "day": "2026-12-27",
     "shift": "NIGHT"
    }
   ]
@@ -3726,10 +4736,83 @@ export const BODIES: Record<string, unknown> = {
    "patients.read",
    "lab.read",
    "lab.write"
-  ]
+  ],
+  "off": []
+ },
+ "POST /roles": {
+  "name": "Head nurse",
+  "description": "Leads a ward",
+  "copyFrom": "NURSE"
+ },
+ "PATCH /roles/{code}": {
+  "name": "Ward sister",
+  "needsMfa": false
+ },
+ "POST /me/attendance/corrections": {
+  "day": "2026-12-25",
+  "in": "09:00",
+  "out": "18:00",
+  "reason": "Forgot to check in"
+ },
+ "POST /attendance/corrections/{id}/decide": {
+  "status": "APPROVED"
+ },
+ "PUT /attendance/entry": {
+  "employeeId": "$EMPLOYEE",
+  "day": "2026-12-25",
+  "shift": "NIGHT",
+  "in": "21:00",
+  "out": "07:00",
+  "note": "From the paper list"
+ },
+ "POST /attendance/punch": {
+  "employeeId": "$EMPLOYEE",
+  "direction": "IN"
+ },
+ "PUT /attendance/settings": {
+  "selfService": true,
+  "graceMinutes": 10,
+  "halfDayMinutes": 240,
+  "autoAbsent": false,
+  "weeklyOff": [
+   "0"
+  ],
+  "networks": [],
+  "shifts": {
+   "MORNING": {
+    "from": 420,
+    "to": 840
+   },
+   "EVENING": {
+    "from": 840,
+    "to": 1260
+   },
+   "NIGHT": {
+    "from": 1260,
+    "to": 420
+   },
+   "GENERAL": {
+    "from": 540,
+    "to": 1080
+   }
+  }
+ },
+ "PUT /payment-gateways/{code}": {
+  "enabled": true,
+  "name": "Test payment, no money"
+ },
+ "PUT /backups/settings": {
+  "enabled": true,
+  "fromHour": 2,
+  "toHour": 4,
+  "keepDays": 14,
+  "catchUp": false
  },
  "POST /me/password": {
   "current": "test-staff-password",
   "next": "my new long password"
+ },
+ "POST /backups/{name}/restore": {
+  "password": "test-owner-password"
  }
 };

@@ -17,7 +17,7 @@ export const Num = (o: Opt & { min: number; max: number }) =>
 export const Bool = (o: Opt = {}) => field(o, { type: Boolean }, IsBoolean());
 export const When = (o: Opt = {}) => field(o, { type: String, format: 'date-time' }, IsISO8601({ strict: true }));
 export const OneOf = (values: readonly string[], o: Opt = {}) => field(o, { enum: values }, IsIn(values));
-export const Strs = (o: Opt = {}) => field(o, { type: [String] }, IsArray(), ArrayMaxSize(30), IsString({ each: true }), MaxLength(500, { each: true }));
+export const Strs = (o: Opt & { many?: number } = {}) => field(o, { type: [String] }, IsArray(), ArrayMaxSize(o.many ?? 30), IsString({ each: true }), MaxLength(500, { each: true }));
 
 export class PageQuery {
   @Int({ optional: true, min: 1, max: 100, example: 20, description: 'How many; default 20' }) limit = 20;

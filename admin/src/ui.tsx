@@ -7,10 +7,16 @@ import { createContext, isValidElement, ReactNode, useContext, useId, useState }
 import { Link } from 'react-router-dom';
 import { api } from './api';
 
-export interface Me { id: string; role: string; name: string; email: string; permissions: string[]; mfa: boolean; mfaRequired: boolean }
+export interface Me { id: string; role: string; roleName: string; worksAs: string; blocked: string[]; name: string; email: string; permissions: string[]; mfa: boolean; mfaRequired: boolean }
 export const MeContext = createContext<Me>(null!);
 export const useMe = () => useContext(MeContext);
 export const useCan = () => { const me = useMe(); return (p: string) => me.permissions.includes(p); };
+/** A right can be limited, for example to adding without deleting. The server says which requests that forbids; their buttons are left out. */
+export function useAllowed() { const me = useMe(); return (method: string, path: string) => !me?.blocked?.some((b) => { const [m, pattern] = b.split(' '); const [x, y] = [pattern.split('/'), path.split('?')[0].split('/')]; return m === method && x.length === y.length && x.every((part, i) => part.startsWith(':') || part === y[i]); }); }
+export const May = ({ send, to, children }: { send: string; to: string; children: ReactNode }) => (useAllowed()(send, to) ? children : null);
+/** The staff roles with the names that the hospital gave them. */
+export const useRoles = () => useQuery({ queryKey: ['role-names'], staleTime: 60_000, queryFn: () => api<{ id: string; name: string; worksAs: string }[]>('GET', '/me/roles') }).data ?? [];
+export const useRoleName = () => { const l = useRoles(); return (code: string) => l.find((r) => r.id === code)?.name ?? words(code); };
 export const when = (t?: string | null) => (t ? dayjs(t).format('D MMM YYYY, h:mm a') : '');
 export const day = (t?: string | null) => (t ? dayjs(t.slice(0, 10)).format('D MMM YYYY') : '');
 export const words = (code: string) => { const t = code.replace(/[_.]/g, ' ').toLowerCase(); return t === 'hr manager' ? 'HR manager' : t[0].toUpperCase() + t.slice(1); };
@@ -42,7 +48,7 @@ export function useAction() {
 export const FIXED = { style: { top: 32 }, styles: { body: { maxHeight: 'calc(100vh - 190px)', overflowY: 'auto', paddingInline: 4 } } } as const;
 /** A button that opens a form and sends it. */
 export function FormButton({ label, title, confirm = label, done, method = 'POST', path, initial, convert = (v) => v, primary, small, danger, after, children }: { after?: (result: any) => void; label: string; title: string; confirm?: string; done: string; method?: string; path: string; initial?: object; convert?: (v: any) => object; primary?: boolean; small?: boolean; danger?: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(false); const id = useId(); const action = useAction(); // the form exists only while the dialog is open: fresh values each time, and no hidden fields in long lists
+  const [open, setOpen] = useState(false); const id = useId(); const action = useAction(); const allowed = useAllowed()(method, path); if (!allowed) return null; // the form exists only while the dialog is open: fresh values each time, and no hidden fields in long lists
   return <><Button type={primary ? 'primary' : 'default'} size={small ? 'small' : undefined} danger={danger} onClick={() => setOpen(true)}>{label}</Button>
     {open && <Modal title={title} open onCancel={() => setOpen(false)} okText={confirm} okButtonProps={{ danger, htmlType: 'submit', form: id }} confirmLoading={action.isPending} {...FIXED}>
       <Form id={id} layout="vertical" requiredMark="optional" initialValues={initial} scrollToFirstError={{ block: 'center' }} onFinish={(v) => action.mutateAsync({ method, path, body: convert(v), done }).then((r) => { setOpen(false); after?.(r); }, () => undefined)}>{children}</Form></Modal>}</>;

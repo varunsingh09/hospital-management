@@ -11,6 +11,7 @@
 - [Email, SMS and WhatsApp](#email-sms-and-whatsapp)
 - [Online payments](#online-payments)
 - [Swagger](#swagger)
+- [Backup and restore](#backup-and-restore)
 - [Server log](#server-log)
 - [Tests](#tests)
 - [Problems](#problems)
@@ -98,11 +99,12 @@ All settings are in `.env` and explained there line by line. After a change, sto
 | [Website and apps](APPS.md) | `WEBSITE_...`, `PUBLIC_API_URL`, `APP_ID`, `APP_VERSION` |
 | [Online payments](#online-payments) | `TEST_PAYMENTS`, `RAZORPAY_...`, `CASHFREE_...` |
 | [Swagger](#swagger) | `SWAGGER_...` |
+| [Backup](#backup-and-restore) | `BACKUP_DIR`, `BACKUP_COPY_DIR` |
 | [Server log](#server-log) | `LOG_...` |
 
 **Two-step login** is off in the test settings. `MFA_ROLES=SUPER_ADMIN,HOSPITAL_ADMIN` turns it on for these roles.
 
-**`DATA_KEY`** encrypts ABHA numbers and two-step secrets. Keep a copy in a safe place: without it they cannot be read again.
+**`DATA_KEY`** encrypts ABHA numbers and two-step secrets. Keep a copy in a safe place: without it neither they nor the backups can be read again.
 
 ## Database
 
@@ -207,15 +209,19 @@ A message that a provider cannot take is tried again after 1, 5, 30 and 120 minu
 
 ## Online payments
 
-After installation `TEST_PAYMENTS=true` offers a test payment that moves no money. Payments at the desk need no settings.
+**The easy way is the panel:** log in as super admin, open Money, **Online payments**, select "Connect" at Razorpay or Cashfree and paste the two keys. They are tried at once, and patients can pay without a restart. The keys are stored encrypted with `DATA_KEY` and are never shown again. Keys from the panel come before those in `.env`.
+
+After installation `TEST_PAYMENTS=true` offers a test payment that moves no money; it can be switched off in the panel. Payments at the desk need no settings.
+
+The same settings in `.env`, for example for an automatic installation:
 
 | Gateway | Setting | Where to find it |
 |---|---|---|
 | Razorpay | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Razorpay Dashboard. Begin with the test keys (`rzp_test_...`) |
 | Cashfree | `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY`, `CASHFREE_LIVE` | Cashfree Dashboard. `CASHFREE_LIVE=false` uses the test system |
 
-1. Enter the keys in `.env` and start again. Both can be on at the same time.
-2. Enter the address of the webhook at the gateway: `https://<your server>/api/v1/webhooks/razorpay` for the event `payment.captured`, or `.../webhooks/cashfree` for successful payments. The gateway can only reach a server on the internet with https.
+1. Enter the keys in the panel, or in `.env` and start again. Both gateways can be on at the same time.
+2. Enter the address of the webhook at the gateway (the panel shows it, from `PUBLIC_API_URL`): `https://<your server>/api/v1/webhooks/razorpay` for the event `payment.captured`, or `.../webhooks/cashfree` for successful payments. The gateway can only reach a server on the internet with https.
 3. Pay a small amount with a test card and check the invoice in the panel.
 
 Card numbers never reach this server: the payment page of the gateway takes them. Production refuses test payments and Razorpay test keys.
@@ -244,6 +250,22 @@ Open http://localhost:4000/docs. To try requests:
 | `SWAGGER_TRY_IT_OUT` | `false`: read only |
 
 The definition for Postman is at `/docs/openapi.json` and in [openapi.json](openapi.json). The [API reference](API.md) has every request as curl.
+
+## Backup and restore
+
+The program backs up all data every night between 2 and 4 in Indian time. It has to be running then. Times, days and a backup by hand: panel, **Backup and restore**, only for the super admin.
+
+| Setting | Meaning |
+|---|---|
+| `BACKUP_DIR` | Folder for the backups, normally `.data/backups` in the project folder |
+| `BACKUP_COPY_DIR` | A second folder for a copy of each backup, such as `/media/om/usb/hms`. Use another disk |
+
+- **What is in it:** all collections of the database, also logo and settings. Not in it: `.env`, the log files and the logins of this moment.
+- **`DATA_KEY`:** the files are encrypted with it. Keep a copy of `.env` in a safe place, not beside the backups. With another `DATA_KEY` a backup cannot be opened.
+- **On a new computer:** install the program, put the old `DATA_KEY` into `.env`, start it once, copy the file into `BACKUP_DIR`, and restore it in the panel.
+- **Bill and patient numbers** go on after the highest number ever used, so after a restore there can be a gap, but never two papers with the same number. The audit log is only added to.
+- **Several servers:** stop all but one before you restore.
+- **Try it:** restore a backup on another computer every three months. In production also use the backup of your MongoDB provider.
 
 ## Server log
 

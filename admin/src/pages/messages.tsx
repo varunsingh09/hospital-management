@@ -4,7 +4,7 @@ import { Alert, App, Badge, Button, Checkbox, Empty, Form, Input, Modal, Popover
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api';
-import { FormButton, List, need, Page, Problem, useAction, useCan, when, words } from '../ui';
+import { FormButton, List, need, Page, Problem, useAction, useCan, useRoles, when } from '../ui';
 
 const CHANNEL: Record<string, string> = { IN_APP: 'Notification', EMAIL: 'Email', SMS: 'SMS', WHATSAPP: 'WhatsApp', PUSH: 'Push (app)' };
 const STATUS: Record<string, [string, string]> = { QUEUED: ['Waiting', 'gold'], SENDING: ['Sending', 'blue'], SENT: ['Sent', 'green'], DELIVERED: ['Delivered', 'green'], READ: ['Read', 'green'], FAILED: ['Failed', 'red'], SKIPPED: ['Not sent, test system', 'default'] };
@@ -26,14 +26,14 @@ export function Messages() {
   const can = useCan(); const manage = can('notifications.manage');
   return <Page title="Messages"><Tabs destroyOnHidden items={[...(can('notifications.send') ? [{ key: 'a', label: 'Announcement', children: <Announce /> }] : []), ...(manage ? [{ key: 't', label: 'Automatic messages', children: <Templates /> }, { key: 's', label: 'Sent', children: <Sent /> }, { key: 'c', label: 'Connection', children: <Setup /> }] : [])]} /></Page>;
 }
-const ROLES = ['HOSPITAL_ADMIN', 'DOCTOR', 'RECEPTIONIST', 'NURSE', 'PHARMACIST', 'LAB_TECHNICIAN', 'BILLING_EXECUTIVE', 'ACCOUNTANT', 'HR_MANAGER'].map((value) => ({ value, label: words(value) }));
 function Announce() {
+  const roles = useRoles().filter((r) => r.id !== 'SUPER_ADMIN').map((r) => ({ value: r.id, label: r.name }));
   const [form] = Form.useForm(); const audience = Form.useWatch('audience', form) ?? 'STAFF'; const { message } = App.useApp(); const action = useAction(); const [preview, setPreview] = useState<any>(null); const [busy, setBusy] = useState(false);
   const body = () => { const v = form.getFieldsValue(true); return { audience: v.audience, channels: v.channels, ...(v.audience === 'STAFF' ? { roles: v.roles ?? [] } : {}) }; };
   const check = async () => { setBusy(true); try { setPreview({ ...(await api('POST', '/announcements/preview', body())), key: crypto.randomUUID() }); } catch (e: any) { message.error(e.message); } finally { setBusy(false); } };
   const send = () => { const v = form.getFieldsValue(true); action.mutateAsync({ method: 'POST', path: '/announcements', body: { ...body(), title: v.title, message: v.message, checked: true, key: preview.key }, done: 'Announcement on its way' }).then(() => { setPreview(null); form.resetFields(); }, () => undefined); };
   return <><Form form={form} layout="vertical" requiredMark="optional" initialValues={{ audience: 'STAFF', channels: ['IN_APP'] }} onFinish={check} onValuesChange={(c) => { if (c.audience) form.setFieldValue('channels', c.audience === 'STAFF' ? ['IN_APP'] : ['SMS']); }} style={{ maxWidth: 640 }}>
-    <Form.Item name="audience" label="To" required><Select options={[{ value: 'STAFF', label: 'Staff' }, { value: 'PATIENTS', label: 'Patients who agreed to health messages' }]} /></Form.Item>{audience === 'STAFF' && <Form.Item name="roles" label="Only these roles"><Select mode="multiple" allowClear placeholder="Everybody" options={ROLES} /></Form.Item>}
+    <Form.Item name="audience" label="To" required><Select options={[{ value: 'STAFF', label: 'Staff' }, { value: 'PATIENTS', label: 'Patients who agreed to health messages' }]} /></Form.Item>{audience === 'STAFF' && <Form.Item name="roles" label="Only these roles"><Select mode="multiple" allowClear placeholder="Everybody" options={roles} /></Form.Item>}
     <Form.Item name="channels" label="By" rules={need('Choose at least one')}><Checkbox.Group options={(audience === 'STAFF' ? ['IN_APP', 'PUSH', 'EMAIL'] : ['IN_APP', 'PUSH', 'EMAIL', 'SMS', 'WHATSAPP']).map((value) => ({ value, label: CHANNEL[value] }))} /></Form.Item>
     <Form.Item name="title" label="Title" rules={[{ required: true, min: 3, message: 'At least 3 characters' }]}><Input maxLength={100} /></Form.Item><Form.Item name="message" label="Message" rules={[{ required: true, min: 3, message: 'At least 3 characters' }]}><Input.TextArea rows={5} maxLength={900} showCount /></Form.Item>
     <Form.Item name="checked" valuePropName="checked" rules={[{ validator: async (_, v) => { if (!v) throw new Error('Please check the text first'); } }]}><Checkbox>The text holds nothing about a patient, an illness or a result</Checkbox></Form.Item><Button type="primary" htmlType="submit" loading={busy}>Check who gets it</Button></Form>

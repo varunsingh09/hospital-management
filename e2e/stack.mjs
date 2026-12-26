@@ -10,7 +10,7 @@ const { MongoMemoryReplSet } = createRequire(backend)('mongodb-memory-server-cor
 process.env.MONGOMS_DOWNLOAD_DIR ??= new URL('../.data/mongodb-program', import.meta.url).pathname;
 const mongo = await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
 process.loadEnvFile('../.env.example');
-const env = { ...process.env, MONGODB_URL: mongo.getUri('hms_e2e'), LOG_FORMAT: 'text', LOG_DIR: mkdtempSync(join(tmpdir(), 'hms-e2e-log-')) };
+const env = { ...process.env, MONGODB_URL: mongo.getUri('hms_e2e'), LOG_FORMAT: 'text', BACKUP_DIR: mkdtempSync(join(tmpdir(), 'hms-e2e-backup-')), LOG_DIR: mkdtempSync(join(tmpdir(), 'hms-e2e-log-')) };
 // not execFileSync: this process has to keep reading MongoDB's output, or MongoDB stops
 const [failed] = await once(spawn(process.execPath, ['dist/tools/seed.js'], { cwd: backend, env, stdio: 'inherit' }), 'exit');
 if (failed) { await mongo.stop(); process.exit(1); }

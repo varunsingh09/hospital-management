@@ -17,12 +17,12 @@ export async function startLocalMongo() {
   let set; let binary;
   for (let round = 1; ; round++) {
     set = create(binary);
-    try { await set.start(); break; } catch (e) {
+    try { await set.start(); if (set.servers[0].instanceInfo.port !== port()) throw new Error('lock: the earlier MongoDB is still stopping'); break; } catch (e) {
       const text = `${e.message} ${e.cause?.message}`;
       await set.stop({ doCleanup: false }).catch(() => undefined);
       if (!binary && !process.env.MONGOMS_VERSION && /download|status code|403|404/i.test(text)) { console.log('That version is not available for this system; trying MongoDB 8.0'); binary = { version: '8.0.12' }; continue; }
       // Started again soon after a stop, MongoDB is still busy with its own configuration for a moment.
-      if (round >= 6 || !/replSet|configuration|primary|election|lock/i.test(text)) throw e;
+      if (round >= 6 || !/replSet|configuration|primary|election|lock|interrupted|closed|ECONN|handshake/i.test(text)) throw e;
       await new Promise((d) => setTimeout(d, 1500 * round));
     }
   }

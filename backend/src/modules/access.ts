@@ -9,7 +9,7 @@ export async function patientOr404(id: unknown): Promise<any> { const p: any = a
 export async function mayOpen(me: Caller, p: any): Promise<boolean> {
   if (!me.permissions.includes('clinical.read')) return false;
   if (me.permissions.includes('clinical.all') || p.careTeam.some((x: unknown) => String(x) === me.id)) return true;
-  if (me.role !== 'NURSE') return false;
+  if (me.worksAs !== 'NURSE') return false;
   const [u, a]: any[] = await Promise.all([Users.findById(me.id, 'departmentId').lean(), Admissions.findOne({ patientId: p._id, open: true }, '_id').lean()]); if (!u?.departmentId || !a) return false;
   const stay: any = await BedStays.findOne({ admissionId: a._id, open: true }, 'wardId').lean(); return !!stay && !!(await Wards.exists({ _id: stay.wardId, departmentId: u.departmentId }));
 }

@@ -12,7 +12,7 @@ import { Order, Patient, Patients, Scan, Today, Wards } from './lists';
 import { Note, Prescribe, Tests, Visit, Vitals } from './visit';
 export type Routes = { Tabs: undefined; Patient: { id: string }; Visit: { id: string }; Vitals: { id: string }; Note: { id: string; kind: string }; Prescribe: { id: string }; Tests: { id: string }; Order: { id: string }; Scan: undefined; Notifications: undefined };
 const Stack = createNativeStackNavigator<Routes>(); const Tab = createBottomTabNavigator(); const ICONS: Record<string, any> = { Today: 'calendar-outline', Patients: 'people-outline', Wards: 'bed-outline', Me: 'person-outline' };
-export const useCan = () => { const p = useGet('/me').data?.permissions ?? []; return (x: string) => p.includes(x); };
+export const useCan = () => { const me = useGet('/me').data; return (x: string, operation?: 'create' | 'update') => !!me?.permissions.includes(x) && !(operation && me.off?.includes(`${x}:${operation}`)); };
 function Tabs() { const { bottom } = useSafeAreaInsets(); const can = useCan(); return <Tab.Navigator screenOptions={({ route }) => ({ ...tabLook(bottom), tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? ICONS[route.name].replace('-outline', '') : ICONS[route.name]} color={color} size={size} /> })}>{can('appointments.read') && <Tab.Screen name="Today" component={Today} />}{can('patients.read') && <Tab.Screen name="Patients" component={Patients} />}{can('admissions.read') && <Tab.Screen name="Wards" component={Wards} />}<Tab.Screen name="Me" component={Me} /></Tab.Navigator>; }
 function Login() {
   const hospital = useGet('/hospital');

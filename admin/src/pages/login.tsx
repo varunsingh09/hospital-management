@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Alert, Button, Form, Input, QRCode, Typography } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { RESTORED } from '../store';
 import { api, keep } from '../api';
 import { entered, useSend } from '../store';
 import { Mark } from '../theme';
@@ -8,6 +9,7 @@ import { Wristband } from '../ui';
 
 const SAMPLE = { name: 'Asha Rao', uhid: 'SDH26-000001', gender: 'FEMALE', dateOfBirth: '1988-04-12', mobile: '+919800010001', status: 'ACTIVE' };
 export function Login() {
+  const [restored] = useState(() => sessionStorage.getItem(RESTORED)); useEffect(() => sessionStorage.removeItem(RESTORED), []);
   const hospital = useQuery({ queryKey: ['hospital'], queryFn: () => api('GET', '/hospital') });
   const client = useQueryClient(); const send = useSend();
   const [step, setStep] = useState<any>(null); const [codes, setCodes] = useState<string[] | null>(null); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export function Login() {
   };
   return <main className="login"><div className="form"><div className="card"><Mark size={52} />
     <Typography.Title level={1}>{hospital.data?.name ?? 'Hospital'}</Typography.Title><p className="quiet">{step ? 'Second step' : codes ? 'Almost done' : 'Log in to the administration'}</p>
-    {error && <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} />}
+    {restored && !error && <Alert type="success" showIcon title={`The data of ${restored} is restored. Please log in again.`} style={{ marginBottom: 16 }} />}{error && <Alert type="error" showIcon title={error} style={{ marginBottom: 16 }} />}
     {codes ? <><p>Two-step login is on. Keep these recovery codes in a safe place. Each works once if you lose your phone. They are not shown again.</p><div className="codes">{codes.map((c) => <div key={c}>{c}</div>)}</div><Button type="primary" size="large" style={{ marginTop: 20 }} onClick={() => send(entered())}>I have saved the codes</Button></>
       : step ? <Form key="step" layout="vertical" size="large" requiredMark={false} onFinish={(v) => go('/auth/staff/mfa', { mfaToken: step.mfaToken, code: v.code.trim() })}>
         {step.mfa === 'SETUP' && <><p>Your role needs two-step login. Scan this code with an authenticator app on your phone, then enter the 6 digits it shows.</p><QRCode value={step.uri} size={180} /><p style={{ overflowWrap: 'anywhere' }}>Or type this key: <b>{step.secret}</b></p></>}

@@ -18,8 +18,10 @@ For everybody who works with the admin panel. All people in the pictures are inv
 - [Laboratory and radiology](#laboratory-and-radiology)
 - [Pharmacy](#pharmacy)
 - [Bills and payments](#bills-and-payments)
+- [Online payments](#online-payments)
 - [Insurance](#insurance)
 - [Accounts and reports](#accounts-and-reports)
+- [Attendance](#attendance)
 - [Employees](#employees)
 - [Administration](#administration)
 - [Website](#website)
@@ -71,7 +73,7 @@ Everybody begins here after logging in. What you see depends on your role: a doc
 | Role | Menu |
 |---|---|
 | Super admin | Everything |
-| Hospital admin | Everything except the medical part, entering results, dispensing, Roles and permissions, and Server log |
+| Hospital admin | Everything except the medical part, entering results, dispensing, Online payments, Backup and restore, Roles and permissions, and Server log |
 | Doctor | Patients with the medical part, Appointments, Emergency, Ambulance (to look at), Inpatients, Operations, Wards and beds, Laboratory, Pharmacy (stock) |
 | Nurse | The same, and sends ambulances; a nurse ticks the checklist of an operation but does not plan it |
 | Receptionist | Patients with registration, consent and care team; Appointments, Emergency, Ambulance, Inpatients, Operations, Wards and beds, Bills and payments |
@@ -79,7 +81,7 @@ Everybody begins here after logging in. What you see depends on your role: a doc
 | Lab technician | Patients, personal details only; Laboratory |
 | Billing executive | Patients, personal details only; Appointments, Inpatients, Operations, Wards and beds, Bills and payments, Insurance |
 | Accountant | Figures on the start page, Bills and payments, Accounts and reports. Approves refunds and purchases |
-| HR manager | Staff, Employees |
+| HR manager | Staff, Attendance, Employees |
 
 This is the state after installation; the super admin can change it. Everybody can ask for leave under "My login". Patients do not use this panel: they get their own app.
 
@@ -113,7 +115,9 @@ This is the state after installation; the super admin can change it. Everybody c
 | Give a discount | Bills and payments, open charge, "Discount" (accountant, administrator) |
 | Pay money back | Bills and payments, payment, "Refund"; somebody else approves it under Refunds |
 | See income and expenses, download reports | Accounts and reports |
-| Mark attendance, plan duties, decide about leave | Employees |
+| Check in or out | Start page |
+| See who is here, correct attendance, register of the month | Attendance |
+| Plan duties, decide about leave | Employees |
 | Change a text on the website | Website |
 | Ask for leave | My login |
 | Change consulting hours or enter leave of a doctor | Doctors |
@@ -122,7 +126,9 @@ This is the state after installation; the super admin can change it. Everybody c
 | Help after a forgotten password | Staff logins, "New password" beside the person |
 | Help after a lost phone | Staff logins, "Reset two-step login" beside the person |
 | Stop somebody's access at once | Staff logins, "Suspend" beside the person |
-| Change what a role may do | Roles and permissions |
+| Connect or switch off a payment gateway | Online payments |
+| Back up or restore all data | Backup and restore |
+| Add, change or delete a role, choose what it may do | Roles and permissions |
 | Change hospital name, phone or UHID prefix | Hospital settings |
 | Change a department: head, team, rooms, hours | Departments, open the department |
 | Add a ward or beds, or mark a bed as being cleaned | Wards and beds |
@@ -311,6 +317,24 @@ Choose the patient at the top right, or an invoice from the list:
 
 An invoice on which nothing was paid can be cancelled; its number stays in the books.
 
+## Online payments
+
+![Online payments](images/gateways.png)
+
+Only the super admin sees this page. It decides how patients pay their bills on the website and in the patient app.
+
+1. Select "Connect" at Razorpay or Cashfree. You need an account there.
+2. Paste the two keys and enter your own password. The keys are tried at once; no money moves.
+3. The gateway is on. Patients see its button on their bill, no restart needed. "Test" shows that the keys are for test payments.
+
+- **The switch** at the right turns a gateway off at once. Payments that were begun before still arrive.
+- **Change keys:** refunds of older payments still go through the account that took the money.
+- **Button for patients:** the text on the button and which gateway comes first.
+- **Webhook:** enter the address that the page shows at the gateway, so that a payment counts even if the patient closes the page. Without it the program asks the gateway once an hour. The gateway can reach only a server on the internet.
+- **Test payment** marks a bill as paid without money. Switch it off before real patients use the program.
+- Cashfree works on the website; the phone app uses Razorpay.
+- Card numbers never reach the hospital. Without any gateway the bill says "Please pay at the hospital".
+
 ## Insurance
 
 ![Claims](images/insurance.png)
@@ -327,13 +351,32 @@ Choose the period at the top right. Below the charts are the figures for each de
 
 ![Expenses](images/expenses.png)
 
+## Attendance
+
+![Attendance of today](images/attendance-day.png)
+
+**For everybody:** the start page of the panel and "Me" in the staff app have the button "Check in", and later "Check out". You can check in again after a break; the break is not counted. Under "My login" you see your month. If you forgot something, select "Ask for a correction" there.
+
+**For HR** (People, Attendance):
+
+- **Day:** who is here now, who is late, on leave or missing. Select a number to see only these people. "Check in" is for people without a login; "Correct" enters times or what the day counts as, with a reason.
+- **Month:** every day of every employee, with the hours worked, how often somebody was late, and the days to pay. "For Excel" downloads it. Approved leave, holidays and days off appear by themselves.
+- **Corrections:** approve or reject what staff ask for. Nobody can decide about or correct the own attendance.
+- **Settings:** times of the shifts, minutes until somebody counts as late, hours for half a day, weekly days off, and whether a working day without an entry counts as absent. Check-in can be limited to the network of the hospital, so that nobody checks in from home.
+
+![Register of the month](images/attendance-month.png)
+
+The duty plan says which shift somebody has. Without a plan the usual shift of the employee counts. A night shift belongs to the day on which it begins. If somebody forgets to check out, "No check-out" is shown after 18 hours. A login must be connected with an employee: People, Employees, "Edit", field "Login".
+
+The days to pay are a help, not a payroll. Compare them with your own rules. There is no connection to a fingerprint machine.
+
 ## Employees
 
 ![Employees](images/employees.png)
 
 Employees are all people who work here; Staff are the logins. Connect the two under "Edit", so that the person can ask for leave.
 
-**Attendance:** choose the day, mark each person or "Mark the rest present", then save. The columns at the right count the month.
+**Attendance by hand:** staff can check in themselves, see [Attendance](#attendance). For a paper list open this tab, choose the day, mark each person or "Mark the rest present", then save. The columns at the right count the month.
 
 ![Attendance](images/attendance.png)
 
@@ -406,13 +449,36 @@ The bell shows what is new for you, for example that you were added to a care te
 
 ![Staff](images/staff.png)
 
-Suspending somebody, changing the role or setting a new password ends all of that person's logins at once.
+Suspending somebody or setting a new password ends all of that person's logins at once. A new role works from the next click.
+
+**Super admin:** only this role can do everything. Nobody can suspend the own login or change the own role, not even the super admin. Only a super admin can change the login of another super admin or make somebody a super admin, and the last one always stays. Logins are suspended, never deleted, so that the audit log keeps its names.
 
 ### Roles and permissions
 
 ![Roles](images/roles.png)
 
-Choose a role, tick what it may do and select "Save changes". It works at once. The super admin role cannot be reduced, so nobody is locked out.
+Only the super admin can use this page.
+
+- **Choose what a role may do:** choose the role, tick its rights and select "Save changes". It works at once.
+- **View, Add, Change, Delete or cancel:** each right shows which of these it contains. Take a tick away to forbid only that part, for example booking appointments but not cancelling them. The buttons for it disappear from the panel; the server refuses it in any case. Bills, orders and visits are never erased, so there the last column means cancelling. An empty place means that the right has nothing of this kind.
+- **Add role:** enter a name such as "Head nurse" and choose a role to begin with. "Works as" matters for two kinds: a doctor has an own queue and can get a doctor profile; a nurse can open the records of patients in the own ward.
+- **Edit role:** name, description, and whether two-step login is needed.
+- **Delete role:** possible for roles that you added. If people have the role, you choose which one they get instead. The ten roles that came with the program stay, but you can take away their rights.
+
+The super admin role cannot be reduced, so nobody is locked out, and no other role can get the right to change roles. When an update brings new rights, tick them yourself for the roles that you added.
+
+### Backup and restore
+
+![Backup and restore](images/backups.png)
+
+Only the super admin sees this page. The [super admin guide](SUPER_ADMIN.md) has it step by step.
+
+- **Every night** between 2 and 4 the program makes a backup by itself; the computer has to be on. "Change settings" sets the hours, how many days backups are kept, and whether a missed backup is made after the next start.
+- **Back up now:** at any time, also while people work.
+- **Check** reads the whole file and says whether it can be restored. It changes nothing.
+- **Download:** keep one on another disk from time to time. The file is encrypted.
+- **Restore** replaces all data by the state of that time. What was entered since then disappears, so use it only when data is lost or wrong. The present data is saved first; to go back, restore the backup "Before a restore". You type RESTORE and your password. Nobody can work for a short time, and everybody logs in again with the password of that time. Online payments made after the backup have to be entered again.
+- If there was no good backup for 36 hours, the start page says so. If a backup fails three times in a night, the super admins get a message.
 
 ### Hospital settings
 

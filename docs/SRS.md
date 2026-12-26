@@ -30,7 +30,8 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Operations | Plan, checklist, operation note | One operation per theatre and time | built (items used are charged by hand) |
 | Billing, payments, refunds | Bill from all modules, GST, advance, Razorpay, Cashfree | Amounts from the server only; signed webhooks; each payment counts once; final bills never change | built (gateways not yet tried with real accounts) |
 | Insurance, TPA | Pre-authorisation, claim, settlement | Needs the patient's consent for sharing | built (documents are sent outside the system) |
-| HR, attendance, leave, accounts | Employees, attendance, leave, expenses, income and result | Nobody approves the own request | built (no payroll) |
+| Attendance | Check-in by staff, board, register, corrections, shifts | One entry per person and day; nobody corrects the own one | built (no fingerprint machine) |
+| HR, leave, accounts | Employees, leave, expenses, income and result | Nobody approves the own request | built (no payroll) |
 | Feedback, reports, notifications | SMS, email, WhatsApp, push | No medical details in a message | built (push not yet tried with a real Firebase project) |
 | Website, patient app, staff app | Booking, payment, records, consent; queue, notes, prescriptions, vitals, duty plan | Patients see only the own family; a time is booked once | built (not yet run on real phones) |
 
@@ -42,5 +43,5 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 - **Server log:** every request and its answer with a number; secrets always hidden; deleted after 3 days (setting). With real patients without names and medical values.
 - **Speed (target, not measured yet):** lists and searches under 500 ms with 500,000 patients.
 - **Access:** light and dark, works by keyboard, on a phone, and never tells something by colour alone.
-- **Backup (step 6):** continuous Atlas backup, with a restore tried out every three months.
+- **Backup:** every night between 2 and 4 (setting), encrypted, restore by the super admin in the panel. In production also continuous Atlas backup. Try a restore every three months.
 - **Before use with patients:** legal, security and medical review.

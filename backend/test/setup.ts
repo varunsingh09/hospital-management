@@ -2,12 +2,14 @@
 import { MongoMemoryReplSet } from 'mongodb-memory-server-core';
 import mongoose from 'mongoose';
 import { AddressInfo } from 'node:net';
-import { resolve } from 'node:path';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 process.env.MONGOMS_DOWNLOAD_DIR ??= resolve('../.data/mongodb-program'); // the program that setup has downloaded
 export async function boot(extra: Record<string, string> = {}) {
   const own = process.env.TEST_MONGODB_URL ? null : await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
-  Object.assign(process.env, { MONGODB_URL: own ? own.getUri('hms_test') : process.env.TEST_MONGODB_URL, REDIS_URL: '', LOG_LEVEL: 'off', LOG_DIR: '', TRUST_PROXY_HOPS: '1', TEST_LOGIN_CODE: '', MFA_ROLES: 'HOSPITAL_ADMIN', LOCK_MINUTES: '15', ...extra });
+  Object.assign(process.env, { MONGODB_URL: own ? own.getUri('hms_test') : process.env.TEST_MONGODB_URL, REDIS_URL: '', LOG_LEVEL: 'off', LOG_DIR: '', BACKUP_DIR: mkdtempSync(join(tmpdir(), 'hms-backup-')), BACKUP_COPY_DIR: '', TRUST_PROXY_HOPS: '1', TEST_LOGIN_CODE: '', MFA_ROLES: 'HOSPITAL_ADMIN', LOCK_MINUTES: '15', ...extra });
   const { createApp } = await import('../src/app.js'); const models = await import('../src/models/index.js'); const { hashPassword } = await import('../src/common/crypto.js'); const { SmsSender } = await import('../src/modules/auth.js');
   const app = await createApp(); await app.listen(0);
   const base = `http://localhost:${(app.getHttpServer().address() as AddressInfo).port}`;

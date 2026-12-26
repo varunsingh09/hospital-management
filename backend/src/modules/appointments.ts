@@ -6,7 +6,7 @@ import { Bool, Int, Nested, OneOf, PageQuery, Str, Strs } from '../common/fields
 import { audit, Caller, Can, IdParam, Me, PatientOnly, Public } from '../common/http.js';
 import { changed } from '../common/live.js';
 import { dateText, dayOf, isDay, plusDays, start, timeText, today, weekday } from '../common/time.js';
-import { Appointments, Departments, Doctors, Encounters, Holidays, nextNumber, numbered, out, Patients, tx, Users } from '../models/index.js';
+import { Appointments, Departments, Doctors, Encounters, Holidays, nextNumber, numbered, out, Patients, rolesThatAre, tx, Users } from '../models/index.js';
 import { patientOr404 } from './access.js';
 import { charge, uncharge } from './billing.js';
 import { checkHours } from './facility.js';
@@ -81,7 +81,7 @@ export class DoctorsController {
   private check(b: { schedule?: Slot[] }) { checkHours(b.schedule); }
   @ApiBearerAuth() @Can('doctors.manage') @Post() @ApiOperation({ summary: 'Doctor profile for a staff login' })
   async add(@Me() me: Caller, @Body() b: NewDoctor) {
-    this.check(b); const u: any = await Users.findOne({ _id: b.userId, role: 'DOCTOR', status: 'ACTIVE' }).lean(); if (!u) throw new BadRequestException('Choose an active staff login with the role doctor'); if (!(await Departments.exists({ _id: b.departmentId }))) throw new BadRequestException('Department not found');
+    this.check(b); const u: any = await Users.findOne({ _id: b.userId, role: { $in: await rolesThatAre('DOCTOR') }, status: 'ACTIVE' }).lean(); if (!u) throw new BadRequestException('Choose an active staff login whose role works as doctor'); if (!(await Departments.exists({ _id: b.departmentId }))) throw new BadRequestException('Department not found');
     const slug = `${u.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${String(u._id).slice(-4)}`; const d = await Doctors.create({ ...b, slug }); await Users.updateOne({ _id: b.userId }, { departmentId: b.departmentId }); await audit(me, 'doctor.create', { targetId: d._id, data: b }); return (await doctorView([d.toObject()], true))[0];
   }
   @ApiBearerAuth() @Can('doctors.manage') @Patch(':id') @HttpCode(204) @ApiOperation({ summary: 'Change profile, fees or weekly times. Booked appointments stay' })

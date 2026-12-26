@@ -7,7 +7,8 @@ import { checkTotp, decrypt, encrypt, hashPassword, newSecret, passwordMatches, 
 import { Str } from '../common/fields.js';
 import { audit, Caller, IdParam, Limit, Me, Public } from '../common/http.js';
 import { notify, sendLoginCode, staffTarget } from './notifications.js';
-import { LoginCodes, out, Sessions, Users } from '../models/index.js';
+import { blocked } from '../common/operations.js';
+import { LoginCodes, out, Roles, Sessions, Users } from '../models/index.js';
 
 /** Sends login codes. The last one is kept in memory for the tests, never in the database. */
 @Injectable()
@@ -41,7 +42,7 @@ export class AuthService {
     const u: any = await Users.findOne({ email: email.toLowerCase(), role: { $ne: 'PATIENT' }, status: 'ACTIVE' }).lean();
     this.refuseLocked(u);
     if (!(await passwordMatches(password, u?.passwordHash))) { if (u) await this.failed(u); throw new UnauthorizedException('Wrong email or password'); }
-    const step = u.mfa?.enabledAt ? 'CODE' : config.mfaRoles.includes(u.role) ? 'SETUP' : null;
+    const step = u.mfa?.enabledAt ? 'CODE' : config.mfaRoles.includes(u.role) || (await Roles.exists({ _id: u.role, needsMfa: true })) ? 'SETUP' : null;
     if (!step) return this.open(u, ip, device);
     const mfaToken = await this.jwt.signAsync({ sub: String(u._id), purpose: 'mfa' }, { expiresIn: 600 });
     return step === 'CODE' ? { mfa: 'CODE', mfaToken } : { mfa: 'SETUP', mfaToken, ...(await this.beginMfa(u)) };
@@ -132,7 +133,7 @@ class PushToken { @Str({ min: 0, max: 400, pattern: /^[\w:.-]*$/, description: '
 export class MeController {
   constructor(private readonly auth: AuthService) {}
   @Get() @ApiOperation({ summary: 'Who I am and what I may do' })
-  async me(@Me() me: Caller) { const u: any = await Users.findById(me.id).lean(); return { id: me.id, role: me.role, name: me.name, email: u.email ?? null, mobile: u.mobile ?? null, permissions: me.permissions, mfa: me.mfa, mfaRequired: config.mfaRoles.includes(me.role) }; }
+  async me(@Me() me: Caller) { const u: any = await Users.findById(me.id).lean(); return { id: me.id, role: me.role, roleName: me.roleName, worksAs: me.worksAs, name: me.name, email: u.email ?? null, mobile: u.mobile ?? null, permissions: me.permissions, off: me.off, blocked: blocked(me.off), mfa: me.mfa, mfaRequired: me.needsMfa || config.mfaRoles.includes(me.role) }; }
   @Put('push') @HttpCode(204) @ApiOperation({ summary: 'The app on this phone gives its Firebase token, to receive push messages until the login ends' })
   async push(@Me() me: Caller, @Body() b: PushToken) { if (b.token) await Sessions.updateMany({ pushToken: b.token, _id: { $ne: me.sessionId } }, { $unset: { pushToken: 1 } }); await Sessions.updateOne({ _id: me.sessionId }, b.token ? { pushToken: b.token } : { $unset: { pushToken: 1 } }); }
   @Get('sessions') @ApiOperation({ summary: 'Where I am logged in' })

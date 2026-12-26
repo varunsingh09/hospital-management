@@ -11,3 +11,5 @@ export const { entered, left } = session.actions;
 export const { filter, clear } = patients.actions;
 export const useStore = useSelector.withTypes<ReturnType<typeof store.getState>>();
 export const useSend = useDispatch.withTypes<typeof store.dispatch>();
+/** The login page shows this once, because a restore ends every login. */
+export const RESTORED = 'restored';

@@ -11,7 +11,8 @@ import { audit, Caller, Can, IdParam, Limit, Me, Public } from '../common/http.j
 import { Channel, CHANNELS, COMMON, emailHtml, EventCode, EventDef, EVENTS, fill, varsIn } from '../common/messages.js';
 import { changed } from '../common/live.js';
 import { config } from '../config.js';
-import { Consents, HospitalSettings, MessageTemplates, Notifications, out, Patients, Roles, ROLES, Sessions, Users } from '../models/index.js';
+import { background, isClosed } from '../common/maintenance.js';
+import { Consents, HospitalSettings, MessageTemplates, Notifications, out, Patients, Roles, Sessions, Users } from '../models/index.js';
 
 const log = new Logger('Messages'); const DAY = 86_400_000;
 const def = (code: string) => EVENTS[code as EventCode] as EventDef | undefined;
@@ -58,12 +59,12 @@ const WAIT = [1, 5, 30, 120].map((m) => m * 60_000); // after the first, second 
 /** Takes waiting messages one by one. Several servers can do this together: each message is claimed first. */
 export class Outbox {
   private timer: NodeJS.Timeout | null = null; private busy: Promise<void> | null = null;
-  start() { this.timer = setInterval(() => { this.busy ??= this.run().catch((e) => log.error(e.message, e.stack)).finally(() => { this.busy = null; }); }, 2000); }
+  start() { this.timer = setInterval(() => { this.busy ??= background(() => this.run()).catch((e) => log.error(e.message, e.stack)).finally(() => { this.busy = null; }); }, 2000); }
   async stop() { if (this.timer) clearInterval(this.timer); this.timer = null; await this.busy; closeMail(); }
   async run() {
     // Claimed, but the server stopped meanwhile. Sent once more rather than lost.
     await Notifications.updateMany({ status: 'SENDING', updatedAt: { $lt: new Date(Date.now() - 600_000) } }, { status: 'QUEUED' });
-    await Promise.all(Array.from({ length: 5 }, async () => { while (await this.one()) { if (!this.timer && this.busy) return; } }));
+    await Promise.all(Array.from({ length: 5 }, async () => { while (!isClosed() && await this.one()) { if (!this.timer && this.busy) return; } }));
   }
   private async one(): Promise<boolean> {
     const n: any = await Notifications.findOneAndUpdate({ status: 'QUEUED', sendAfter: { $lte: new Date() } }, { status: 'SENDING', $inc: { attempts: 1 } }, { sort: { sendAfter: 1 }, returnDocument: 'after' }).lean();
@@ -149,7 +150,7 @@ export class MessagesController {
   private async recipients(b: Audience): Promise<Target[]> {
     const allowed = b.audience === 'STAFF' ? ['IN_APP', 'PUSH', 'EMAIL'] : [...CHANNELS]; if (!b.channels.length || b.channels.some((c) => !allowed.includes(c as Channel))) throw new BadRequestException(`Choose from: ${allowed.join(', ')}`);
     if (b.audience === 'STAFF') {
-      if (b.roles?.some((r) => !ROLES.includes(r as any) || r === 'PATIENT')) throw new BadRequestException('Unknown role');
+      if (b.roles?.length && (b.roles.includes('PATIENT') || (await Roles.countDocuments({ _id: { $in: b.roles } })) !== new Set(b.roles).size)) throw new BadRequestException('Unknown role');
       return (await Users.find({ role: b.roles?.length ? { $in: b.roles } : { $ne: 'PATIENT' }, status: 'ACTIVE' }, 'name email').lean()).map(staffTarget);
     }
     // Only patients whose latest decision on health messages is "yes".

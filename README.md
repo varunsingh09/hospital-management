@@ -26,6 +26,7 @@ You need only Node.js 22.9 or newer and an internet connection. Then open http:/
 |---|---|
 | [Installation guide](docs/INSTALL.md) ([PDF](docs/pdf/Installation.pdf)) | Installation, settings, database, Swagger, server log, problems |
 | [User and navigation guide](docs/USER_GUIDE.md) ([PDF](docs/pdf/User-Guide.pdf)) | The panel, screen by screen |
+| [Super admin guide](docs/SUPER_ADMIN.md) ([PDF](docs/pdf/Super-Admin-Guide.pdf)) | Control and navigation for the super admin: roles, logins, backup, logs |
 | [Website and apps](docs/APPS.md) ([PDF](docs/pdf/Website-and-Apps.pdf)) | Website, try the apps, build them for phones, push messages |
 | [API reference](docs/API.md) ([PDF](docs/pdf/API-Reference.pdf)) | Every request with curl and a real answer |
 | [SRS](docs/SRS.md) | Requirements for the whole system |

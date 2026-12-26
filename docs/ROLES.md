@@ -1,6 +1,6 @@
 # Roles and permissions
 
-The state after installation. The super admin can change every role except the own one in the panel. The backend checks these rights at every request.
+The state after installation. The super admin can change every role except the own one in the panel, add and delete own roles, and take adding, changing or deleting out of a single right. The backend checks these rights at every request.
 
 Patients have none of these rights: the app gives them only their own profiles.
 
@@ -36,11 +36,13 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Billing | Create bills and take payments | yes | yes |  | yes |  |  |  | yes |  |  |
 | Billing | Approve refunds and discounts | yes | yes |  |  |  |  |  |  | yes |  |
 | Billing | Work on insurance claims | yes | yes |  |  |  |  |  | yes |  |  |
+| Billing | Set up online payments: gateways and their keys | yes |  |  |  |  |  |  |  |  |  |
 | Accounts | Approve expenses | yes | yes |  |  |  |  |  |  |  |  |
 | Accounts | See revenue, expenses and financial reports | yes | yes |  |  |  |  |  |  | yes |  |
 | Accounts | Enter expenses | yes | yes |  |  |  |  |  |  | yes |  |
 | Staff | See staff | yes | yes |  |  |  |  |  |  |  | yes |
 | Staff | Create and change staff logins | yes | yes |  |  |  |  |  |  |  | yes |
+| Staff | See and correct attendance, decide about corrections | yes | yes |  |  |  |  |  |  |  | yes |
 | Staff | Attendance, leave and salaries | yes | yes |  |  |  |  |  |  |  | yes |
 | Hospital | Change departments | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | Change services and prices | yes | yes |  |  |  |  |  |  |  |  |
@@ -54,5 +56,6 @@ Patients have none of these rights: the app gives them only their own profiles.
 | System | Change what each role may do | yes |  |  |  |  |  |  |  |  |  |
 | System | Read the audit log | yes | yes |  |  |  |  |  |  |  |  |
 | System | Read the server log | yes |  |  |  |  |  |  |  |  |  |
+| System | Back up and restore all data | yes |  |  |  |  |  |  |  |  |  |
 
 Opening the medical part also needs a place in the care team, or a reason in an emergency.
