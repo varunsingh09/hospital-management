@@ -60,6 +60,14 @@ erDiagram
   users ||--o| employees : "login of"
   employees ||--o{ attendance : "one a day"
   employees ||--o{ duties : planned
+  employees ||--o{ leave_adjustments : "corrected by"
+  employees ||--o{ staff_documents : has
+  staff_documents ||--o| staff_files : scan
+  admissions ||--o{ medicine_orders : has
+  medicine_orders ||--o{ medicine_doses : "given or not"
+  wards ||--o{ handovers : has
+  pay_runs ||--o{ pay_slips : contains
+  employees ||--o{ pay_slips : gets
   ambulances ||--o{ ambulance_trips : makes
   patients ||--o{ ambulance_trips : "brought by"
 ```
@@ -132,6 +140,22 @@ A role is a list of rights, such as `patients.write`. Each request names the rig
 
 One document for each person and day, with every time in the house. The day of a night shift is the one on which it begins. Leave, holidays and days off are not written into it; the register works them out from the leave requests, the holidays and the duty plan, so a later change is right by itself. A lock on the employee makes two check-ins at the same moment impossible.
 
+**Leave balance:** nothing is stored but the rules, the requests and the corrections; the balance is worked out each time, so a new holiday or a changed rule is right at once. A request and a decision change the employee record in the same transaction, so two requests at the same moment cannot both take the last day.
+
+**Documents of employees:** number and file are encrypted with the same key as the medical records. The file is kept apart from its description, is accepted by its content (PDF, PNG, JPEG) and is always sent as a download.
+
+## Import and export
+
+`modules/data-sets.ts` lists what can go out: columns, filters and the right that each kind of data, or a single column, needs. Nothing outside these lists reaches MongoDB. `modules/data-imports.ts` lists what can come in. The check and the import run the same code over the same file; only the import writes, row by row, each in its own transaction. `common/sheets.ts` reads and writes .xlsx and .csv without another package; in CSV, text that a spreadsheet would take for a formula gets an apostrophe.
+
+## Medicines of inpatients
+
+The times of an order are worked out, not stored (`slots` in `modules/safety.ts`); a dose without an entry is therefore always visible as late. A unique index allows one valid entry for each order and time, so two nurses cannot give the same dose. Doses when needed change the order in the same transaction, which keeps hours and number per day right also at the same moment. Orders and entries are never changed, only stopped or marked as wrong.
+
+## Payroll
+
+`payOf` in `modules/payroll.ts` works out one salary and nothing else, so it can be checked by hand. A payslip stores every amount; later changes of rules do not touch it. A month is a draft, then approved, then paid; everybody who worked on the draft is remembered and cannot approve it. Wages for PF and ESI are the marked parts, but at least half of everything earned (Code on Wages 2019). PF is rounded to the nearest rupee, ESI to the next one. All rates are settings.
+
 ## Backup and restore
 
 - **Backup:** every collection is read as it was at one moment (a snapshot), while people go on working; then packed, encrypted with AES-256-GCM and a key made from `DATA_KEY`, and written under another name until it is complete. One server at a time, by a unique entry in the database.
@@ -164,6 +188,6 @@ Known limits: the refresh token is kept in the browser tab's session storage, so
 
 ## Tests
 
-Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock, bills, roles, attendance, backup with restore, and every page of the menu as every role. Backend: 134 tests, website: 8, browser: 33.
+Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock, bills, roles, attendance, backup with restore, and every page of the menu as every role. Backend: 190 tests, website: 8, browser: 41.
 
 Moving the data into an installed MongoDB was tried with 15,523 records; the installation from the MongoDB packages was not tried.

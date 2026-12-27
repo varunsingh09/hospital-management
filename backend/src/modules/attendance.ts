@@ -137,3 +137,6 @@ export class AttendanceController {
     });
   }
 }
+
+/** The register of a month, for the payroll. */
+export const registerOf = async (month: string) => (await new AttendanceController().register({ month })).items;

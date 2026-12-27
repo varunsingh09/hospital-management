@@ -1,6 +1,6 @@
 # Database
 
-MongoDB, 56 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
+MongoDB, 77 collections. This file is written from the models in `backend/src/models` by `npm --prefix backend run describe-db`.
 
 - **Money** is a whole number of paise. **Times** are UTC; days are counted in Indian time.
 - **Nothing is deleted.** Records get a status. Exceptions: expired logins, old messages, and `places`, which is read again from its file after an update. Audit log, consents, medical summaries, clinical records and stock movements can only be added to; the models refuse changes.
@@ -44,6 +44,7 @@ erDiagram
   users ||--o{ clinical_records : ""
   patients ||--o{ consents : ""
   users ||--o{ consents : ""
+  users ||--o{ data_breaches : ""
   users ||--o{ departments : ""
   users ||--o{ doctors : ""
   departments ||--o{ doctors : ""
@@ -58,12 +59,21 @@ erDiagram
   departments ||--o{ encounters : ""
   doctors ||--o{ encounters : ""
   appointments ||--o{ encounters : ""
+  departments ||--o{ equipment : ""
+  vendors ||--o{ equipment : ""
+  equipment ||--o{ equipment_jobs : ""
+  users ||--o{ equipment_jobs : ""
   vendors ||--o{ expenses : ""
   documents ||--o{ expenses : ""
   users ||--o{ expenses : ""
   patients ||--o{ feedback : ""
   encounters ||--o{ feedback : ""
   doctors ||--o{ feedback : ""
+  wards ||--o{ handovers : ""
+  users ||--o{ handovers : ""
+  users ||--o{ housekeeping_tasks : ""
+  patients ||--o{ incidents : ""
+  users ||--o{ incidents : ""
   patients ||--o{ insurance_claims : ""
   admissions ||--o{ insurance_claims : ""
   invoices ||--o{ insurance_claims : ""
@@ -86,16 +96,31 @@ erDiagram
   patients ||--o{ lab_results : ""
   documents ||--o{ lab_results : ""
   users ||--o{ lab_results : ""
+  employees ||--o{ leave_adjustments : ""
+  users ||--o{ leave_adjustments : ""
   employees ||--o{ leaves : ""
   users ||--o{ leaves : ""
   patients ||--o{ medical_summaries : ""
   users ||--o{ medical_summaries : ""
+  medicine_orders ||--o{ medicine_doses : ""
+  admissions ||--o{ medicine_doses : ""
+  patients ||--o{ medicine_doses : ""
+  users ||--o{ medicine_doses : ""
+  admissions ||--o{ medicine_orders : ""
+  encounters ||--o{ medicine_orders : ""
+  patients ||--o{ medicine_orders : ""
+  users ||--o{ medicine_orders : ""
+  medicines ||--o{ medicine_orders : ""
   users ||--o{ notifications : ""
   patients ||--o{ notifications : ""
   patients ||--o{ operations : ""
   admissions ||--o{ operations : ""
   doctors ||--o{ operations : ""
   users ||--o{ patients : ""
+  users ||--o{ pay_runs : ""
+  expenses ||--o{ pay_runs : ""
+  pay_runs ||--o{ pay_slips : ""
+  employees ||--o{ pay_slips : ""
   patients ||--o{ payments : ""
   invoices ||--o{ payments : ""
   users ||--o{ payments : ""
@@ -103,6 +128,8 @@ erDiagram
   encounters ||--o{ prescriptions : ""
   doctors ||--o{ prescriptions : ""
   prescriptions ||--o{ prescriptions : ""
+  patients ||--o{ privacy_requests : ""
+  users ||--o{ privacy_requests : ""
   vendors ||--o{ purchase_orders : ""
   users ||--o{ purchase_orders : ""
   payments ||--o{ refunds : ""
@@ -112,14 +139,25 @@ erDiagram
   permissions ||--o{ roles : ""
   departments ||--o{ services : ""
   users ||--o{ sessions : ""
+  employees ||--o{ staff_documents : ""
+  users ||--o{ staff_documents : ""
   medicines ||--o{ stock_batches : ""
   vendors ||--o{ stock_batches : ""
   purchase_orders ||--o{ stock_batches : ""
   medicines ||--o{ stock_movements : ""
   stock_batches ||--o{ stock_movements : ""
   users ||--o{ stock_movements : ""
+  store_items ||--o{ store_movements : ""
+  departments ||--o{ store_movements : ""
+  store_requests ||--o{ store_movements : ""
+  users ||--o{ store_movements : ""
+  departments ||--o{ store_requests : ""
+  users ||--o{ store_requests : ""
   departments ||--o{ users : ""
   departments ||--o{ wards : ""
+  users ||--o{ waste_bags : ""
+  waste_collections ||--o{ waste_bags : ""
+  users ||--o{ waste_collections : ""
 ```
 
 ## admissions
@@ -445,6 +483,33 @@ Indexes:
 
 - `{"patientId":1,"purpose":1,"createdAt":-1}`
 
+## data_breaches
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| noticedAt | date | yes |  |
+| happened | string |  |  |
+| what | string | yes |  |
+| data | string | yes |  |
+| people | number | yes |  |
+| effects | string |  |  |
+| measures | string |  |  |
+| boardToldAt | date |  |  |
+| reportSentAt | date |  |  |
+| peopleToldAt | date |  |  |
+| certToldAt | date |  |  |
+| status | string | yes | OPEN, CLOSED |
+| enteredBy | id of users | yes |  |
+| closedBy | id of users |  |  |
+| closedAt | date |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"status":1,"noticedAt":-1}`
+
 ## departments
 
 | Field | Type | Required | Values |
@@ -552,6 +617,7 @@ Indexes:
 | emergencyContact | object |  |  |
 | shift | string |  | MORNING, EVENING, NIGHT, GENERAL |
 | punchedAt | date |  |  |
+| pay | object |  |  |
 | _id | id |  |  |
 
 Indexes:
@@ -585,6 +651,57 @@ Indexes:
 - `{"kind":1,"status":1,"startedAt":-1}`
 - `{"doctorId":1,"startedAt":-1}`
 - `{"appointmentId":1}`, unique, only where `{"appointmentId":{"$type":"objectId"}}`
+
+## equipment
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| code | string | yes |  |
+| name | string | yes |  |
+| kind | string | yes | MEDICAL, LABORATORY, IMAGING, IT, FURNITURE, BUILDING, OTHER |
+| departmentId | id of departments |  |  |
+| place | string |  |  |
+| maker | string |  |  |
+| model | string |  |  |
+| serial | string |  |  |
+| vendorId | id of vendors |  |  |
+| boughtOn | string |  |  |
+| pricePaise | number |  |  |
+| warrantyUntil | string |  |  |
+| contractUntil | string |  |  |
+| calibrationUntil | string |  |  |
+| serviceEveryDays | number |  |  |
+| servicedOn | string |  |  |
+| status | string | yes | WORKING, IN_REPAIR, RETIRED |
+| note | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"code":1}`, unique
+- `{"status":1,"name":1}`
+
+## equipment_jobs
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| equipmentId | id of equipment | yes |  |
+| kind | string | yes | FAULT, SERVICE, CALIBRATION |
+| text | string | yes |  |
+| stopped | boolean |  |  |
+| reportedBy | id of users | yes |  |
+| status | string | yes | OPEN, DONE |
+| result | string |  |  |
+| doneOn | string |  |  |
+| doneBy | string |  |  |
+| costPaise | number |  |  |
+| closedBy | id of users |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"status":1,"createdAt":-1}`
+- `{"equipmentId":1,"createdAt":-1}`
 
 ## expenses
 
@@ -627,6 +744,24 @@ Indexes:
 - `{"status":1,"createdAt":-1}`
 - `{"encounterId":1,"patientId":1}`, unique, only where `{"encounterId":{"$type":"objectId"}}`
 
+## handovers
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| wardId | id of wards | yes |  |
+| day | string | yes |  |
+| shift | string | yes | MORNING, EVENING, NIGHT |
+| general | string |  |  |
+| patients | list of documentarrayelement |  |  |
+| by | id of users | yes |  |
+| takenBy | id of users |  |  |
+| takenAt | date |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"wardId":1,"createdAt":-1}`
+
 ## holidays
 
 | Field | Type | Required | Values |
@@ -660,6 +795,55 @@ Indexes:
 | about | string |  |  |
 | facilities | list of string |  |  |
 | hours | list of documentarrayelement |  |  |
+
+## housekeeping_tasks
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| kind | string | yes | CLEANING, SPILL, LAUNDRY, REPAIR, WASTE, OTHER |
+| place | string | yes |  |
+| text | string |  |  |
+| urgent | boolean |  |  |
+| askedBy | id of users | yes |  |
+| status | string | yes | OPEN, IN_WORK, DONE, CANCELLED |
+| worker | string |  |  |
+| startedAt | date |  |  |
+| doneAt | date |  |  |
+| closedBy | id of users |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"status":1,"urgent":-1,"createdAt":1}`
+- `{"createdAt":-1}`
+
+## incidents
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| kind | string | yes | MEDICINE, FALL, PRESSURE_SORE, INFECTION, NEEDLE_STICK, WRONG_PATIENT, BLOOD, EQUIPMENT, VIOLENCE, OTHER |
+| harm | string | yes | NEAR_MISS, NO_HARM, MINOR, SERIOUS, DEATH |
+| happenedAt | date | yes |  |
+| place | string | yes |  |
+| patientId | id of patients |  |  |
+| description | string | yes |  |
+| done | string |  |  |
+| reportedBy | id of users |  |  |
+| anonymous | boolean |  |  |
+| status | string | yes | NEW, IN_REVIEW, CLOSED |
+| cause | string |  |  |
+| lessons | string |  |  |
+| actions | list of documentarrayelement |  |  |
+| reviewedBy | id of users |  |  |
+| closedAt | date |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"status":1,"createdAt":-1}`
+- `{"reportedBy":1,"createdAt":-1}`
 
 ## insurance_claims
 
@@ -823,6 +1007,40 @@ Indexes:
 - `{"code":1}`, unique
 - `{"section":1,"active":1,"name":1}`
 
+## leave_adjustments
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| employeeId | id of employees | yes |  |
+| kind | string | yes | CASUAL, SICK, EARNED, MATERNITY |
+| year | number | yes |  |
+| days | number | yes |  |
+| reason | string | yes |  |
+| by | id of users | yes |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"employeeId":1,"year":1}`
+
+## leave_rules
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  |  |
+| startsIn | number |  | 1, 4 |
+| since | number |  |  |
+| countFreeDays | boolean |  |  |
+| employment | list of string |  |  |
+| CASUAL.days | number |  |  |
+| CASUAL.carry | number |  |  |
+| SICK.days | number |  |  |
+| SICK.carry | number |  |  |
+| EARNED.days | number |  |  |
+| EARNED.carry | number |  |  |
+| MATERNITY.days | number |  |  |
+| MATERNITY.carry | number |  |  |
+
 ## leaves
 
 | Field | Type | Required | Values |
@@ -875,6 +1093,64 @@ Indexes:
 Indexes:
 
 - `{"patientId":1,"version":-1}`, unique
+
+## medicine_doses
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| orderId | id of medicine_orders | yes |  |
+| admissionId | id of admissions | yes |  |
+| patientId | id of patients | yes |  |
+| dueAt | date |  |  |
+| status | string | yes | GIVEN, HELD, REFUSED, NOT_AVAILABLE |
+| at | date | yes |  |
+| by | id of users | yes |  |
+| checkedBy | id of users |  |  |
+| wristband | boolean |  |  |
+| note | string |  |  |
+| valid | boolean |  |  |
+| wrongBy | id of users |  |  |
+| wrongAt | date |  |  |
+| wrongReason | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"orderId":1,"dueAt":1}`, unique, only where `{"valid":true,"dueAt":{"$type":"date"}}`
+- `{"admissionId":1,"at":-1}`
+
+## medicine_orders
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| admissionId | id of admissions | yes |  |
+| encounterId | id of encounters | yes |  |
+| patientId | id of patients | yes |  |
+| orderedBy | id of users | yes |  |
+| name | string | yes |  |
+| medicineId | id of medicines |  |  |
+| dose | string | yes |  |
+| route | string | yes | ORAL, IV, IM, SC, INHALED, SKIN, EYE_EAR_NOSE, RECTAL, OTHER |
+| kind | string | yes | REGULAR, WHEN_NEEDED, ONCE |
+| times | list of number |  |  |
+| from | date | yes |  |
+| until | date |  |  |
+| reason | string |  |  |
+| hoursBetween | number |  |  |
+| mostPerDay | number |  |  |
+| instructions | string |  |  |
+| highRisk | boolean |  |  |
+| allergyOverride | string |  |  |
+| check | object |  |  |
+| stoppedAt | date |  |  |
+| stoppedBy | id of users |  |  |
+| stopReason | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"encounterId":1,"from":1}`
+- `{"admissionId":1,"stoppedAt":1}`
 
 ## medicines
 
@@ -1004,6 +1280,72 @@ Indexes:
 - `{"careTeam":1,"createdAt":-1}`
 - `{"status":1,"createdAt":-1}`
 
+## pay_rules
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | string |  |  |
+| parts | list of documentarrayelement |  |  |
+| restName | string |  |  |
+| payOpenDays | boolean |  |  |
+| pf | object |  |  |
+| esi | object |  |  |
+| professionalTax | object |  |  |
+
+## pay_runs
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| month | string | yes |  |
+| status | string | yes | DRAFT, APPROVED, PAID |
+| workedOnBy | list of ids of users |  |  |
+| preparedAt | date |  |  |
+| approvedBy | id of users |  |  |
+| approvedAt | date |  |  |
+| paidOn | string |  |  |
+| method | string |  | BANK, CASH, CHEQUE, UPI |
+| expenseId | id of expenses |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"month":1}`, unique
+
+## pay_slips
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| runId | id of pay_runs | yes |  |
+| month | string | yes |  |
+| employeeId | id of employees | yes |  |
+| number | string | yes |  |
+| name | string | yes |  |
+| designation | string |  |  |
+| employeeNumber | string |  |  |
+| monthDays | number |  |  |
+| employedDays | number |  |  |
+| openDays | number |  |  |
+| attendanceDays | number |  |  |
+| payDays | number | yes |  |
+| daysByHand | number |  |  |
+| note | string |  |  |
+| monthlyPaise | number | yes |  |
+| extras | list of documentarrayelement |  |  |
+| earnings | list of documentarrayelement |  |  |
+| deductions | list of documentarrayelement |  |  |
+| employer | list of documentarrayelement |  |  |
+| wagesPaise | number | yes |  |
+| grossPaise | number | yes |  |
+| netPaise | number | yes |  |
+| uan | string |  |  |
+| esiNumber | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"runId":1,"employeeId":1}`, unique
+- `{"employeeId":1,"month":-1}`
+
 ## payment_gateways
 
 | Field | Type | Required | Values |
@@ -1098,6 +1440,32 @@ Indexes:
 - `{"patientId":1,"signedAt":-1}`
 - `{"encounterId":1}`
 - `{"status":1,"signedAt":1}`
+
+## privacy_requests
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| kind | string | yes | ACCESS, CORRECTION, ERASURE, WITHDRAWAL, NOMINATION, GRIEVANCE |
+| patientId | id of patients |  |  |
+| name | string | yes |  |
+| contact | string | yes |  |
+| text | string | yes |  |
+| receivedOn | string | yes |  |
+| dueOn | string | yes |  |
+| identityChecked | string |  |  |
+| status | string | yes | NEW, IN_WORK, DONE, REFUSED |
+| answer | string |  |  |
+| answeredOn | string |  |  |
+| enteredBy | id of users | yes |  |
+| handledBy | id of users |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"status":1,"dueOn":1}`
+- `{"createdAt":-1}`
 
 ## purchase_orders
 
@@ -1198,6 +1566,36 @@ Indexes:
 - `{"pushToken":1}`
 - `{"expiresAt":1}`, deletes expired entries
 
+## staff_documents
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| employeeId | id of employees | yes |  |
+| kind | string | yes | REGISTRATION, QUALIFICATION, IDENTITY, CONTRACT, POLICE_CHECK, VACCINATION, TRAINING, PRIVILEGE, OTHER |
+| title | string | yes |  |
+| number | string |  |  |
+| issuedBy | string |  |  |
+| issuedOn | string |  |  |
+| expiresOn | string |  |  |
+| level | string |  | INDEPENDENT, SUPERVISED |
+| note | string |  |  |
+| file | object |  |  |
+| checkedBy | id of users |  |  |
+| checkedAt | date |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"employeeId":1,"kind":1}`
+- `{"expiresOn":1}`
+
+## staff_files
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| _id | id |  |  |
+| sealed | string | yes |  |
+
 ## stock_batches
 
 | Field | Type | Required | Values |
@@ -1237,6 +1635,67 @@ Indexes:
 - `{"batchId":1,"createdAt":-1}`
 - `{"medicineId":1,"createdAt":-1}`
 - `{"kind":1,"createdAt":-1}`
+
+## store_items
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| code | string | yes |  |
+| name | string | yes |  |
+| category | string |  |  |
+| unit | string | yes |  |
+| quantity | number | yes |  |
+| reorderLevel | number | yes |  |
+| costPaise | number | yes |  |
+| rack | string |  |  |
+| active | boolean |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"code":1}`, unique
+- `{"active":1,"name":1}`
+
+## store_movements
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| itemId | id of store_items | yes |  |
+| kind | string | yes | RECEIVED, ISSUED, RETURNED, DAMAGED, CORRECTION |
+| change | number | yes |  |
+| balance | number | yes |  |
+| costPaise | number |  |  |
+| departmentId | id of departments |  |  |
+| requestId | id of store_requests |  |  |
+| reason | string |  |  |
+| by | id of users | yes |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"itemId":1,"createdAt":-1}`
+- `{"createdAt":-1}`
+
+## store_requests
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| departmentId | id of departments | yes |  |
+| items | list of documentarrayelement |  |  |
+| note | string |  |  |
+| status | string | yes | NEW, ISSUED, REFUSED |
+| askedBy | id of users | yes |  |
+| closedBy | id of users |  |  |
+| closedAt | date |  |  |
+| answer | string |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"status":1,"createdAt":1}`
+- `{"askedBy":1,"createdAt":-1}`
 
 ## users
 
@@ -1299,6 +1758,50 @@ Indexes:
 Indexes:
 
 - `{"code":1}`, unique
+
+## waste_bags
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| day | string | yes |  |
+| category | string | yes | YELLOW, RED, WHITE, BLUE |
+| place | string | yes |  |
+| grams | number | yes |  |
+| barcode | string |  |  |
+| by | id of users | yes |  |
+| collectionId | id of waste_collections |  |  |
+| wrongReason | string |  |  |
+| wrongBy | id of users |  |  |
+| valid | boolean |  |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"collectionId":1,"createdAt":1}`
+- `{"day":-1,"category":1}`
+- `{"barcode":1}`, unique, only where `{"valid":true,"barcode":{"$type":"string"}}`
+
+## waste_collections
+
+| Field | Type | Required | Values |
+|---|---|---|---|
+| number | string | yes |  |
+| at | date | yes |  |
+| facility | string | yes |  |
+| vehicle | string | yes |  |
+| person | string | yes |  |
+| slip | string |  |  |
+| bags | number | yes |  |
+| grams | number | yes |  |
+| by | id of users | yes |  |
+| _id | id |  |  |
+
+Indexes:
+
+- `{"number":1}`, unique
+- `{"at":-1}`
 
 ## webhook_events
 

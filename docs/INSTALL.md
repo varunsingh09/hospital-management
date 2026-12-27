@@ -443,7 +443,7 @@ Passwords, tokens, login codes, keys and signatures are hidden with every settin
 npm test
 ```
 
-runs the 134 tests of the backend and 8 of the website on their own throw-away database; your data is not touched. Panel, website and apps are tested in a browser with 33 more:
+runs the 190 tests of the backend and 8 of the website on their own throw-away database; your data is not touched. Panel, website and apps are tested in a browser with 41 more:
 
 ```
 cd e2e && npm install && npx playwright install chromium && npm test

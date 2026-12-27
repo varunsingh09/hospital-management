@@ -34,6 +34,11 @@ The order is the one recommended in the brief. A step is ticked only when it is 
 - [x] Operations with safety checklist
 - [x] Ambulance: vehicles, calls, trips, price on the bill
 - [x] Billing: automatic charges, GST, invoices as PDF, advance, refunds with a second person, insurance claims
+- [x] Equipment, housekeeping, general store, biomedical waste register, data protection desk
+- [x] Import and export: Excel and CSV with filters and chosen columns, lists checked before they come in
+- [x] Medicine schedule of inpatients with second look and wristband, handover between shifts, incident reports
+- [x] Payroll: rules, month from the attendance, approval, payslips
+- [x] Leave balance, documents of employees with expiry, allowed procedures of surgeons
 - [x] HR, attendance, leave, expenses, dashboard figures, reports for Excel, feedback
 - [x] Razorpay and Cashfree in the backend, with signed reports of the gateway
 - [ ] Try Razorpay and Cashfree with real test accounts (needs your keys; so far only with a simulated gateway)

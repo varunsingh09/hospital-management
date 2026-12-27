@@ -7,7 +7,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-process.env.MONGOMS_DOWNLOAD_DIR ??= resolve('../.data/mongodb-program'); // the program that setup has downloaded
+process.env.RATE_PER_LOGIN = '2000'; /* the sorting tests ask for every column of every list */ process.env.MONGOMS_DOWNLOAD_DIR ??= resolve('../.data/mongodb-program'); // the program that setup has downloaded
 export async function boot(extra: Record<string, string> = {}) {
   const own = process.env.TEST_MONGODB_URL ? null : await MongoMemoryReplSet.create({ replSet: { count: 1, storageEngine: 'wiredTiger' } });
   Object.assign(process.env, { MONGODB_URL: own ? own.getUri('hms_test') : process.env.TEST_MONGODB_URL, REDIS_URL: '', LOG_LEVEL: 'off', LOG_DIR: '', BACKUP_DIR: mkdtempSync(join(tmpdir(), 'hms-backup-')), BACKUP_COPY_DIR: '', TRUST_PROXY_HOPS: '1', TEST_LOGIN_CODE: '', MFA_ROLES: 'HOSPITAL_ADMIN', LOCK_MINUTES: '15', ...extra });
@@ -34,7 +34,7 @@ export async function boot(extra: Record<string, string> = {}) {
 }
 /** Sorts every list by each of its columns, both ways: the rows stay the same ones. */
 export async function everyOrder(get: (path: string) => Promise<{ status: number; body: any }>, p: string) {
-  for (const path of ['/patients', `/patients/${p}/access-log`, '/staff', '/audit-logs', '/server-logs', '/ambulance-trips', '/invoices', '/refunds', '/claims', '/leaves', '/expenses', '/feedback', '/services', '/appointments', '/admissions', '/lab/orders', '/medicines', '/purchase-orders', '/pharmacy/queue', '/notifications', '/messages']) {
+  for (const path of ['/patients', `/patients/${p}/access-log`, '/staff', '/audit-logs', '/server-logs', '/ambulance-trips', '/invoices', '/refunds', '/claims', '/leaves', '/incidents', '/equipment', '/equipment-jobs', '/store-items', '/store-requests', '/waste/bags', '/waste/collections', '/privacy-requests', '/data-breaches', '/expenses', '/feedback', '/services', '/appointments', '/admissions', '/lab/orders', '/medicines', '/purchase-orders', '/pharmacy/queue', '/notifications', '/messages']) {
     const wrong = await get(`${path}?sort=password`); if (wrong.status === 404) assert.fail(path); assert.equal(wrong.status, 400, path); const columns = wrong.body.message.split(': ')[1].split(', ');
     const all = (await get(`${path}?limit=100`)).body.items.map((x: any) => x.id).sort();
     for (const c of columns) for (const s of [c, `-${c}`]) { const r = await get(`${path}?limit=100&sort=${s}`); assert.equal(r.status, 200, `${path} ${s} ${JSON.stringify(r.body)}`); if (!path.includes('log')) assert.deepEqual(r.body.items.map((x: any) => x.id).sort(), all, `${path} ${s}`); }

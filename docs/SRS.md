@@ -32,7 +32,11 @@ Super admin (owner), hospital admin, doctor, receptionist, nurse, pharmacist, la
 | Billing, payments, refunds | Bill from all modules, GST, advance; Razorpay and Cashfree connected and switched in the panel | Amounts from the server only; signed webhooks; each payment counts once; final bills never change; payment keys only by the super admin, never shown again | built (gateways not yet tried with real accounts) |
 | Insurance, TPA | Pre-authorisation, claim, settlement | Needs the patient's consent for sharing | built (documents are sent outside the system) |
 | Attendance | Check-in by staff, board, register, corrections, shifts | One entry per person and day; nobody corrects the own one | built (no fingerprint machine) |
-| HR, leave, accounts | Employees, leave, expenses, income and result | Nobody approves the own request | built (no payroll) |
+| Upkeep | Equipment with faults and services, housekeeping, general store with requests | Stock never below zero; a request is given out once | built |
+| Law | Biomedical waste by colour with handing over, data requests, data breaches | 48 hours for waste, 90 days for requests, 72 hours for a breach report | built; sends nothing to authorities |
+| Import and export | Any list or report as Excel or CSV with filters and columns; master data from a file | Within the rights of the role; every download is recorded | built |
+| Patient safety | Medicine schedule with second look, handover, incidents | An allergy or a wrong wristband stops a dose | built |
+| HR, leave, accounts | Employees, leave with balance, documents with expiry, allowed procedures of surgeons, payroll with payslips, expenses, income and result | Nobody approves the own request | built |
 | Feedback, reports, notifications | SMS, email, WhatsApp, push | No medical details in a message | built (push not yet tried with a real Firebase project) |
 | Website, patient app, staff app | Booking, payment, records, consent; queue, notes, prescriptions, vitals, duty plan | Patients see only the own family; a time is booked once | built (not yet run on real phones) |
 

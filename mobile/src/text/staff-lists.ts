@@ -1,6 +1,7 @@
 /** Every text of src/staff/lists.tsx. Change the words here; the names on the left stay. */
 import type { Part } from './common';
 export const TEXT = {
+  medicineRound: 'Medicine round',
   expected: 'Expected',
   withYou: 'With you',
   didNotCome: 'Did not come',

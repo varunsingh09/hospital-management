@@ -27,6 +27,12 @@ import { FacilityController } from './modules/facility.js';
 import { HospitalController, StaffController } from './modules/hospital.js';
 import { LaboratoryController, MyResultsController } from './modules/laboratory.js';
 import { AccountsController, HrController, InsuranceController, MyFeedbackController, OperationsController } from './modules/office.js';
+import { HandoverController, IncidentsController, MedicinesController } from './modules/safety.js';
+import { EquipmentController, HousekeepingController, StoreController, WasteController } from './modules/upkeep.js';
+import { PrivacyController } from './modules/privacy.js';
+import { DataController } from './modules/data.js';
+import { PayrollController } from './modules/payroll.js';
+import { StaffRecordsController } from './modules/staff.js';
 import { PharmacyController } from './modules/pharmacy.js';
 import { WebsiteController } from './modules/website.js';
 import { MessagesController, NotificationsController, WhatsAppWebhook } from './modules/notifications.js';
@@ -35,7 +41,7 @@ import { MyPatientsController, PatientsController } from './modules/patients.js'
 
 @Module({
   imports: [JwtModule.register({ global: true, secret: config.jwtSecret, verifyOptions: { algorithms: ['HS256'] } })],
-  controllers: [HospitalController, AttendanceController, BackupController, GatewaysController, PlacesController, AmbulanceController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, LaboratoryController, PharmacyController, BillingController, InsuranceController, OperationsController, HrController, AccountsController, MessagesController, WhatsAppWebhook, PaymentWebhooks, WebsiteController, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, MyResultsController, MyBillingController, MyFeedbackController, StaffController],
+  controllers: [HospitalController, AttendanceController, BackupController, GatewaysController, PlacesController, AmbulanceController, FacilityController, DoctorsController, AppointmentsController, QueueController, EncountersController, AdmissionsController, EmergencyController, NotificationsController, LaboratoryController, PharmacyController, BillingController, InsuranceController, OperationsController, HrController, StaffRecordsController, PayrollController, DataController, EquipmentController, HousekeepingController, StoreController, WasteController, PrivacyController, MedicinesController, HandoverController, IncidentsController, AccountsController, MessagesController, WhatsAppWebhook, PaymentWebhooks, WebsiteController, AuthController, MeController, PatientsController, MyPatientsController, MyAppointmentsController, MyRecordsController, MyResultsController, MyBillingController, MyFeedbackController, StaffController],
   providers: [{ provide: APP_FILTER, useClass: ErrorFilter }, { provide: APP_GUARD, useClass: RateGuard }, { provide: APP_GUARD, useClass: AuthGuard }, AuthService, SmsSender],
 })
 export class AppModule { async onModuleDestroy() { await stopLive(); await mongoose.disconnect(); } }

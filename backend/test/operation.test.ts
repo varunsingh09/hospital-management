@@ -88,7 +88,7 @@ describe('API documentation', () => {
     const doc = await (await page('help/api/openapi.json')).json() as any; const tags = doc.tags.map((x: any) => x.name); const ids = new Set(); let n = 0;
     for (const [path, methods] of Object.entries<any>(doc.paths)) for (const [m, op] of Object.entries<any>(methods)) {
       const name = `${m} ${path}`; n++; assert.ok(op.summary && op.description && tags.includes(op.tags[0]), name); assert.ok(op.responses[429] && (!op.security || op.responses[401]), name); ids.add(op.operationId);
-      assert.ok((op.parameters ?? []).every((x: any) => ['path', 'query'].includes(x.in)), `${name} asks for a header, which blocks Execute`); if (op.requestBody) assert.ok(op.requestBody.content['application/json'].example, `${name} has no example body`);
+      assert.ok((op.parameters ?? []).every((x: any) => ['path', 'query'].includes(x.in)), `${name} asks for a header, which blocks Execute`); if (op.requestBody) assert.ok(op.requestBody.content['application/json']?.example ?? (op.requestBody.content['application/pdf'] ?? op.requestBody.content['application/octet-stream'])?.schema.format === 'binary', `${name} has no example body`);
       const ok = Object.keys(op.responses).find((c) => c.startsWith('2'))!; if (ok !== '204') { const [type, x] = Object.entries<any>(op.responses[ok].content ?? {})[0] ?? []; assert.ok(type === 'application/json' ? x.example !== undefined : x?.schema.format === 'binary', `${name} has no example: run npm run document-api`); }
     }
     assert.equal(ids.size, n);

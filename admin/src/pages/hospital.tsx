@@ -8,6 +8,8 @@ import { May, FormButton, List, need, Page, Problem, Status, useAction, useMe, u
 import { MyAttendance } from './attendance';
 import { Security } from './login';
 import { MyLeave } from './office';
+import { MyPapers } from './staff';
+import { MyPayslips } from './payroll';
 import { COMMON } from '../text/common';
 import { TEXT } from '../text/hospital';
 
@@ -75,6 +77,6 @@ export function ServerLogPage() {
 export function MyLogin() {
   const me = useMe(); const action = useAction(); const q = useQuery({ queryKey: ['sessions'], queryFn: () => api<any[]>('GET', '/me/sessions') });
   return <Page title={COMMON.myLogin} actions={<FormButton label={TEXT.changePassword} title={TEXT.changeMyPassword} done={TEXT.passwordChangedYourOtherLoginsHave} path="/me/password" convert={(v) => ({ current: v.current, next: v.next })}><Form.Item name="current" label={TEXT.presentPassword} rules={need(TEXT.enterYourPresentPassword)}><Input.Password autoComplete="current-password" /></Form.Item><Form.Item name="next" label={TEXT.newPassword} rules={[{ required: true, min: 12, message: TEXT.atLeast12Characters }]}><Input.Password autoComplete="new-password" /></Form.Item><Form.Item name="again" label={TEXT.newPasswordAgain} dependencies={['next']} rules={[({ getFieldValue }) => ({ validator: async (_, v) => { if (v !== getFieldValue('next')) throw new Error(TEXT.theTwoPasswordsAreDifferent); } })]}><Input.Password autoComplete="new-password" /></Form.Item></FormButton>}>
-    <p>{me.name}, {me.roleName}, {me.email}</p><MyAttendance /><MyLeave /><Security mfa={me.mfa} />
+    <p>{me.name}, {me.roleName}, {me.email}</p><MyAttendance /><MyLeave /><MyPayslips /><MyPapers /><Security mfa={me.mfa} />
     <section className="block"><h3>{TEXT.whereIAmLoggedIn}</h3><Grid rowKey="id" size="small" loading={q.isPending} dataSource={q.data} columns={[{ title: TEXT.device, dataIndex: 'device', render: (v) => <span style={{ whiteSpace: 'normal' }}>{v?.slice(0, 90) || TEXT.unknown}</span> }, { title: COMMON.address, dataIndex: 'ip' }, { title: TEXT.lastUsed, dataIndex: 'lastUsedAt', render: when }, { title: '', render: (_, s) => s.current ? <Tag color="green">{TEXT.thisOne}</Tag> : <Button size="small" onClick={() => action.mutate({ method: 'DELETE', path: `/me/sessions/${s.id}`, done: TEXT.loginEnded })}>{TEXT.end}</Button> }]} /></section></Page>;
 }

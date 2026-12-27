@@ -20,7 +20,7 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Inpatients | Admit, move and discharge patients | yes | yes | yes | yes |  |  |  |  |  |  |
 | Inpatients | Receive and sort emergency patients | yes | yes | yes | yes | yes |  |  |  |  |  |
 | Inpatients | Set up wards and beds | yes | yes |  |  |  |  |  |  |  |  |
-| Inpatients | Record vitals and nursing notes | yes |  | yes |  | yes |  |  |  |  |  |
+| Inpatients | Record vitals, nursing notes, medicines given and handovers | yes |  | yes |  | yes |  |  |  |  |  |
 | Inpatients | Plan operations | yes | yes | yes |  |  |  |  |  |  |  |
 | Ambulance | See ambulances and trips | yes | yes | yes | yes | yes |  |  |  |  |  |
 | Ambulance | Take calls and send ambulances | yes | yes |  | yes | yes |  |  |  |  |  |
@@ -43,15 +43,23 @@ Patients have none of these rights: the app gives them only their own profiles.
 | Staff | See staff | yes | yes |  |  |  |  |  |  |  | yes |
 | Staff | Create and change staff logins | yes | yes |  |  |  |  |  |  |  | yes |
 | Staff | See and correct attendance, decide about corrections | yes | yes |  |  |  |  |  |  |  | yes |
-| Staff | Attendance, leave and salaries | yes | yes |  |  |  |  |  |  |  | yes |
+| Staff | Attendance, leave, salaries, payroll and papers of employees | yes | yes |  |  |  |  |  |  |  | yes |
 | Hospital | Change departments | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | Change services and prices | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | Change doctor profiles and schedules | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | Change the public website | yes | yes |  |  |  |  |  |  |  |  |
+| Upkeep | Equipment: add, repair, service | yes | yes |  |  |  |  |  |  |  |  |
+| Upkeep | Work on housekeeping tasks and clean beds | yes | yes |  | yes | yes |  |  |  |  |  |
+| Upkeep | General store: stock and requests | yes | yes |  |  |  |  |  |  |  |  |
+| Upkeep | Enter biomedical waste | yes | yes |  |  | yes |  | yes |  |  |  |
+| Upkeep | Hand waste over to the treatment facility | yes | yes |  |  |  |  |  |  |  |  |
+| System | Data protection: requests and data breaches | yes | yes |  |  |  |  |  |  |  |  |
+| Hospital | See and work on incident reports | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | Read patient feedback | yes | yes |  |  |  |  |  |  |  |  |
 | Messages | Send announcements | yes | yes |  |  |  |  |  |  |  |  |
 | Messages | Set up automatic messages and see what was sent | yes | yes |  |  |  |  |  |  |  |  |
 | Hospital | See dashboard and patient reports | yes | yes |  |  |  |  |  |  | yes |  |
+| System | Import and export files, within the other rights | yes | yes |  |  |  |  |  |  |  |  |
 | System | Change hospital settings | yes | yes |  |  |  |  |  |  |  |  |
 | System | Change what each role may do | yes |  |  |  |  |  |  |  |  |  |
 | System | Read the audit log | yes | yes |  |  |  |  |  |  |  |  |

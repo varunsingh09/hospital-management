@@ -30,6 +30,16 @@ Try requests in the browser at http://localhost:4000/docs (address, login and on
 - [Billing](#billing)
 - [Insurance](#insurance)
 - [Operations](#operations)
+- [Medicine schedule](#medicine-schedule)
+- [Handover](#handover)
+- [Incidents](#incidents)
+- [Equipment](#equipment)
+- [Housekeeping](#housekeeping)
+- [General store](#general-store)
+- [Biomedical waste](#biomedical-waste)
+- [Data protection](#data-protection)
+- [Import and export](#import-and-export)
+- [Payroll](#payroll)
 - [Staff matters](#staff-matters)
 - [Website](#website)
 - [Accounts and reports](#accounts-and-reports)
@@ -121,10 +131,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ff86e7ed49a9fe373f514...",
+  "refreshToken": "6b30ca5ae09f6d516f51b1e1...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ff86c0dbdebe5e4d9a77e",
+    "id": "6b30ca56ace94785cfe77f2b",
     "role": "SUPER_ADMIN",
     "name": "Hospital owner",
     "email": "owner@test.local",
@@ -160,10 +170,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ff86e7ed49a9fe373f51d...",
+  "refreshToken": "6b30ca5be09f6d516f51b1ea...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ff86c0dbdebe5e4d9a77e",
+    "id": "6b30ca56ace94785cfe77f2b",
     "role": "SUPER_ADMIN",
     "name": "Hospital owner",
     "email": "owner@test.local",
@@ -219,10 +229,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ff86e7ed49a9fe373f521...",
+  "refreshToken": "6b30ca5be09f6d516f51b1ee...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ff86ed6ba98bb5dbc75e3",
+    "id": "6b30ca5b4411f3dbe8378b06",
     "role": "PATIENT",
     "name": null,
     "email": null,
@@ -256,10 +266,10 @@ Answer: `200`, shortened
 ```json
 {
   "accessToken": "eyJhbGciOiJIUzI1NiIsInR5...",
-  "refreshToken": "6b2ff86e7ed49a9fe373f518...",
+  "refreshToken": "6b30ca5ae09f6d516f51b1e5...",
   "expiresInSeconds": 900,
   "user": {
-    "id": "6b2ff86c0dbdebe5e4d9a7ac",
+    "id": "6b30ca56ace94785cfe77f59",
     "role": "RECEPTIONIST",
     "name": "Pooja Nair",
     "email": "reception@test.local",
@@ -296,7 +306,7 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ff86c0dbdebe5e4d9a7ac",
+  "id": "6b30ca56ace94785cfe77f59",
   "role": "RECEPTIONIST",
   "roleName": "Receptionist",
   "worksAs": "OTHER",
@@ -349,11 +359,11 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff86e7ed49a9fe373f518",
+    "id": "6b30ca5ae09f6d516f51b1e5",
     "device": "curl/8.5.0",
     "ip": "127.0.0.1",
-    "lastUsedAt": "2026-12-26T17:25:02.551Z",
-    "createdAt": "2026-12-26T17:25:02.363Z",
+    "lastUsedAt": "2026-12-27T08:20:43.057Z",
+    "createdAt": "2026-12-27T08:20:42.730Z",
     "current": true
   }
 ]
@@ -403,7 +413,7 @@ Answer: `200`, shortened
 
 ```json
 {
-  "secret": "H5RUR2BFSMANXFNOIF6RG5KWRSJCTB3F",
+  "secret": "3TRI52UVA4HCWNVB6GB53YX6URHUBTWY",
   "uri": "otpauth://totp/Hospital%..."
 }
 ```
@@ -434,10 +444,10 @@ Answer: `200`, shortened
 ```json
 {
   "recoveryCodes": [
-    "cc9005d4f9",
-    "dd4374226a",
-    "69f4e1df6c",
-    "c46b823570"
+    "009bb91b94",
+    "45e574c6e6",
+    "65a911c619",
+    "bedbbbcd82"
   ]
 }
 ```
@@ -460,7 +470,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a803",
+    "id": "6b30ca57ace94785cfe77fb0",
     "plate": "KA01AA0001",
     "name": "Ambulance 1",
     "kind": "ADVANCED",
@@ -470,19 +480,19 @@ Answer: `200`, shortened
     "baseFarePaise": 150000,
     "freeKm": 10,
     "perKmPaise": 4000,
-    "insuranceUntil": "2027-07-14",
-    "fitnessUntil": "2027-10-22",
-    "pollutionUntil": "2027-01-15",
+    "insuranceUntil": "2027-07-15",
+    "fitnessUntil": "2027-10-23",
+    "pollutionUntil": "2027-01-16",
     "outOfService": false,
     "active": true,
-    "createdAt": "2026-12-26T17:25:00.802Z",
-    "updatedAt": "2026-12-26T17:25:00.802Z",
+    "createdAt": "2026-12-27T08:20:39.643Z",
+    "updatedAt": "2026-12-27T08:20:39.643Z",
     "state": "FREE",
     "trip": null,
     "papers": [
       {
         "paper": "pollution",
-        "until": "2027-01-15",
+        "until": "2027-01-16",
         "over": false
       }
     ]
@@ -516,7 +526,7 @@ Body:
 curl -X POST "$API/ambulances" \
   -H "Authorization: Bearer $ADMIN" \
   -H "Content-Type: application/json" \
-  -d '{"plate":"KA05MH2020","name":"Ambulance 3","kind":"BASIC","driver":"Ganesh Rao","driverMobile":"+919812300011","baseFarePaise":90000,"freeKm":10,"perKmPaise":2500,"insuranceUntil":"2027-07-14"}'
+  -d '{"plate":"KA05MH2020","name":"Ambulance 3","kind":"BASIC","driver":"Ganesh Rao","driverMobile":"+919812300011","baseFarePaise":90000,"freeKm":10,"perKmPaise":2500,"insuranceUntil":"2027-07-15"}'
 ```
 
 Answer: `201`
@@ -531,12 +541,12 @@ Answer: `201`
   "baseFarePaise": 90000,
   "freeKm": 10,
   "perKmPaise": 2500,
-  "insuranceUntil": "2027-07-14",
+  "insuranceUntil": "2027-07-15",
   "outOfService": false,
   "active": true,
-  "id": "6b2ff8727ed49a9fe373f601",
-  "createdAt": "2026-12-26T17:25:06.931Z",
-  "updatedAt": "2026-12-26T17:25:06.931Z"
+  "id": "6b30ca63e09f6d516f51b2e6",
+  "createdAt": "2026-12-27T08:20:51.548Z",
+  "updatedAt": "2026-12-27T08:20:51.548Z"
 }
 ```
 
@@ -567,7 +577,7 @@ Body:
 curl -X PATCH "$API/ambulances/$AMBULANCE" \
   -H "Authorization: Bearer $ADMIN" \
   -H "Content-Type: application/json" \
-  -d '{"equipment":"Oxygen, stretcher","fitnessUntil":"2027-03-26"}'
+  -d '{"equipment":"Oxygen, stretcher","fitnessUntil":"2027-03-27"}'
 ```
 
 Answer: `204`, no content.
@@ -588,7 +598,7 @@ Query:
 | `ambulanceId` | text | no |  |
 
 ```bash
-curl "$API/ambulance-trips?day=2026-12-26" \
+curl "$API/ambulance-trips?day=2026-12-27" \
   -H "Authorization: Bearer $DESK"
 ```
 
@@ -598,7 +608,7 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f604",
+      "id": "6b30ca63e09f6d516f51b2e9",
       "number": "AM26-000001",
       "kind": "PICKUP",
       "urgent": true,
@@ -611,27 +621,27 @@ Answer: `200`
       "status": "COMPLETED",
       "open": false,
       "busy": false,
-      "takenBy": "6b2ff86c0dbdebe5e4d9a7ac",
-      "createdAt": "2026-12-26T17:25:06.977Z",
-      "updatedAt": "2026-12-26T17:25:07.113Z",
-      "ambulanceId": "6b2ff8727ed49a9fe373f601",
-      "assignedAt": "2026-12-26T17:25:07.000Z",
+      "takenBy": "6b30ca56ace94785cfe77f59",
+      "createdAt": "2026-12-27T08:20:51.637Z",
+      "updatedAt": "2026-12-27T08:20:51.876Z",
+      "ambulanceId": "6b30ca63e09f6d516f51b2e6",
+      "assignedAt": "2026-12-27T08:20:51.674Z",
       "attendant": "Mary Thomas",
       "driver": "Ganesh Rao",
       "driverMobile": "+919812300011",
-      "leftAt": "2026-12-26T17:25:07.046Z",
-      "onBoardAt": "2026-12-26T17:25:07.066Z",
-      "endedAt": "2026-12-26T17:25:07.089Z",
+      "leftAt": "2026-12-27T08:20:51.746Z",
+      "onBoardAt": "2026-12-27T08:20:51.783Z",
+      "endedAt": "2026-12-27T08:20:51.823Z",
       "farePaise": 101250,
       "km": 14.5,
-      "patientId": "6b2ff8707ed49a9fe373f56e",
+      "patientId": "6b30ca5de09f6d516f51b23b",
       "ambulance": {
-        "id": "6b2ff8727ed49a9fe373f601",
+        "id": "6b30ca63e09f6d516f51b2e6",
         "plate": "KA05MH2020",
         "name": "Ambulance 3"
       },
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -690,10 +700,10 @@ Answer: `201`
   "status": "REQUESTED",
   "open": true,
   "busy": false,
-  "takenBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "id": "6b2ff8727ed49a9fe373f604",
-  "createdAt": "2026-12-26T17:25:06.977Z",
-  "updatedAt": "2026-12-26T17:25:06.977Z"
+  "takenBy": "6b30ca56ace94785cfe77f59",
+  "id": "6b30ca63e09f6d516f51b2e9",
+  "createdAt": "2026-12-27T08:20:51.637Z",
+  "updatedAt": "2026-12-27T08:20:51.637Z"
 }
 ```
 
@@ -804,9 +814,7 @@ Answer: `200`
   "here": true,
   "checkedIn": false,
   "since": null,
-  "shift": "GENERAL",
-  "begins": "2026-12-26T03:30:00.000Z",
-  "ends": "2026-12-26T12:30:00.000Z",
+  "shift": "OFF",
   "month": "2026-12",
   "days": {
     "2026-12-01": {
@@ -1168,12 +1176,12 @@ Answer: `200`
     "leave": 0,
     "unpaidLeave": 0,
     "holidays": 0,
-    "weekOff": 3,
+    "weekOff": 4,
     "open": 23,
     "late": 0,
     "lateMinutes": 0,
     "workedMinutes": 0,
-    "payDays": 3
+    "payDays": 4
   },
   "requests": []
 }
@@ -1192,11 +1200,11 @@ Answer: `200`
 
 ```json
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "shift": "GENERAL",
   "checkedIn": true,
-  "at": "2026-12-26T17:25:09.046Z",
-  "lateMinutes": 835,
+  "at": "2026-12-27T08:20:58.940Z",
+  "lateMinutes": 0,
   "workedMinutes": 0
 }
 ```
@@ -1214,11 +1222,11 @@ Answer: `200`
 
 ```json
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "shift": "GENERAL",
   "checkedIn": false,
-  "at": "2026-12-26T17:26:10.100Z",
-  "lateMinutes": 835,
+  "at": "2026-12-27T08:22:00.028Z",
+  "lateMinutes": 0,
   "workedMinutes": 1
 }
 ```
@@ -1241,22 +1249,22 @@ Body:
 curl -X POST "$API/me/attendance/corrections" \
   -H "Authorization: Bearer $DOCTOR" \
   -H "Content-Type: application/json" \
-  -d '{"day":"2026-12-25","in":"09:00","out":"18:00","reason":"Forgot to check in"}'
+  -d '{"day":"2026-12-26","in":"09:00","out":"18:00","reason":"Forgot to check in"}'
 ```
 
 Answer: `201`
 
 ```json
 {
-  "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
-  "day": "2026-12-25",
-  "inAt": "2026-12-25T03:30:00.000Z",
-  "outAt": "2026-12-25T12:30:00.000Z",
+  "employeeId": "6b30ca57ace94785cfe77f9a",
+  "day": "2026-12-26",
+  "inAt": "2026-12-26T03:30:00.000Z",
+  "outAt": "2026-12-26T12:30:00.000Z",
   "reason": "Forgot to check in",
   "status": "REQUESTED",
-  "id": "6b2ff8757ed49a9fe373f648",
-  "createdAt": "2026-12-26T17:25:09.076Z",
-  "updatedAt": "2026-12-26T17:25:09.076Z"
+  "id": "6b30ca6be09f6d516f51b372",
+  "createdAt": "2026-12-27T08:20:59.007Z",
+  "updatedAt": "2026-12-27T08:20:59.007Z"
 }
 ```
 
@@ -1271,7 +1279,7 @@ Query:
 | `day` | text | no |  |
 
 ```bash
-curl "$API/attendance/day?day=2026-12-26" \
+curl "$API/attendance/day?day=2026-12-27" \
   -H "Authorization: Bearer $HR"
 ```
 
@@ -1279,19 +1287,19 @@ Answer: `200`, shortened
 
 ```json
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "counts": {
     "all": 7,
     "hereNow": 2,
     "came": 2,
-    "late": 2,
+    "late": 0,
     "leave": 0,
-    "missing": 5,
+    "missing": 0,
     "requests": 0
   },
   "items": [
     {
-      "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
+      "employeeId": "6b30ca57ace94785cfe77f9a",
       "number": "EMP26-000001",
       "name": "Dr Arjun Iyer",
       "designation": "Consultant",
@@ -1299,10 +1307,10 @@ Answer: `200`, shortened
       "hereNow": true,
       "status": "PRESENT",
       "shift": "GENERAL",
-      "inAt": "2026-12-26T17:25:09.046Z",
+      "inAt": "2026-12-27T08:20:58.940Z",
       "outAt": null,
       "workedMinutes": 0,
-      "lateMinutes": 835,
+      "lateMinutes": 0,
       "earlyMinutes": 0,
       "forgot": false,
       "byHand": false,
@@ -1335,7 +1343,7 @@ Answer: `200`, shortened
   "month": "2026-12",
   "items": [
     {
-      "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
+      "employeeId": "6b30ca57ace94785cfe77f9a",
       "number": "EMP26-000001",
       "name": "Dr Arjun Iyer",
       "designation": "Consultant",
@@ -1653,10 +1661,23 @@ Answer: `200`, shortened
           "holiday": null
         },
         "2026-12-25": {
+          "status": "OPEN",
+          "shift": null,
+          "inAt": null,
+          "outAt": null,
+          "workedMinutes": 0,
+          "lateMinutes": 0,
+          "earlyMinutes": 0,
+          "forgot": false,
+          "byHand": false,
+          "note": null,
+          "holiday": null
+        },
+        "2026-12-26": {
           "status": "PRESENT",
           "shift": "GENERAL",
-          "inAt": "2026-12-25T03:30:00.000Z",
-          "outAt": "2026-12-25T12:30:00.000Z",
+          "inAt": "2026-12-26T03:30:00.000Z",
+          "outAt": "2026-12-26T12:30:00.000Z",
           "workedMinutes": 540,
           "lateMinutes": 0,
           "earlyMinutes": 0,
@@ -1665,23 +1686,10 @@ Answer: `200`, shortened
           "note": "Forgot to check in",
           "holiday": null
         },
-        "2026-12-26": {
+        "2026-12-27": {
           "status": "PRESENT",
           "shift": "GENERAL",
-          "inAt": "2026-12-26T17:25:09.046Z",
-          "outAt": null,
-          "workedMinutes": 0,
-          "lateMinutes": 835,
-          "earlyMinutes": 0,
-          "forgot": false,
-          "byHand": false,
-          "note": null,
-          "holiday": null
-        },
-        "2026-12-27": {
-          "status": "WEEK_OFF",
-          "shift": null,
-          "inAt": null,
+          "inAt": "2026-12-27T08:20:58.940Z",
           "outAt": null,
           "workedMinutes": 0,
           "lateMinutes": 0,
@@ -1700,9 +1708,9 @@ Answer: `200`, shortened
         "unpaidLeave": 0,
         "holidays": 0,
         "weekOff": 3,
-        "open": 21,
-        "late": 1,
-        "lateMinutes": 835,
+        "open": 22,
+        "late": 0,
+        "lateMinutes": 0,
         "workedMinutes": 540,
         "payDays": 5
       }
@@ -1755,11 +1763,11 @@ Answer: `200`
 
 ```json
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "shift": "GENERAL",
   "checkedIn": true,
-  "at": "2026-12-26T17:25:09.199Z",
-  "lateMinutes": 835,
+  "at": "2026-12-27T08:20:59.234Z",
+  "lateMinutes": 0,
   "workedMinutes": 0
 }
 ```
@@ -1787,7 +1795,7 @@ curl -X PUT "$API/attendance/entry" \
   -d @- <<EOF
 {
   "employeeId": "$EMPLOYEE",
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "shift": "NIGHT",
   "in": "21:00",
   "out": "07:00",
@@ -1812,18 +1820,18 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8757ed49a9fe373f648",
-    "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
-    "day": "2026-12-25",
-    "inAt": "2026-12-25T03:30:00.000Z",
-    "outAt": "2026-12-25T12:30:00.000Z",
+    "id": "6b30ca6be09f6d516f51b372",
+    "employeeId": "6b30ca57ace94785cfe77f9a",
+    "day": "2026-12-26",
+    "inAt": "2026-12-26T03:30:00.000Z",
+    "outAt": "2026-12-26T12:30:00.000Z",
     "reason": "Forgot to check in",
     "status": "REQUESTED",
-    "createdAt": "2026-12-26T17:25:09.076Z",
-    "updatedAt": "2026-12-26T17:25:09.076Z",
+    "createdAt": "2026-12-27T08:20:59.007Z",
+    "updatedAt": "2026-12-27T08:20:59.007Z",
     "employee": {
-      "id": "6b2ff86c0dbdebe5e4d9a7ed",
-      "userId": "6b2ff86c0dbdebe5e4d9a7aa",
+      "id": "6b30ca57ace94785cfe77f9a",
+      "userId": "6b30ca56ace94785cfe77f57",
       "employeeNumber": "EMP26-000001",
       "name": "Dr Arjun Iyer",
       "designation": "Consultant"
@@ -2032,11 +2040,11 @@ Answer: `200`, shortened
   "running": null,
   "items": [
     {
-      "name": "hms-20261226-225511-manual.hmsbackup",
-      "bytes": 997365,
-      "at": "2026-12-26T17:25:11.000Z",
+      "name": "hms-20261227-135102-manual.hmsbackup",
+      "bytes": 1004413,
+      "at": "2026-12-27T08:21:02.000Z",
       "kind": "MANUAL",
-      "records": 15861,
+      "records": 15966,
       "by": "Hospital owner",
       "warning": null
     }
@@ -2058,7 +2066,7 @@ Answer: `202`
 
 ```json
 {
-  "id": "6b2ff8757ed49a9fe373f650"
+  "id": "6b30ca6be09f6d516f51b37a"
 }
 ```
 
@@ -2109,8 +2117,8 @@ Answer: `200`
 
 ```json
 {
-  "at": "2026-12-26T17:25:11.969Z",
-  "records": 15861,
+  "at": "2026-12-27T08:21:02.195Z",
+  "records": 15966,
   "patients": 16
 }
 ```
@@ -2136,7 +2144,7 @@ Answer: `202`
 
 ```json
 {
-  "id": "6b2ff8b27ed49a9fe373f65b"
+  "id": "6b30caa8e09f6d516f51b385"
 }
 ```
 
@@ -2314,7 +2322,7 @@ Answer: `200`, shortened
 {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-26T17:25:00.097Z",
+  "createdAt": "2026-12-27T08:20:38.564Z",
   "facilities": [
     "Emergency, day and night",
     "Ambulance",
@@ -2330,7 +2338,7 @@ Answer: `200`, shortened
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-26T17:25:01.864Z",
+  "updatedAt": "2026-12-27T08:20:41.626Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
@@ -2374,7 +2382,7 @@ Answer: `200`, shortened
 {
   "id": "hospital",
   "consentNoticeVersion": "1",
-  "createdAt": "2026-12-26T17:25:00.097Z",
+  "createdAt": "2026-12-27T08:20:38.564Z",
   "facilities": [
     "Emergency, day and night",
     "Ambulance",
@@ -2390,7 +2398,7 @@ Answer: `200`, shortened
   ],
   "name": "Sanjeevani Demo Hospital",
   "uhidPrefix": "SDH",
-  "updatedAt": "2026-12-26T17:25:03.059Z",
+  "updatedAt": "2026-12-27T08:20:44.059Z",
   "address": "Demo address, Bengaluru 560001",
   "emergencyPhone": "+91 80 0000 0001",
   "phone": "+91 80 0000 0000"
@@ -2424,30 +2432,31 @@ Answer: `200`, shortened
 {
   "on": true,
   "days": [
+    "2026-12-27",
     "2026-12-26",
     "2026-12-25"
   ],
   "items": [
     {
       "id": "0",
-      "time": "2026-12-26T17:25:08.518Z",
+      "time": "2026-12-27T08:20:56.042Z",
       "level": "info",
       "area": "Request",
-      "message": "GET /api/v1/dashboard 200 48 ms",
-      "requestId": "e5dbe35e-c175-41b0-859d-4a7372785061",
-      "userId": "6b2ff86c0dbdebe5e4d9a77e",
+      "message": "GET /api/v1/dashboard 200 120 ms",
+      "requestId": "fb9d3814-887d-4e7a-8c46-d8db6258a174",
+      "userId": "6b30ca56ace94785cfe77f2b",
       "role": "SUPER_ADMIN",
       "method": "GET",
       "path": "/api/v1/dashboard",
       "status": 200,
-      "ms": 48,
+      "ms": 120,
       "ip": "127.0.0.1",
       "query": {
         "from": "2026-12-01T00:00:00+05:30"
       },
       "response": {
         "from": "2026-11-30T18:30:00.000Z",
-        "to": "2026-12-26T17:25:08.475Z",
+        "to": "2026-12-27T08:20:55.931Z",
         "before": {
           "patients": "[number]",
           "opd": "[number]"
@@ -2515,7 +2524,7 @@ Answer: `200`, shortened
       }
     }
   ],
-  "total": 19933
+  "total": 28970
 }
 ```
 
@@ -2540,14 +2549,14 @@ Answer: `200`, shortened
 ```json
 {
   "from": "2026-11-30T18:30:00.000Z",
-  "to": "2026-12-26T17:25:08.475Z",
+  "to": "2026-12-27T08:20:55.931Z",
   "before": {
     "patients": 0,
     "opd": 0
   },
   "hours": [
     {
-      "hour": 22,
+      "hour": 13,
       "appointments": 3,
       "done": 1
     }
@@ -2625,7 +2634,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a780",
+    "id": "6b30ca56ace94785cfe77f2d",
     "code": "CARD",
     "name": "Cardiology",
     "kind": "CLINICAL",
@@ -2673,9 +2682,9 @@ Answer: `201`
   "rooms": [],
   "hours": [],
   "active": true,
-  "id": "6b2ff86f7ed49a9fe373f53d",
-  "createdAt": "2026-12-26T17:25:03.156Z",
-  "updatedAt": "2026-12-26T17:25:03.156Z"
+  "id": "6b30ca5ce09f6d516f51b20a",
+  "createdAt": "2026-12-27T08:20:44.234Z",
+  "updatedAt": "2026-12-27T08:20:44.234Z"
 }
 ```
 
@@ -2693,7 +2702,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a780",
+    "id": "6b30ca56ace94785cfe77f2d",
     "code": "CARD",
     "name": "Cardiology",
     "kind": "CLINICAL",
@@ -2701,8 +2710,8 @@ Answer: `200`, shortened
     "rooms": [],
     "active": true,
     "hours": [],
-    "createdAt": "2026-12-26T17:25:00.157Z",
-    "updatedAt": "2026-12-26T17:25:00.157Z",
+    "createdAt": "2026-12-27T08:20:38.646Z",
+    "updatedAt": "2026-12-27T08:20:38.646Z",
     "head": null,
     "staff": 2
   }
@@ -2722,7 +2731,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f53d",
+  "id": "6b30ca5ce09f6d516f51b20a",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -2730,8 +2739,8 @@ Answer: `200`
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-26T17:25:03.156Z",
-  "updatedAt": "2026-12-26T17:25:03.183Z",
+  "createdAt": "2026-12-27T08:20:44.234Z",
+  "updatedAt": "2026-12-27T08:20:44.281Z",
   "extension": "204",
   "head": null,
   "staff": [],
@@ -2771,7 +2780,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f53d",
+  "id": "6b30ca5ce09f6d516f51b20a",
   "code": "NEUR",
   "name": "Neurology",
   "kind": "CLINICAL",
@@ -2779,8 +2788,8 @@ Answer: `200`
   "rooms": [],
   "hours": [],
   "active": true,
-  "createdAt": "2026-12-26T17:25:03.156Z",
-  "updatedAt": "2026-12-26T17:25:03.183Z",
+  "createdAt": "2026-12-27T08:20:44.234Z",
+  "updatedAt": "2026-12-27T08:20:44.281Z",
   "extension": "204"
 }
 ```
@@ -2833,8 +2842,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a798",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a784",
+    "id": "6b30ca56ace94785cfe77f45",
+    "departmentId": "6b30ca56ace94785cfe77f31",
     "code": "ICU",
     "name": "Intensive care",
     "kind": "ICU",
@@ -2842,13 +2851,13 @@ Answer: `200`, shortened
     "gender": "ANY",
     "dailyRatePaise": 900000,
     "active": true,
-    "createdAt": "2026-12-26T17:25:00.173Z",
-    "updatedAt": "2026-12-26T17:25:00.173Z",
+    "createdAt": "2026-12-27T08:20:38.685Z",
+    "updatedAt": "2026-12-27T08:20:38.685Z",
     "beds": [
       {
-        "id": "6b2ff86c0dbdebe5e4d9a799",
+        "id": "6b30ca56ace94785cfe77f46",
         "number": "ICU-1",
-        "status": "CLEANING"
+        "status": "AVAILABLE"
       }
     ]
   }
@@ -2889,9 +2898,9 @@ Answer: `201`
   "gender": "ANY",
   "dailyRatePaise": 150000,
   "active": true,
-  "id": "6b2ff8747ed49a9fe373f622",
-  "createdAt": "2026-12-26T17:25:08.000Z",
-  "updatedAt": "2026-12-26T17:25:08.000Z",
+  "id": "6b30ca67e09f6d516f51b322",
+  "createdAt": "2026-12-27T08:20:55.090Z",
+  "updatedAt": "2026-12-27T08:20:55.090Z",
   "beds": []
 }
 ```
@@ -2945,7 +2954,7 @@ Answer: `201`, shortened
 ```json
 [
   {
-    "id": "6b2ff8747ed49a9fe373f624",
+    "id": "6b30ca67e09f6d516f51b324",
     "number": "901",
     "status": "AVAILABLE"
   }
@@ -3008,17 +3017,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff86c0dbdebe5e4d9a7a5",
+      "id": "6b30ca56ace94785cfe77f52",
       "code": "ECG",
       "name": "ECG",
-      "departmentId": "6b2ff86c0dbdebe5e4d9a780",
+      "departmentId": "6b30ca56ace94785cfe77f2d",
       "kind": "PROCEDURE",
       "pricePaise": 30000,
       "gstBps": 0,
       "note": "Example price",
       "active": true,
-      "createdAt": "2026-12-26T17:25:00.181Z",
-      "updatedAt": "2026-12-26T17:25:00.181Z"
+      "createdAt": "2026-12-27T08:20:38.700Z",
+      "updatedAt": "2026-12-27T08:20:38.700Z"
     }
   ],
   "total": 2
@@ -3058,9 +3067,9 @@ Answer: `201`
   "pricePaise": 30000,
   "gstBps": 0,
   "active": true,
-  "id": "6b2ff8747ed49a9fe373f62b",
-  "createdAt": "2026-12-26T17:25:08.138Z",
-  "updatedAt": "2026-12-26T17:25:08.138Z"
+  "id": "6b30ca67e09f6d516f51b32b",
+  "createdAt": "2026-12-27T08:20:55.356Z",
+  "updatedAt": "2026-12-27T08:20:55.356Z"
 }
 ```
 
@@ -3102,11 +3111,11 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8747ed49a9fe373f62e",
+    "id": "6b30ca67e09f6d516f51b32e",
     "day": "2027-08-15",
     "name": "Independence Day",
-    "createdAt": "2026-12-26T17:25:08.198Z",
-    "updatedAt": "2026-12-26T17:25:08.198Z"
+    "createdAt": "2026-12-27T08:20:55.459Z",
+    "updatedAt": "2026-12-27T08:20:55.459Z"
   }
 ]
 ```
@@ -3135,9 +3144,9 @@ Answer: `201`
 {
   "day": "2027-08-15",
   "name": "Independence Day",
-  "id": "6b2ff8747ed49a9fe373f62e",
-  "createdAt": "2026-12-26T17:25:08.198Z",
-  "updatedAt": "2026-12-26T17:25:08.198Z"
+  "id": "6b30ca67e09f6d516f51b32e",
+  "createdAt": "2026-12-27T08:20:55.459Z",
+  "updatedAt": "2026-12-27T08:20:55.459Z"
 }
 ```
 
@@ -3180,16 +3189,16 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff8747ed49a9fe373f633",
+      "id": "6b30ca67e09f6d516f51b333",
       "event": "ANNOUNCEMENT",
       "title": "Fire drill",
       "body": "Fire drill today at 4 pm.",
-      "createdAt": "2026-12-26T17:25:08.411Z",
+      "createdAt": "2026-12-27T08:20:55.809Z",
       "read": false
     }
   ],
-  "total": 4,
-  "unread": 4
+  "total": 5,
+  "unread": 5
 }
 ```
 
@@ -3229,7 +3238,7 @@ Query:
 | `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
 | `channel` | text | no | one of `EMAIL`, `SMS`, `WHATSAPP`, `PUSH` |
 | `status` | text | no | one of `QUEUED`, `SENDING`, `SENT`, `DELIVERED`, `READ`, `FAILED`, `SKIPPED` |
-| `event` | text | no | one of `LOGIN_CODE`, `PATIENT_REGISTERED`, `PATIENT_CONTACT_CHANGED`, `PATIENT_APP_CONNECTED`, `APPOINTMENT_BOOKED`, `APPOINTMENT_REMINDER`, `APPOINTMENT_MOVED`, `APPOINTMENT_CANCELLED`, `FOLLOW_UP`, `ADMITTED`, `DISCHARGED`, `PAYMENT_RECEIVED`, `REFUND_DONE`, `LAB_REPORT_READY`, `CRITICAL_RESULT`, `STAFF_CREATED`, `STAFF_SECURITY`, `CARE_TEAM_ADDED`, `BACKUP_FAILED`, `EMERGENCY_ACCESS`, `ANNOUNCEMENT` |
+| `event` | text | no | one of `LOGIN_CODE`, `PATIENT_REGISTERED`, `PATIENT_CONTACT_CHANGED`, `PATIENT_APP_CONNECTED`, `APPOINTMENT_BOOKED`, `APPOINTMENT_REMINDER`, `APPOINTMENT_MOVED`, `APPOINTMENT_CANCELLED`, `FOLLOW_UP`, `ADMITTED`, `DISCHARGED`, `PAYMENT_RECEIVED`, `REFUND_DONE`, `LAB_REPORT_READY`, `CRITICAL_RESULT`, `STAFF_CREATED`, `STAFF_SECURITY`, `CARE_TEAM_ADDED`, `BACKUP_FAILED`, `PAYSLIP_READY`, `INCIDENT_REPORTED`, `EMERGENCY_ACCESS`, `ANNOUNCEMENT` |
 
 ```bash
 curl "$API/messages?channel=SMS&limit=20" \
@@ -3242,7 +3251,7 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f5f2",
+      "id": "6b30ca62e09f6d516f51b2d7",
       "event": "LAB_REPORT_READY",
       "channel": "SMS",
       "to": "+9198...5678",
@@ -3250,9 +3259,9 @@ Answer: `200`, shortened
       "body": "Dear Sunita Bose, a report from Sanjeevani Demo Hospital is ready. You can read it in the patient app or collect it from the laboratory.",
       "status": "SENT",
       "attempts": 1,
-      "sendAfter": "2026-12-26T17:25:06.609Z",
-      "createdAt": "2026-12-26T17:25:06.611Z",
-      "sentAt": "2026-12-26T17:25:08.002Z"
+      "sendAfter": "2026-12-27T08:20:50.971Z",
+      "createdAt": "2026-12-27T08:20:50.976Z",
+      "sentAt": "2026-12-27T08:20:52.010Z"
     }
   ],
   "total": 15
@@ -3297,7 +3306,7 @@ Answer: `200`, shortened
     {
       "channel": "EMAIL",
       "provider": "console",
-      "sent": 8,
+      "sent": 10,
       "waiting": 0,
       "failed": 0,
       "skipped": 3
@@ -3491,8 +3500,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7cb",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a780",
+    "id": "6b30ca57ace94785cfe77f78",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
     "qualifications": [
       "MBBS",
       "MD"
@@ -3506,7 +3515,7 @@ Answer: `200`, shortened
       "Kannada"
     ],
     "experienceYears": 12,
-    "slug": "dr-arjun-iyer-a7aa",
+    "slug": "dr-arjun-iyer-7f57",
     "consultationFeePaise": 80000,
     "followUpFeePaise": 40000,
     "followUpDays": 7,
@@ -3577,11 +3586,11 @@ Answer: `201`
 
 ```json
 {
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
   "qualifications": [],
   "specialities": [],
   "languages": [],
-  "slug": "dr-neha-sen-f540",
+  "slug": "dr-neha-sen-b20d",
   "consultationFeePaise": 60000,
   "followUpDays": 7,
   "slotMinutes": 15,
@@ -3593,11 +3602,11 @@ Answer: `201`
       "room": "105"
     }
   ],
-  "id": "6b2ff86f7ed49a9fe373f544",
+  "id": "6b30ca5ce09f6d516f51b211",
   "name": "Dr Neha Sen",
   "department": "Cardiology",
   "registrationNumber": "KMC-12345",
-  "userId": "6b2ff86f7ed49a9fe373f540",
+  "userId": "6b30ca5ce09f6d516f51b20d",
   "active": true,
   "listed": true,
   "leaves": []
@@ -3618,8 +3627,8 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7cb",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a780",
+    "id": "6b30ca57ace94785cfe77f78",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
     "qualifications": [
       "MBBS",
       "MD"
@@ -3633,7 +3642,7 @@ Answer: `200`, shortened
       "Kannada"
     ],
     "experienceYears": 12,
-    "slug": "dr-arjun-iyer-a7aa",
+    "slug": "dr-arjun-iyer-7f57",
     "consultationFeePaise": 80000,
     "followUpFeePaise": 40000,
     "followUpDays": 7,
@@ -3649,7 +3658,7 @@ Answer: `200`, shortened
     "name": "Dr Arjun Iyer",
     "department": "Cardiology",
     "registrationNumber": "DEMO-1001",
-    "userId": "6b2ff86c0dbdebe5e4d9a7aa",
+    "userId": "6b30ca56ace94785cfe77f57",
     "active": true,
     "listed": true,
     "leaves": []
@@ -3668,7 +3677,7 @@ Query:
 | `day` | text | yes | Indian date |
 
 ```bash
-curl "$API/doctors/$DOCTOR_PROFILE/slots?day=2026-12-29"
+curl "$API/doctors/$DOCTOR_PROFILE/slots?day=2026-12-30"
 ```
 
 Answer: `200`, shortened
@@ -3676,7 +3685,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "startsAt": "2026-12-29T03:30:00.000Z",
+    "startsAt": "2026-12-30T03:30:00.000Z",
     "room": "104",
     "free": true
   }
@@ -3732,7 +3741,7 @@ Body:
 curl -X POST "$API/doctors/$PROFILE/leaves" \
   -H "Authorization: Bearer $ADMIN" \
   -H "Content-Type: application/json" \
-  -d '{"from":"2027-01-05","to":"2027-01-07","reason":"Conference"}'
+  -d '{"from":"2027-01-06","to":"2027-01-08","reason":"Conference"}'
 ```
 
 Answer: `201`
@@ -3748,7 +3757,7 @@ Answer: `201`
 Take a leave back; from is its first day. Right: `doctors.manage` (change doctor profiles and schedules).
 
 ```bash
-curl -X DELETE "$API/doctors/$PROFILE/leaves/2027-01-05" \
+curl -X DELETE "$API/doctors/$PROFILE/leaves/2027-01-06" \
   -H "Authorization: Bearer $ADMIN"
 ```
 
@@ -3776,7 +3785,7 @@ Query:
 | `mine` | text | no | Only mine, for a doctor. one of `true` |
 
 ```bash
-curl "$API/appointments?day=2026-12-29&doctorId=$DOCTOR_PROFILE" \
+curl "$API/appointments?day=2026-12-30&doctorId=$DOCTOR_PROFILE" \
   -H "Authorization: Bearer $DESK"
 ```
 
@@ -3786,22 +3795,22 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff86f7ed49a9fe373f549",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
-      "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-      "startsAt": "2026-12-29T04:10:00.000Z",
-      "endsAt": "2026-12-29T04:30:00.000Z",
+      "id": "6b30ca5ce09f6d516f51b216",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
+      "doctorId": "6b30ca57ace94785cfe77f78",
+      "departmentId": "6b30ca56ace94785cfe77f2d",
+      "startsAt": "2026-12-30T04:10:00.000Z",
+      "endsAt": "2026-12-30T04:30:00.000Z",
       "kind": "NEW",
       "source": "FRONT_DESK",
       "reason": "Short of breath on stairs",
       "status": "BOOKED",
       "open": true,
-      "bookedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-      "createdAt": "2026-12-26T17:25:03.455Z",
-      "updatedAt": "2026-12-26T17:25:03.514Z",
+      "bookedBy": "6b30ca56ace94785cfe77f59",
+      "createdAt": "2026-12-27T08:20:44.754Z",
+      "updatedAt": "2026-12-27T08:20:44.873Z",
       "patient": {
-        "id": "6b2ff86e7ed49a9fe373f523",
+        "id": "6b30ca5be09f6d516f51b1f0",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose",
         "gender": "FEMALE",
@@ -3849,22 +3858,22 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "startsAt": "2026-12-29T03:30:00.000Z",
-  "endsAt": "2026-12-29T03:50:00.000Z",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "startsAt": "2026-12-30T03:30:00.000Z",
+  "endsAt": "2026-12-30T03:50:00.000Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "id": "6b2ff86f7ed49a9fe373f549",
-  "createdAt": "2026-12-26T17:25:03.455Z",
-  "updatedAt": "2026-12-26T17:25:03.455Z",
+  "bookedBy": "6b30ca56ace94785cfe77f59",
+  "id": "6b30ca5ce09f6d516f51b216",
+  "createdAt": "2026-12-27T08:20:44.754Z",
+  "updatedAt": "2026-12-27T08:20:44.754Z",
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -3905,25 +3914,25 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f55a",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "startsAt": "2026-12-26T17:25:03.617Z",
-  "endsAt": "2026-12-26T17:45:03.617Z",
+  "id": "6b30ca5de09f6d516f51b227",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "startsAt": "2026-12-27T08:20:45.089Z",
+  "endsAt": "2026-12-27T08:40:45.089Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "createdAt": "2026-12-26T17:25:03.619Z",
-  "updatedAt": "2026-12-26T17:25:03.625Z",
-  "checkedInAt": "2026-12-26T17:25:03.625Z",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
+  "bookedBy": "6b30ca56ace94785cfe77f59",
+  "createdAt": "2026-12-27T08:20:45.095Z",
+  "updatedAt": "2026-12-27T08:20:45.107Z",
+  "checkedInAt": "2026-12-27T08:20:45.107Z",
+  "encounterId": "6b30ca5de09f6d516f51b228",
   "token": 1,
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -3947,25 +3956,25 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f55a",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "startsAt": "2026-12-26T17:25:03.617Z",
-  "endsAt": "2026-12-26T17:45:03.617Z",
+  "id": "6b30ca5de09f6d516f51b227",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "startsAt": "2026-12-27T08:20:45.089Z",
+  "endsAt": "2026-12-27T08:40:45.089Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Cough",
   "status": "CHECKED_IN",
   "open": true,
-  "bookedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "createdAt": "2026-12-26T17:25:03.619Z",
-  "updatedAt": "2026-12-26T17:25:03.625Z",
-  "checkedInAt": "2026-12-26T17:25:03.625Z",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
+  "bookedBy": "6b30ca56ace94785cfe77f59",
+  "createdAt": "2026-12-27T08:20:45.095Z",
+  "updatedAt": "2026-12-27T08:20:45.107Z",
+  "checkedInAt": "2026-12-27T08:20:45.107Z",
+  "encounterId": "6b30ca5de09f6d516f51b228",
   "token": 1,
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -4001,22 +4010,22 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f549",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "startsAt": "2026-12-29T04:10:00.000Z",
-  "endsAt": "2026-12-29T04:30:00.000Z",
+  "id": "6b30ca5ce09f6d516f51b216",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "startsAt": "2026-12-30T04:10:00.000Z",
+  "endsAt": "2026-12-30T04:30:00.000Z",
   "kind": "NEW",
   "source": "FRONT_DESK",
   "reason": "Short of breath on stairs",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "createdAt": "2026-12-26T17:25:03.455Z",
-  "updatedAt": "2026-12-26T17:25:03.514Z",
+  "bookedBy": "6b30ca56ace94785cfe77f59",
+  "createdAt": "2026-12-27T08:20:44.754Z",
+  "updatedAt": "2026-12-27T08:20:44.873Z",
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -4077,7 +4086,7 @@ Answer: `200`
 
 ```json
 {
-  "encounterId": "6b2ff86f7ed49a9fe373f55b"
+  "encounterId": "6b30ca5de09f6d516f51b228"
 }
 ```
 
@@ -4129,26 +4138,26 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86f7ed49a9fe373f55b",
+    "id": "6b30ca5de09f6d516f51b228",
     "number": "OP26-000001",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
     "kind": "OPD",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-    "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-    "appointmentId": "6b2ff86f7ed49a9fe373f55a",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
+    "doctorId": "6b30ca57ace94785cfe77f78",
+    "appointmentId": "6b30ca5de09f6d516f51b227",
     "complaint": "Cough",
-    "startedAt": "2026-12-26T17:25:03.623Z",
+    "startedAt": "2026-12-27T08:20:45.104Z",
     "status": "OPEN",
-    "createdAt": "2026-12-26T17:25:03.624Z",
-    "updatedAt": "2026-12-26T17:25:03.624Z",
+    "createdAt": "2026-12-27T08:20:45.104Z",
+    "updatedAt": "2026-12-27T08:20:45.104Z",
     "doctor": "Dr Arjun Iyer",
     "notes": [
       {
-        "id": "6b2ff86f7ed49a9fe373f563",
-        "recordId": "2c3dc682-99d0-493f-b6b7-5118660eab18",
+        "id": "6b30ca5de09f6d516f51b230",
+        "recordId": "d42c8493-7f42-4e8e-9888-4cb22b8cf594",
         "version": 2,
-        "patientId": "6b2ff86e7ed49a9fe373f523",
-        "encounterId": "6b2ff86f7ed49a9fe373f55b",
+        "patientId": "6b30ca5be09f6d516f51b1f0",
+        "encounterId": "6b30ca5de09f6d516f51b228",
         "kind": "CONSULTATION",
         "text": {
           "complaint": "Dry cough for three days",
@@ -4162,22 +4171,22 @@ Answer: `200`, shortened
             "certainty": "CONFIRMED"
           }
         ],
-        "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-        "signedAt": "2026-12-26T17:25:03.822Z",
+        "authorId": "6b30ca56ace94785cfe77f57",
+        "signedAt": "2026-12-27T08:20:45.439Z",
         "changeReason": "Typing mistake",
-        "createdAt": "2026-12-26T17:25:03.822Z",
+        "createdAt": "2026-12-27T08:20:45.440Z",
         "author": "Dr Arjun Iyer",
-        "firstWrittenAt": "2026-12-26T17:25:03.799Z"
+        "firstWrittenAt": "2026-12-27T08:20:45.384Z"
       }
     ],
     "prescriptions": [
       {
-        "id": "6b2ff86f7ed49a9fe373f566",
+        "id": "6b30ca5de09f6d516f51b233",
         "number": "RX26-000001",
-        "patientId": "6b2ff86e7ed49a9fe373f523",
-        "encounterId": "6b2ff86f7ed49a9fe373f55b",
-        "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-        "signedAt": "2026-12-26T17:25:03.873Z",
+        "patientId": "6b30ca5be09f6d516f51b1f0",
+        "encounterId": "6b30ca5de09f6d516f51b228",
+        "doctorId": "6b30ca57ace94785cfe77f78",
+        "signedAt": "2026-12-27T08:20:45.528Z",
         "status": "CANCELLED",
         "items": [
           {
@@ -4189,8 +4198,8 @@ Answer: `200`, shortened
             "instructions": "At most 3 a day"
           }
         ],
-        "createdAt": "2026-12-26T17:25:03.874Z",
-        "updatedAt": "2026-12-26T17:25:03.898Z"
+        "createdAt": "2026-12-27T08:20:45.530Z",
+        "updatedAt": "2026-12-27T08:20:45.566Z"
       }
     ]
   }
@@ -4216,22 +4225,22 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ff86f7ed49a9fe373f55b",
+  "id": "6b30ca5de09f6d516f51b228",
   "number": "OP26-000001",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
   "kind": "OPD",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "appointmentId": "6b2ff86f7ed49a9fe373f55a",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "appointmentId": "6b30ca5de09f6d516f51b227",
   "complaint": "Cough",
-  "startedAt": "2026-12-26T17:25:03.623Z",
+  "startedAt": "2026-12-27T08:20:45.104Z",
   "status": "OPEN",
-  "createdAt": "2026-12-26T17:25:03.624Z",
-  "updatedAt": "2026-12-26T17:25:03.624Z",
+  "createdAt": "2026-12-27T08:20:45.104Z",
+  "updatedAt": "2026-12-27T08:20:45.104Z",
   "doctor": "Dr Arjun Iyer",
   "department": "Cardiology",
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -4240,8 +4249,8 @@ Answer: `200`, shortened
     "status": "ACTIVE"
   },
   "summary": {
-    "id": "6b2ff86e7ed49a9fe373f52f",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1fc",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
     "version": 1,
     "bloodGroup": "O+",
     "allergies": [
@@ -4261,16 +4270,16 @@ Answer: `200`, shortened
       "Example inhaler, when needed"
     ],
     "notes": "",
-    "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-    "createdAt": "2026-12-26T17:25:02.853Z"
+    "authorId": "6b30ca56ace94785cfe77f57",
+    "createdAt": "2026-12-27T08:20:43.671Z"
   },
   "notes": [
     {
-      "id": "6b2ff86f7ed49a9fe373f563",
-      "recordId": "2c3dc682-99d0-493f-b6b7-5118660eab18",
+      "id": "6b30ca5de09f6d516f51b230",
+      "recordId": "d42c8493-7f42-4e8e-9888-4cb22b8cf594",
       "version": 2,
-      "patientId": "6b2ff86e7ed49a9fe373f523",
-      "encounterId": "6b2ff86f7ed49a9fe373f55b",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
+      "encounterId": "6b30ca5de09f6d516f51b228",
       "kind": "CONSULTATION",
       "text": {
         "complaint": "Dry cough for three days",
@@ -4284,22 +4293,22 @@ Answer: `200`, shortened
           "certainty": "CONFIRMED"
         }
       ],
-      "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-      "signedAt": "2026-12-26T17:25:03.822Z",
+      "authorId": "6b30ca56ace94785cfe77f57",
+      "signedAt": "2026-12-27T08:20:45.439Z",
       "changeReason": "Typing mistake",
-      "createdAt": "2026-12-26T17:25:03.822Z",
+      "createdAt": "2026-12-27T08:20:45.440Z",
       "author": "Dr Arjun Iyer",
-      "firstWrittenAt": "2026-12-26T17:25:03.799Z"
+      "firstWrittenAt": "2026-12-27T08:20:45.384Z"
     }
   ],
   "prescriptions": [
     {
-      "id": "6b2ff86f7ed49a9fe373f566",
+      "id": "6b30ca5de09f6d516f51b233",
       "number": "RX26-000001",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
-      "encounterId": "6b2ff86f7ed49a9fe373f55b",
-      "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "signedAt": "2026-12-26T17:25:03.873Z",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
+      "encounterId": "6b30ca5de09f6d516f51b228",
+      "doctorId": "6b30ca57ace94785cfe77f78",
+      "signedAt": "2026-12-27T08:20:45.528Z",
       "status": "CANCELLED",
       "items": [
         {
@@ -4311,8 +4320,8 @@ Answer: `200`, shortened
           "instructions": "At most 3 a day"
         }
       ],
-      "createdAt": "2026-12-26T17:25:03.874Z",
-      "updatedAt": "2026-12-26T17:25:03.898Z"
+      "createdAt": "2026-12-27T08:20:45.530Z",
+      "updatedAt": "2026-12-27T08:20:45.566Z"
     }
   ],
   "admissionId": null
@@ -4343,10 +4352,10 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "2c3dc682-99d0-493f-b6b7-5118660eab18",
+  "recordId": "d42c8493-7f42-4e8e-9888-4cb22b8cf594",
   "version": 1,
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "encounterId": "6b30ca5de09f6d516f51b228",
   "kind": "CONSULTATION",
   "text": {
     "complaint": "Cough for three days",
@@ -4360,10 +4369,10 @@ Answer: `201`
       "certainty": "CONFIRMED"
     }
   ],
-  "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-  "signedAt": "2026-12-26T17:25:03.798Z",
-  "id": "6b2ff86f7ed49a9fe373f561",
-  "createdAt": "2026-12-26T17:25:03.799Z",
+  "authorId": "6b30ca56ace94785cfe77f57",
+  "signedAt": "2026-12-27T08:20:45.383Z",
+  "id": "6b30ca5de09f6d516f51b22e",
+  "createdAt": "2026-12-27T08:20:45.384Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -4393,10 +4402,10 @@ Answer: `200`
 
 ```json
 {
-  "recordId": "2c3dc682-99d0-493f-b6b7-5118660eab18",
+  "recordId": "d42c8493-7f42-4e8e-9888-4cb22b8cf594",
   "version": 2,
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "encounterId": "6b30ca5de09f6d516f51b228",
   "kind": "CONSULTATION",
   "text": {
     "complaint": "Dry cough for three days",
@@ -4410,11 +4419,11 @@ Answer: `200`
       "certainty": "CONFIRMED"
     }
   ],
-  "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-  "signedAt": "2026-12-26T17:25:03.822Z",
+  "authorId": "6b30ca56ace94785cfe77f57",
+  "signedAt": "2026-12-27T08:20:45.439Z",
   "changeReason": "Typing mistake",
-  "id": "6b2ff86f7ed49a9fe373f563",
-  "createdAt": "2026-12-26T17:25:03.822Z",
+  "id": "6b30ca5de09f6d516f51b230",
+  "createdAt": "2026-12-27T08:20:45.440Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -4433,11 +4442,11 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86f7ed49a9fe373f563",
-    "recordId": "2c3dc682-99d0-493f-b6b7-5118660eab18",
+    "id": "6b30ca5de09f6d516f51b230",
+    "recordId": "d42c8493-7f42-4e8e-9888-4cb22b8cf594",
     "version": 2,
-    "patientId": "6b2ff86e7ed49a9fe373f523",
-    "encounterId": "6b2ff86f7ed49a9fe373f55b",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
+    "encounterId": "6b30ca5de09f6d516f51b228",
     "kind": "CONSULTATION",
     "text": {
       "complaint": "Dry cough for three days",
@@ -4451,10 +4460,10 @@ Answer: `200`, shortened
         "certainty": "CONFIRMED"
       }
     ],
-    "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-    "signedAt": "2026-12-26T17:25:03.822Z",
+    "authorId": "6b30ca56ace94785cfe77f57",
+    "signedAt": "2026-12-27T08:20:45.439Z",
     "changeReason": "Typing mistake",
-    "createdAt": "2026-12-26T17:25:03.822Z",
+    "createdAt": "2026-12-27T08:20:45.440Z",
     "author": "Dr Arjun Iyer"
   }
 ]
@@ -4462,7 +4471,7 @@ Answer: `200`, shortened
 
 ### POST /encounters/{id}/vitals
 
-Vitals of an open visit. Right: `nursing.write` (record vitals and nursing notes).
+Vitals of an open visit. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
 
 Body:
 
@@ -4490,32 +4499,32 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "07c26c78-e750-41a5-bbfc-ee13058f678e",
+  "recordId": "23cb6710-1730-4140-89fc-873e3eed4bc6",
   "version": 1,
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "encounterId": "6b30ca5de09f6d516f51b228",
   "kind": "VITALS",
   "vitals": {
-    "takenAt": "2026-12-26T17:25:03.773Z",
-    "takenBy": "6b2ff86c0dbdebe5e4d9a7aa",
+    "takenAt": "2026-12-27T08:20:45.339Z",
+    "takenBy": "6b30ca56ace94785cfe77f57",
     "systolic": 150,
     "diastolic": 95,
     "pulse": 88,
     "temperatureC": 37.1,
     "spo2": 97
   },
-  "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-  "signedAt": "2026-12-26T17:25:03.773Z",
-  "id": "6b2ff86f7ed49a9fe373f55f",
+  "authorId": "6b30ca56ace94785cfe77f57",
+  "signedAt": "2026-12-27T08:20:45.339Z",
+  "id": "6b30ca5de09f6d516f51b22c",
   "diagnoses": [],
-  "createdAt": "2026-12-26T17:25:03.774Z",
+  "createdAt": "2026-12-27T08:20:45.341Z",
   "author": "Dr Arjun Iyer"
 }
 ```
 
 ### POST /encounters/{id}/nursing
 
-Nursing note, medicine given, intake and output. Right: `nursing.write` (record vitals and nursing notes).
+Nursing note, medicine given, intake and output. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
 
 Body:
 
@@ -4535,19 +4544,19 @@ Answer: `201`
 
 ```json
 {
-  "recordId": "b8c29289-255f-4ce5-b121-42c573e694fb",
+  "recordId": "e75018c3-a2ad-4948-bee3-5a67b3993c64",
   "version": 1,
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f573",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca5de09f6d516f51b240",
   "kind": "NURSING_NOTE",
   "text": {
     "body": "Slept well"
   },
-  "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-  "signedAt": "2026-12-26T17:25:04.270Z",
-  "id": "6b2ff8707ed49a9fe373f579",
+  "authorId": "6b30ca56ace94785cfe77f57",
+  "signedAt": "2026-12-27T08:20:47.069Z",
+  "id": "6b30ca5fe09f6d516f51b25e",
   "diagnoses": [],
-  "createdAt": "2026-12-26T17:25:04.271Z",
+  "createdAt": "2026-12-27T08:20:47.070Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -4576,10 +4585,10 @@ Answer: `201`
 ```json
 {
   "number": "RX26-000001",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "encounterId": "6b2ff86f7ed49a9fe373f55b",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "signedAt": "2026-12-26T17:25:03.873Z",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "encounterId": "6b30ca5de09f6d516f51b228",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "signedAt": "2026-12-27T08:20:45.528Z",
   "status": "ACTIVE",
   "items": [
     {
@@ -4591,9 +4600,9 @@ Answer: `201`
       "instructions": "At most 3 a day"
     }
   ],
-  "id": "6b2ff86f7ed49a9fe373f566",
-  "createdAt": "2026-12-26T17:25:03.874Z",
-  "updatedAt": "2026-12-26T17:25:03.874Z"
+  "id": "6b30ca5de09f6d516f51b233",
+  "createdAt": "2026-12-27T08:20:45.530Z",
+  "updatedAt": "2026-12-27T08:20:45.530Z"
 }
 ```
 
@@ -4622,7 +4631,7 @@ Body:
 curl -X POST "$API/encounters/$VISIT/finish" \
   -H "Authorization: Bearer $DOCTOR" \
   -H "Content-Type: application/json" \
-  -d '{"followUpOn":"2027-01-09"}'
+  -d '{"followUpOn":"2027-01-10"}'
 ```
 
 Answer: `204`, no content.
@@ -4658,21 +4667,21 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8707ed49a9fe373f574",
+      "id": "6b30ca5de09f6d516f51b241",
       "number": "IP26-000001",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
-      "encounterId": "6b2ff8707ed49a9fe373f573",
-      "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-      "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "admittedAt": "2026-12-26T17:25:04.142Z",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "encounterId": "6b30ca5de09f6d516f51b240",
+      "departmentId": "6b30ca56ace94785cfe77f2d",
+      "doctorId": "6b30ca57ace94785cfe77f78",
+      "admittedAt": "2026-12-27T08:20:45.958Z",
       "reason": "Observation after an accident",
       "payer": "SELF",
       "status": "ADMITTED",
       "open": true,
-      "createdAt": "2026-12-26T17:25:04.147Z",
-      "updatedAt": "2026-12-26T17:25:04.147Z",
+      "createdAt": "2026-12-27T08:20:45.969Z",
+      "updatedAt": "2026-12-27T08:20:45.969Z",
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -4681,16 +4690,16 @@ Answer: `200`
       "doctor": "Dr Arjun Iyer",
       "stays": [
         {
-          "bed": "ICU-1",
-          "ward": "Intensive care",
-          "from": "2026-12-26T17:25:04.142Z",
+          "bed": "201",
+          "ward": "Heart ward",
+          "from": "2026-12-27T08:20:45.958Z",
           "to": null
         }
       ],
       "bed": {
-        "bed": "ICU-1",
-        "ward": "Intensive care",
-        "from": "2026-12-26T17:25:04.142Z",
+        "bed": "201",
+        "ward": "Heart ward",
+        "from": "2026-12-27T08:20:45.958Z",
         "to": null
       }
     }
@@ -4736,20 +4745,20 @@ Answer: `201`
 ```json
 {
   "number": "IP26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f573",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "admittedAt": "2026-12-26T17:25:04.142Z",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca5de09f6d516f51b240",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "admittedAt": "2026-12-27T08:20:45.958Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "id": "6b2ff8707ed49a9fe373f574",
-  "createdAt": "2026-12-26T17:25:04.147Z",
-  "updatedAt": "2026-12-26T17:25:04.147Z",
+  "id": "6b30ca5de09f6d516f51b241",
+  "createdAt": "2026-12-27T08:20:45.969Z",
+  "updatedAt": "2026-12-27T08:20:45.969Z",
   "patient": {
-    "id": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca5de09f6d516f51b23b",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -4758,16 +4767,16 @@ Answer: `201`
   "doctor": "Dr Arjun Iyer",
   "stays": [
     {
-      "bed": "ICU-1",
-      "ward": "Intensive care",
-      "from": "2026-12-26T17:25:04.142Z",
+      "bed": "201",
+      "ward": "Heart ward",
+      "from": "2026-12-27T08:20:45.958Z",
       "to": null
     }
   ],
   "bed": {
-    "bed": "ICU-1",
-    "ward": "Intensive care",
-    "from": "2026-12-26T17:25:04.142Z",
+    "bed": "201",
+    "ward": "Heart ward",
+    "from": "2026-12-27T08:20:45.958Z",
     "to": null
   }
 }
@@ -4786,21 +4795,21 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff8707ed49a9fe373f574",
+  "id": "6b30ca5de09f6d516f51b241",
   "number": "IP26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f573",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "admittedAt": "2026-12-26T17:25:04.142Z",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca5de09f6d516f51b240",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "admittedAt": "2026-12-27T08:20:45.958Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-26T17:25:04.147Z",
-  "updatedAt": "2026-12-26T17:25:04.147Z",
+  "createdAt": "2026-12-27T08:20:45.969Z",
+  "updatedAt": "2026-12-27T08:20:45.969Z",
   "patient": {
-    "id": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca5de09f6d516f51b23b",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -4809,16 +4818,16 @@ Answer: `200`
   "doctor": "Dr Arjun Iyer",
   "stays": [
     {
-      "bed": "ICU-1",
-      "ward": "Intensive care",
-      "from": "2026-12-26T17:25:04.142Z",
+      "bed": "201",
+      "ward": "Heart ward",
+      "from": "2026-12-27T08:20:45.958Z",
       "to": null
     }
   ],
   "bed": {
-    "bed": "ICU-1",
-    "ward": "Intensive care",
-    "from": "2026-12-26T17:25:04.142Z",
+    "bed": "201",
+    "ward": "Heart ward",
+    "from": "2026-12-27T08:20:45.958Z",
     "to": null
   }
 }
@@ -4851,21 +4860,21 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ff8707ed49a9fe373f574",
+  "id": "6b30ca5de09f6d516f51b241",
   "number": "IP26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f573",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "admittedAt": "2026-12-26T17:25:04.142Z",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca5de09f6d516f51b240",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "admittedAt": "2026-12-27T08:20:45.958Z",
   "reason": "Observation after an accident",
   "payer": "SELF",
   "status": "ADMITTED",
   "open": true,
-  "createdAt": "2026-12-26T17:25:04.147Z",
-  "updatedAt": "2026-12-26T17:25:04.147Z",
+  "createdAt": "2026-12-27T08:20:45.969Z",
+  "updatedAt": "2026-12-27T08:20:45.969Z",
   "patient": {
-    "id": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca5de09f6d516f51b23b",
     "uhid": "SDH26-000015",
     "name": "Unknown person",
     "gender": "MALE",
@@ -4874,16 +4883,16 @@ Answer: `200`, shortened
   "doctor": "Dr Arjun Iyer",
   "stays": [
     {
-      "bed": "ICU-1",
-      "ward": "Intensive care",
-      "from": "2026-12-26T17:25:04.142Z",
-      "to": "2026-12-26T17:25:04.237Z"
+      "bed": "201",
+      "ward": "Heart ward",
+      "from": "2026-12-27T08:20:45.958Z",
+      "to": "2026-12-27T08:20:46.134Z"
     }
   ],
   "bed": {
-    "bed": "ICU-2",
-    "ward": "Intensive care",
-    "from": "2026-12-26T17:25:04.237Z",
+    "bed": "204",
+    "ward": "Heart ward",
+    "from": "2026-12-27T08:20:46.134Z",
     "to": null
   }
 }
@@ -4921,7 +4930,7 @@ Answer: `200`
 
 ```json
 {
-  "balancePaise": 900000
+  "balancePaise": 280000
 }
 ```
 
@@ -4943,19 +4952,19 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8707ed49a9fe373f570",
+    "id": "6b30ca5de09f6d516f51b23d",
     "number": "EM26-000001",
-    "patientId": "6b2ff8707ed49a9fe373f56e",
+    "patientId": "6b30ca5de09f6d516f51b23b",
     "kind": "EMERGENCY",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a784",
+    "departmentId": "6b30ca56ace94785cfe77f31",
     "triage": "RED",
     "complaint": "Road accident",
-    "startedAt": "2026-12-26T17:25:04.047Z",
+    "startedAt": "2026-12-27T08:20:45.782Z",
     "status": "OPEN",
-    "createdAt": "2026-12-26T17:25:04.048Z",
-    "updatedAt": "2026-12-26T17:25:04.048Z",
+    "createdAt": "2026-12-27T08:20:45.783Z",
+    "updatedAt": "2026-12-27T08:20:45.783Z",
     "patient": {
-      "id": "6b2ff8707ed49a9fe373f56e",
+      "id": "6b30ca5de09f6d516f51b23b",
       "uhid": "SDH26-000015",
       "name": "Unknown person",
       "gender": "MALE",
@@ -4995,16 +5004,16 @@ Answer: `201`
 ```json
 {
   "number": "EM26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
+  "patientId": "6b30ca5de09f6d516f51b23b",
   "kind": "EMERGENCY",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a784",
+  "departmentId": "6b30ca56ace94785cfe77f31",
   "triage": "RED",
   "complaint": "Road accident",
-  "startedAt": "2026-12-26T17:25:04.047Z",
+  "startedAt": "2026-12-27T08:20:45.782Z",
   "status": "OPEN",
-  "id": "6b2ff8707ed49a9fe373f570",
-  "createdAt": "2026-12-26T17:25:04.048Z",
-  "updatedAt": "2026-12-26T17:25:04.048Z"
+  "id": "6b30ca5de09f6d516f51b23d",
+  "createdAt": "2026-12-27T08:20:45.783Z",
+  "updatedAt": "2026-12-27T08:20:45.783Z"
 }
 ```
 
@@ -5070,7 +5079,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7d0",
+    "id": "6b30ca57ace94785cfe77f7d",
     "code": "FBS",
     "name": "Fasting blood sugar",
     "section": "BIOCHEMISTRY",
@@ -5093,8 +5102,8 @@ Answer: `200`, shortened
         ]
       }
     ],
-    "createdAt": "2026-12-26T17:25:00.732Z",
-    "updatedAt": "2026-12-26T17:25:00.732Z"
+    "createdAt": "2026-12-27T08:20:39.475Z",
+    "updatedAt": "2026-12-27T08:20:39.475Z"
   }
 ]
 ```
@@ -5146,9 +5155,9 @@ Answer: `201`
       ]
     }
   ],
-  "id": "6b2ff8717ed49a9fe373f5a0",
-  "createdAt": "2026-12-26T17:25:05.016Z",
-  "updatedAt": "2026-12-26T17:25:05.016Z"
+  "id": "6b30ca60e09f6d516f51b285",
+  "createdAt": "2026-12-27T08:20:48.334Z",
+  "updatedAt": "2026-12-27T08:20:48.334Z"
 }
 ```
 
@@ -5210,13 +5219,13 @@ Answer: `201`, shortened
 ```json
 {
   "number": "LB26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f59c",
-  "orderedBy": "6b2ff86c0dbdebe5e4d9a7aa",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca60e09f6d516f51b281",
+  "orderedBy": "6b30ca56ace94785cfe77f57",
   "priority": "URGENT",
   "tests": [
     {
-      "testId": "6b2ff86c0dbdebe5e4d9a7cf",
+      "testId": "6b30ca57ace94785cfe77f7c",
       "code": "CBC",
       "name": "Complete blood count",
       "pricePaise": 35000,
@@ -5224,9 +5233,9 @@ Answer: `201`, shortened
     }
   ],
   "status": "ORDERED",
-  "id": "6b2ff8717ed49a9fe373f5a3",
-  "createdAt": "2026-12-26T17:25:05.068Z",
-  "updatedAt": "2026-12-26T17:25:05.068Z"
+  "id": "6b30ca60e09f6d516f51b288",
+  "createdAt": "2026-12-27T08:20:48.419Z",
+  "updatedAt": "2026-12-27T08:20:48.419Z"
 }
 ```
 
@@ -5256,15 +5265,15 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff8717ed49a9fe373f5a3",
+      "id": "6b30ca60e09f6d516f51b288",
       "number": "LB26-000001",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
-      "encounterId": "6b2ff8707ed49a9fe373f59c",
-      "orderedBy": "6b2ff86c0dbdebe5e4d9a7aa",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "encounterId": "6b30ca60e09f6d516f51b281",
+      "orderedBy": "6b30ca56ace94785cfe77f57",
       "priority": "URGENT",
       "tests": [
         {
-          "testId": "6b2ff86c0dbdebe5e4d9a7cf",
+          "testId": "6b30ca57ace94785cfe77f7c",
           "code": "CBC",
           "name": "Complete blood count",
           "pricePaise": 35000,
@@ -5273,10 +5282,10 @@ Answer: `200`, shortened
         }
       ],
       "status": "ORDERED",
-      "createdAt": "2026-12-26T17:25:05.068Z",
-      "updatedAt": "2026-12-26T17:25:05.068Z",
+      "createdAt": "2026-12-27T08:20:48.419Z",
+      "updatedAt": "2026-12-27T08:20:48.419Z",
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -5302,15 +5311,15 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ff8717ed49a9fe373f5a3",
+  "id": "6b30ca60e09f6d516f51b288",
   "number": "LB26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "encounterId": "6b2ff8707ed49a9fe373f59c",
-  "orderedBy": "6b2ff86c0dbdebe5e4d9a7aa",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "encounterId": "6b30ca60e09f6d516f51b281",
+  "orderedBy": "6b30ca56ace94785cfe77f57",
   "priority": "URGENT",
   "tests": [
     {
-      "testId": "6b2ff86c0dbdebe5e4d9a7cf",
+      "testId": "6b30ca57ace94785cfe77f7c",
       "code": "CBC",
       "name": "Complete blood count",
       "pricePaise": 35000,
@@ -5318,13 +5327,13 @@ Answer: `200`, shortened
     }
   ],
   "status": "PARTLY_RELEASED",
-  "createdAt": "2026-12-26T17:25:05.068Z",
-  "updatedAt": "2026-12-26T17:25:05.284Z",
-  "collectedAt": "2026-12-26T17:25:05.176Z",
-  "collectedBy": "6b2ff86c0dbdebe5e4d9a7af",
+  "createdAt": "2026-12-27T08:20:48.419Z",
+  "updatedAt": "2026-12-27T08:20:48.785Z",
+  "collectedAt": "2026-12-27T08:20:48.584Z",
+  "collectedBy": "6b30ca57ace94785cfe77f5c",
   "sampleBarcode": "LB26-000001",
   "patient": {
-    "id": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca5de09f6d516f51b23b",
     "name": "Unknown person",
     "uhid": "SDH26-000015",
     "gender": "MALE",
@@ -5332,7 +5341,7 @@ Answer: `200`, shortened
   },
   "definitions": [
     {
-      "id": "6b2ff86c0dbdebe5e4d9a7cf",
+      "id": "6b30ca57ace94785cfe77f7c",
       "code": "CBC",
       "name": "Complete blood count",
       "section": "HAEMATOLOGY",
@@ -5356,16 +5365,16 @@ Answer: `200`, shortened
           ]
         }
       ],
-      "createdAt": "2026-12-26T17:25:00.731Z",
-      "updatedAt": "2026-12-26T17:25:00.731Z"
+      "createdAt": "2026-12-27T08:20:39.475Z",
+      "updatedAt": "2026-12-27T08:20:39.475Z"
     }
   ],
   "results": [
     {
-      "id": "6b2ff8717ed49a9fe373f5ab",
-      "orderId": "6b2ff8717ed49a9fe373f5a3",
-      "testId": "6b2ff86c0dbdebe5e4d9a7cf",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
+      "id": "6b30ca60e09f6d516f51b290",
+      "orderId": "6b30ca60e09f6d516f51b288",
+      "testId": "6b30ca57ace94785cfe77f7c",
+      "patientId": "6b30ca5de09f6d516f51b23b",
       "version": 1,
       "values": [
         {
@@ -5377,14 +5386,14 @@ Answer: `200`, shortened
           "flag": "CRITICAL"
         }
       ],
-      "enteredBy": "6b2ff86c0dbdebe5e4d9a7af",
+      "enteredBy": "6b30ca57ace94785cfe77f5c",
       "critical": true,
-      "createdAt": "2026-12-26T17:25:05.207Z",
-      "updatedAt": "2026-12-26T17:25:05.288Z",
-      "acknowledgedAt": "2026-12-26T17:25:05.261Z",
-      "acknowledgedBy": "6b2ff86c0dbdebe5e4d9a7aa",
-      "releasedAt": "2026-12-26T17:25:05.288Z",
-      "releasedBy": "6b2ff86c0dbdebe5e4d9a7aa"
+      "createdAt": "2026-12-27T08:20:48.645Z",
+      "updatedAt": "2026-12-27T08:20:48.790Z",
+      "acknowledgedAt": "2026-12-27T08:20:48.735Z",
+      "acknowledgedBy": "6b30ca56ace94785cfe77f57",
+      "releasedAt": "2026-12-27T08:20:48.790Z",
+      "releasedBy": "6b30ca56ace94785cfe77f57"
     }
   ]
 }
@@ -5473,9 +5482,9 @@ Answer: `200`, shortened
 
 ```json
 {
-  "orderId": "6b2ff8717ed49a9fe373f5a3",
-  "testId": "6b2ff86c0dbdebe5e4d9a7cf",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
+  "orderId": "6b30ca60e09f6d516f51b288",
+  "testId": "6b30ca57ace94785cfe77f7c",
+  "patientId": "6b30ca5de09f6d516f51b23b",
   "version": 1,
   "values": [
     {
@@ -5487,11 +5496,11 @@ Answer: `200`, shortened
       "flag": "CRITICAL"
     }
   ],
-  "enteredBy": "6b2ff86c0dbdebe5e4d9a7af",
+  "enteredBy": "6b30ca57ace94785cfe77f5c",
   "critical": true,
-  "id": "6b2ff8717ed49a9fe373f5ab",
-  "createdAt": "2026-12-26T17:25:05.207Z",
-  "updatedAt": "2026-12-26T17:25:05.207Z"
+  "id": "6b30ca60e09f6d516f51b290",
+  "createdAt": "2026-12-27T08:20:48.645Z",
+  "updatedAt": "2026-12-27T08:20:48.645Z"
 }
 ```
 
@@ -5520,10 +5529,10 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8717ed49a9fe373f5ab",
-    "orderId": "6b2ff8717ed49a9fe373f5a3",
+    "id": "6b30ca60e09f6d516f51b290",
+    "orderId": "6b30ca60e09f6d516f51b288",
     "patient": {
-      "id": "6b2ff8707ed49a9fe373f56e",
+      "id": "6b30ca5de09f6d516f51b23b",
       "uhid": "SDH26-000015",
       "name": "Unknown person"
     },
@@ -5537,7 +5546,7 @@ Answer: `200`
         "flag": "CRITICAL"
       }
     ],
-    "at": "2026-12-26T17:25:05.207Z"
+    "at": "2026-12-27T08:20:48.645Z"
   }
 ]
 ```
@@ -5567,10 +5576,10 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff8717ed49a9fe373f5ab",
-    "orderId": "6b2ff8717ed49a9fe373f5a3",
-    "testId": "6b2ff86c0dbdebe5e4d9a7cf",
-    "patientId": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca60e09f6d516f51b290",
+    "orderId": "6b30ca60e09f6d516f51b288",
+    "testId": "6b30ca57ace94785cfe77f7c",
+    "patientId": "6b30ca5de09f6d516f51b23b",
     "version": 1,
     "values": [
       {
@@ -5582,14 +5591,14 @@ Answer: `200`, shortened
         "flag": "CRITICAL"
       }
     ],
-    "enteredBy": "6b2ff86c0dbdebe5e4d9a7af",
+    "enteredBy": "6b30ca57ace94785cfe77f5c",
     "critical": true,
-    "createdAt": "2026-12-26T17:25:05.207Z",
-    "updatedAt": "2026-12-26T17:25:05.288Z",
-    "acknowledgedAt": "2026-12-26T17:25:05.261Z",
-    "acknowledgedBy": "6b2ff86c0dbdebe5e4d9a7aa",
-    "releasedAt": "2026-12-26T17:25:05.288Z",
-    "releasedBy": "6b2ff86c0dbdebe5e4d9a7aa",
+    "createdAt": "2026-12-27T08:20:48.645Z",
+    "updatedAt": "2026-12-27T08:20:48.790Z",
+    "acknowledgedAt": "2026-12-27T08:20:48.735Z",
+    "acknowledgedBy": "6b30ca56ace94785cfe77f57",
+    "releasedAt": "2026-12-27T08:20:48.790Z",
+    "releasedBy": "6b30ca56ace94785cfe77f57",
     "order": "LB26-000001",
     "test": "Complete blood count",
     "section": "HAEMATOLOGY"
@@ -5615,7 +5624,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7e1",
+    "id": "6b30ca57ace94785cfe77f8e",
     "name": "Amlodipine",
     "form": "tablet",
     "strength": "5 mg",
@@ -5649,7 +5658,7 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff86c0dbdebe5e4d9a7d6",
+      "id": "6b30ca57ace94785cfe77f83",
       "code": "PARA500",
       "name": "Paracetamol",
       "generic": "Paracetamol",
@@ -5660,10 +5669,10 @@ Answer: `200`
       "unit": "tablet",
       "reorderLevel": 200,
       "active": true,
-      "createdAt": "2026-12-26T17:25:00.737Z",
-      "updatedAt": "2026-12-26T17:25:00.737Z",
+      "createdAt": "2026-12-27T08:20:39.488Z",
+      "updatedAt": "2026-12-27T08:20:39.488Z",
       "stock": 890,
-      "nextExpiry": "2027-02-23T18:30:00.000Z",
+      "nextExpiry": "2027-02-24T18:30:00.000Z",
       "mrpPaise": 210,
       "low": false,
       "expiring": true
@@ -5714,9 +5723,9 @@ Answer: `201`
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "id": "6b2ff8717ed49a9fe373f5b8",
-  "createdAt": "2026-12-26T17:25:05.506Z",
-  "updatedAt": "2026-12-26T17:25:05.506Z"
+  "id": "6b30ca61e09f6d516f51b29d",
+  "createdAt": "2026-12-27T08:20:49.149Z",
+  "updatedAt": "2026-12-27T08:20:49.149Z"
 }
 ```
 
@@ -5762,7 +5771,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff8717ed49a9fe373f5b8",
+  "id": "6b30ca61e09f6d516f51b29d",
   "code": "CETI10",
   "name": "Cetirizine",
   "generic": "Cetirizine",
@@ -5773,35 +5782,35 @@ Answer: `200`
   "unit": "tablet",
   "reorderLevel": 50,
   "active": true,
-  "createdAt": "2026-12-26T17:25:05.506Z",
-  "updatedAt": "2026-12-26T17:25:05.526Z",
+  "createdAt": "2026-12-27T08:20:49.149Z",
+  "updatedAt": "2026-12-27T08:20:49.178Z",
   "rack": "B4",
   "batches": [
     {
-      "id": "6b2ff8717ed49a9fe373f5c1",
-      "medicineId": "6b2ff8717ed49a9fe373f5b8",
+      "id": "6b30ca61e09f6d516f51b2a6",
+      "medicineId": "6b30ca61e09f6d516f51b29d",
       "batch": "CT-55",
-      "expiresOn": "2028-05-08T18:30:00.000Z",
+      "expiresOn": "2028-05-09T18:30:00.000Z",
       "quantity": 200,
       "costPaise": 90,
       "mrpPaise": 180,
-      "vendorId": "6b2ff8717ed49a9fe373f5bb",
-      "purchaseOrderId": "6b2ff8717ed49a9fe373f5be",
-      "createdAt": "2026-12-26T17:25:05.666Z",
-      "updatedAt": "2026-12-26T17:25:05.668Z"
+      "vendorId": "6b30ca61e09f6d516f51b2a0",
+      "purchaseOrderId": "6b30ca61e09f6d516f51b2a3",
+      "createdAt": "2026-12-27T08:20:49.386Z",
+      "updatedAt": "2026-12-27T08:20:49.388Z"
     }
   ],
   "movements": [
     {
-      "id": "6b2ff8717ed49a9fe373f5c2",
-      "medicineId": "6b2ff8717ed49a9fe373f5b8",
-      "batchId": "6b2ff8717ed49a9fe373f5c1",
+      "id": "6b30ca61e09f6d516f51b2a7",
+      "medicineId": "6b30ca61e09f6d516f51b29d",
+      "batchId": "6b30ca61e09f6d516f51b2a6",
       "kind": "PURCHASE",
       "change": 200,
       "balance": 200,
-      "referenceId": "6b2ff8717ed49a9fe373f5be",
-      "userId": "6b2ff86c0dbdebe5e4d9a7ae",
-      "createdAt": "2026-12-26T17:25:05.669Z",
+      "referenceId": "6b30ca61e09f6d516f51b2a3",
+      "userId": "6b30ca57ace94785cfe77f5b",
+      "createdAt": "2026-12-27T08:20:49.390Z",
       "batch": "CT-55",
       "user": "Rahul Shetty"
     }
@@ -5817,9 +5826,10 @@ Body:
 
 | Name | Type | Needed | Notes |
 |---|---|---|---|
-| `batchId` | text | yes |  |
-| `change` | number | yes |  |
-| `kind` | text | yes | one of `EXPIRED`, `DAMAGED`, `VENDOR_RETURN`, `WARD_ISSUE`, `CORRECTION` |
+| `employeeId` | text | yes |  |
+| `kind` | text | yes | one of `CASUAL`, `SICK`, `EARNED`, `MATERNITY` |
+| `year` | number | yes | 2000 to 2100 |
+| `days` | number | yes | Days to add; less than zero takes days away. Steps of half a day. -366 to 366 |
 | `reason` | text | yes | at least 3 characters |
 
 ```bash
@@ -5852,14 +5862,14 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff8717ed49a9fe373f5bb",
+    "id": "6b30ca61e09f6d516f51b2a0",
     "name": "City Pharma Distributors",
     "contact": "Mr Example",
     "mobile": "+918000000098",
     "paymentDays": 30,
     "active": true,
-    "createdAt": "2026-12-26T17:25:05.551Z",
-    "updatedAt": "2026-12-26T17:25:05.551Z"
+    "createdAt": "2026-12-27T08:20:49.211Z",
+    "updatedAt": "2026-12-27T08:20:49.211Z"
   }
 ]
 ```
@@ -5897,9 +5907,9 @@ Answer: `201`
   "mobile": "+918000000098",
   "paymentDays": 30,
   "active": true,
-  "id": "6b2ff8717ed49a9fe373f5bb",
-  "createdAt": "2026-12-26T17:25:05.551Z",
-  "updatedAt": "2026-12-26T17:25:05.551Z"
+  "id": "6b30ca61e09f6d516f51b2a0",
+  "createdAt": "2026-12-27T08:20:49.211Z",
+  "updatedAt": "2026-12-27T08:20:49.211Z"
 }
 ```
 
@@ -5952,12 +5962,12 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8717ed49a9fe373f5be",
+      "id": "6b30ca61e09f6d516f51b2a3",
       "number": "PO26-000001",
-      "vendorId": "6b2ff8717ed49a9fe373f5bb",
+      "vendorId": "6b30ca61e09f6d516f51b2a0",
       "items": [
         {
-          "medicineId": "6b2ff8717ed49a9fe373f5b8",
+          "medicineId": "6b30ca61e09f6d516f51b29d",
           "quantity": 500,
           "received": 200,
           "costPaise": 90,
@@ -5966,12 +5976,12 @@ Answer: `200`
         }
       ],
       "status": "PARTLY_RECEIVED",
-      "expectedOn": "2026-12-30T18:30:00.000Z",
-      "createdBy": "6b2ff86c0dbdebe5e4d9a7ae",
+      "expectedOn": "2026-12-31T18:30:00.000Z",
+      "createdBy": "6b30ca57ace94785cfe77f5b",
       "totalPaise": 45000,
-      "createdAt": "2026-12-26T17:25:05.618Z",
-      "updatedAt": "2026-12-26T17:25:05.670Z",
-      "approvedBy": "6b2ff86c0dbdebe5e4d9a7b1",
+      "createdAt": "2026-12-27T08:20:49.310Z",
+      "updatedAt": "2026-12-27T08:20:49.392Z",
+      "approvedBy": "6b30ca57ace94785cfe77f5e",
       "vendor": "City Pharma Distributors"
     }
   ],
@@ -6005,7 +6015,7 @@ curl -X POST "$API/purchase-orders" \
       "costPaise": 90
     }
   ],
-  "expectedOn": "2026-12-31"
+  "expectedOn": "2027-01-01"
 }
 EOF
 ```
@@ -6015,10 +6025,10 @@ Answer: `201`
 ```json
 {
   "number": "PO26-000001",
-  "vendorId": "6b2ff8717ed49a9fe373f5bb",
+  "vendorId": "6b30ca61e09f6d516f51b2a0",
   "items": [
     {
-      "medicineId": "6b2ff8717ed49a9fe373f5b8",
+      "medicineId": "6b30ca61e09f6d516f51b29d",
       "quantity": 500,
       "received": 0,
       "costPaise": 90,
@@ -6026,12 +6036,12 @@ Answer: `201`
     }
   ],
   "status": "DRAFT",
-  "expectedOn": "2026-12-30T18:30:00.000Z",
-  "createdBy": "6b2ff86c0dbdebe5e4d9a7ae",
+  "expectedOn": "2026-12-31T18:30:00.000Z",
+  "createdBy": "6b30ca57ace94785cfe77f5b",
   "totalPaise": 45000,
-  "id": "6b2ff8717ed49a9fe373f5be",
-  "createdAt": "2026-12-26T17:25:05.618Z",
-  "updatedAt": "2026-12-26T17:25:05.618Z"
+  "id": "6b30ca61e09f6d516f51b2a3",
+  "createdAt": "2026-12-27T08:20:49.310Z",
+  "updatedAt": "2026-12-27T08:20:49.310Z"
 }
 ```
 
@@ -6077,7 +6087,7 @@ curl -X POST "$API/purchase-orders/$PURCHASE/receive" \
     {
       "medicineId": "$NEW_MEDICINE",
       "batch": "CT-55",
-      "expiresOn": "2028-05-09",
+      "expiresOn": "2028-05-10",
       "quantity": 200,
       "costPaise": 90,
       "mrpPaise": 180
@@ -6112,12 +6122,12 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8717ed49a9fe373f5c9",
+      "id": "6b30ca61e09f6d516f51b2ae",
       "number": "RX26-000002",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
-      "encounterId": "6b2ff8707ed49a9fe373f59c",
-      "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "signedAt": "2026-12-26T17:25:05.816Z",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "encounterId": "6b30ca60e09f6d516f51b281",
+      "doctorId": "6b30ca57ace94785cfe77f78",
+      "signedAt": "2026-12-27T08:20:49.632Z",
       "status": "ACTIVE",
       "items": [
         {
@@ -6129,10 +6139,10 @@ Answer: `200`
           "dispensed": 0
         }
       ],
-      "createdAt": "2026-12-26T17:25:05.817Z",
-      "updatedAt": "2026-12-26T17:25:05.817Z",
+      "createdAt": "2026-12-27T08:20:49.633Z",
+      "updatedAt": "2026-12-27T08:20:49.633Z",
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -6182,7 +6192,7 @@ Answer: `201`
     {
       "medicine": "Paracetamol 500 mg tablet",
       "batch": "PT-088",
-      "expiresOn": "2027-02-23T18:30:00.000Z",
+      "expiresOn": "2027-02-24T18:30:00.000Z",
       "quantity": 6,
       "totalPaise": 1260
     }
@@ -6209,34 +6219,34 @@ Answer: `200`, shortened
 ```json
 {
   "patient": {
-    "id": "6b2ff8707ed49a9fe373f56e",
+    "id": "6b30ca5de09f6d516f51b23b",
     "uhid": "SDH26-000015",
     "name": "Unknown person"
   },
-  "openPaise": 1156260,
+  "openPaise": 536260,
   "duePaise": 0,
   "advancePaise": 0,
-  "balancePaise": 1156260,
+  "balancePaise": 536260,
   "items": [
     {
-      "id": "6b2ff8707ed49a9fe373f57f",
-      "description": "Intensive care, bed ICU-2, 26 Dec 2026",
+      "id": "6b30ca5fe09f6d516f51b264",
+      "description": "Heart ward, bed 204, 27 Dec 2026",
       "kind": "BED",
       "quantity": 1,
-      "unitPaise": 900000,
+      "unitPaise": 280000,
       "discountPaise": 0,
       "gstBps": 0,
-      "taxablePaise": 900000,
+      "taxablePaise": 280000,
       "taxPaise": 0,
-      "totalPaise": 900000,
-      "referenceId": "a9ecf65f14fbf55557baae69",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
-      "encounterId": "6b2ff8707ed49a9fe373f573",
-      "admissionId": "6b2ff8707ed49a9fe373f574",
-      "addedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-      "serviceDay": "2026-12-26",
-      "createdAt": "2026-12-26T17:25:04.354Z",
-      "updatedAt": "2026-12-26T17:25:04.354Z"
+      "totalPaise": 280000,
+      "referenceId": "c74be418312c8bf3d6fdcf85",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "encounterId": "6b30ca5de09f6d516f51b240",
+      "admissionId": "6b30ca5de09f6d516f51b241",
+      "addedBy": "6b30ca56ace94785cfe77f59",
+      "serviceDay": "2026-12-27",
+      "createdAt": "2026-12-27T08:20:47.224Z",
+      "updatedAt": "2026-12-27T08:20:47.224Z"
     }
   ],
   "invoices": [],
@@ -6259,7 +6269,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7a3",
+    "id": "6b30ca56ace94785cfe77f50",
     "code": "CONS-CARD",
     "name": "Consultation, cardiology",
     "kind": "CONSULTATION",
@@ -6367,30 +6377,30 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f5d4",
+      "id": "6b30ca62e09f6d516f51b2b9",
       "number": "INV26-000001",
       "kind": "INVOICE",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
-      "admissionId": "6b2ff8707ed49a9fe373f574",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "admissionId": "6b30ca5de09f6d516f51b241",
       "status": "PAID",
-      "issuedAt": "2026-12-26T17:25:06.057Z",
-      "issuedBy": "6b2ff86c0dbdebe5e4d9a7b0",
+      "issuedAt": "2026-12-27T08:20:50.028Z",
+      "issuedBy": "6b30ca57ace94785cfe77f5d",
       "billedTo": {
         "name": "Unknown person",
         "uhid": "SDH26-000015",
         "address": ""
       },
-      "taxablePaise": 1071200,
+      "taxablePaise": 451200,
       "cgstPaise": 30,
       "sgstPaise": 30,
       "igstPaise": 0,
       "roundOffPaise": 40,
-      "totalPaise": 1071300,
-      "paidPaise": 1021300,
+      "totalPaise": 451300,
+      "paidPaise": 401300,
       "depositPaise": 50000,
       "refundedPaise": 0,
-      "createdAt": "2026-12-26T17:25:06.059Z",
-      "updatedAt": "2026-12-26T17:25:06.105Z",
+      "createdAt": "2026-12-27T08:20:50.032Z",
+      "updatedAt": "2026-12-27T08:20:50.109Z",
       "duePaise": 0
     }
   ],
@@ -6425,14 +6435,14 @@ Answer: `201`, shortened
 
 ```json
 {
-  "id": "6b2ff8727ed49a9fe373f5d4",
+  "id": "6b30ca62e09f6d516f51b2b9",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "admissionId": "6b2ff8707ed49a9fe373f574",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "admissionId": "6b30ca5de09f6d516f51b241",
   "status": "PARTLY_PAID",
-  "issuedAt": "2026-12-26T17:25:06.057Z",
-  "issuedBy": "6b2ff86c0dbdebe5e4d9a7b0",
+  "issuedAt": "2026-12-27T08:20:50.028Z",
+  "issuedBy": "6b30ca57ace94785cfe77f5d",
   "billedTo": {
     "name": "Unknown person",
     "uhid": "SDH26-000015",
@@ -6440,30 +6450,30 @@ Answer: `201`, shortened
   },
   "lines": [
     {
-      "description": "Intensive care, bed ICU-2, 26 Dec 2026",
+      "description": "Heart ward, bed 204, 27 Dec 2026",
       "kind": "BED",
       "quantity": 1,
-      "unitPaise": 900000,
+      "unitPaise": 280000,
       "discountPaise": 5000,
       "gstBps": 0,
-      "taxablePaise": 895000,
+      "taxablePaise": 275000,
       "taxPaise": 0,
-      "totalPaise": 895000,
-      "referenceId": "a9ecf65f14fbf55557baae69"
+      "totalPaise": 275000,
+      "referenceId": "c74be418312c8bf3d6fdcf85"
     }
   ],
-  "taxablePaise": 1071200,
+  "taxablePaise": 451200,
   "cgstPaise": 30,
   "sgstPaise": 30,
   "igstPaise": 0,
   "roundOffPaise": 40,
-  "totalPaise": 1071300,
+  "totalPaise": 451300,
   "paidPaise": 0,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-26T17:25:06.059Z",
-  "updatedAt": "2026-12-26T17:25:06.070Z",
-  "duePaise": 1021300
+  "createdAt": "2026-12-27T08:20:50.032Z",
+  "updatedAt": "2026-12-27T08:20:50.053Z",
+  "duePaise": 401300
 }
 ```
 
@@ -6480,14 +6490,14 @@ Answer: `200`, shortened
 
 ```json
 {
-  "id": "6b2ff8727ed49a9fe373f5d4",
+  "id": "6b30ca62e09f6d516f51b2b9",
   "number": "INV26-000001",
   "kind": "INVOICE",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
-  "admissionId": "6b2ff8707ed49a9fe373f574",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "admissionId": "6b30ca5de09f6d516f51b241",
   "status": "PAID",
-  "issuedAt": "2026-12-26T17:25:06.057Z",
-  "issuedBy": "6b2ff86c0dbdebe5e4d9a7b0",
+  "issuedAt": "2026-12-27T08:20:50.028Z",
+  "issuedBy": "6b30ca57ace94785cfe77f5d",
   "billedTo": {
     "name": "Unknown person",
     "uhid": "SDH26-000015",
@@ -6495,29 +6505,29 @@ Answer: `200`, shortened
   },
   "lines": [
     {
-      "description": "Intensive care, bed ICU-2, 26 Dec 2026",
+      "description": "Heart ward, bed 204, 27 Dec 2026",
       "kind": "BED",
       "quantity": 1,
-      "unitPaise": 900000,
+      "unitPaise": 280000,
       "discountPaise": 5000,
       "gstBps": 0,
-      "taxablePaise": 895000,
+      "taxablePaise": 275000,
       "taxPaise": 0,
-      "totalPaise": 895000,
-      "referenceId": "a9ecf65f14fbf55557baae69"
+      "totalPaise": 275000,
+      "referenceId": "c74be418312c8bf3d6fdcf85"
     }
   ],
-  "taxablePaise": 1071200,
+  "taxablePaise": 451200,
   "cgstPaise": 30,
   "sgstPaise": 30,
   "igstPaise": 0,
   "roundOffPaise": 40,
-  "totalPaise": 1071300,
-  "paidPaise": 1021300,
+  "totalPaise": 451300,
+  "paidPaise": 401300,
   "depositPaise": 50000,
   "refundedPaise": 0,
-  "createdAt": "2026-12-26T17:25:06.059Z",
-  "updatedAt": "2026-12-26T17:25:06.105Z",
+  "createdAt": "2026-12-27T08:20:50.032Z",
+  "updatedAt": "2026-12-27T08:20:50.109Z",
   "duePaise": 0
 }
 ```
@@ -6587,19 +6597,19 @@ Answer: `201`
 ```json
 {
   "receiptNumber": "RC26-000001",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
+  "patientId": "6b30ca5de09f6d516f51b23b",
   "purpose": "DEPOSIT",
   "method": "UPI",
   "amountPaise": 50000,
   "status": "PAID",
   "idempotencyKey": "desk-1-000001",
   "reference": "UPI 4401",
-  "receivedBy": "6b2ff86c0dbdebe5e4d9a7b0",
-  "paidAt": "2026-12-26T17:25:06.016Z",
+  "receivedBy": "6b30ca57ace94785cfe77f5d",
+  "paidAt": "2026-12-27T08:20:49.945Z",
   "refundedPaise": 0,
-  "id": "6b2ff8727ed49a9fe373f5d2",
-  "createdAt": "2026-12-26T17:25:06.017Z",
-  "updatedAt": "2026-12-26T17:25:06.017Z"
+  "id": "6b30ca61e09f6d516f51b2b7",
+  "createdAt": "2026-12-27T08:20:49.946Z",
+  "updatedAt": "2026-12-27T08:20:49.946Z"
 }
 ```
 
@@ -6651,16 +6661,16 @@ Answer: `201`
 
 ```json
 {
-  "paymentId": "6b2ff8727ed49a9fe373f5d6",
-  "invoiceId": "6b2ff8727ed49a9fe373f5d4",
-  "patientId": "6b2ff8707ed49a9fe373f56e",
+  "paymentId": "6b30ca62e09f6d516f51b2bb",
+  "invoiceId": "6b30ca62e09f6d516f51b2b9",
+  "patientId": "6b30ca5de09f6d516f51b23b",
   "amountPaise": 1000,
   "reason": "Charged too much",
   "status": "REQUESTED",
-  "requestedBy": "6b2ff86c0dbdebe5e4d9a7b0",
-  "id": "6b2ff8727ed49a9fe373f5d8",
-  "createdAt": "2026-12-26T17:25:06.223Z",
-  "updatedAt": "2026-12-26T17:25:06.223Z"
+  "requestedBy": "6b30ca57ace94785cfe77f5d",
+  "id": "6b30ca62e09f6d516f51b2bd",
+  "createdAt": "2026-12-27T08:20:50.293Z",
+  "updatedAt": "2026-12-27T08:20:50.293Z"
 }
 ```
 
@@ -6687,18 +6697,18 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f5d8",
-      "paymentId": "6b2ff8727ed49a9fe373f5d6",
-      "invoiceId": "6b2ff8727ed49a9fe373f5d4",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
+      "id": "6b30ca62e09f6d516f51b2bd",
+      "paymentId": "6b30ca62e09f6d516f51b2bb",
+      "invoiceId": "6b30ca62e09f6d516f51b2b9",
+      "patientId": "6b30ca5de09f6d516f51b23b",
       "amountPaise": 1000,
       "reason": "Charged too much",
       "status": "REQUESTED",
-      "requestedBy": "6b2ff86c0dbdebe5e4d9a7b0",
-      "createdAt": "2026-12-26T17:25:06.223Z",
-      "updatedAt": "2026-12-26T17:25:06.223Z",
+      "requestedBy": "6b30ca57ace94785cfe77f5d",
+      "createdAt": "2026-12-27T08:20:50.293Z",
+      "updatedAt": "2026-12-27T08:20:50.293Z",
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person"
       },
@@ -6762,9 +6772,9 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f5f9",
+      "id": "6b30ca63e09f6d516f51b2de",
       "number": "CL26-000001",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "insurer": "Example Insurance",
       "policyNumber": "POL-778",
       "kind": "CASHLESS",
@@ -6772,17 +6782,17 @@ Answer: `200`, shortened
       "history": [
         {
           "status": "DRAFT",
-          "userId": "6b2ff86c0dbdebe5e4d9a7b0",
-          "at": "2026-12-26T17:25:06.744Z"
+          "userId": "6b30ca57ace94785cfe77f5d",
+          "at": "2026-12-27T08:20:51.209Z"
         }
       ],
       "documentIds": [],
-      "createdAt": "2026-12-26T17:25:06.745Z",
-      "updatedAt": "2026-12-26T17:25:06.769Z",
+      "createdAt": "2026-12-27T08:20:51.211Z",
+      "updatedAt": "2026-12-27T08:20:51.252Z",
       "claimedPaise": 30000,
-      "invoiceId": "6b2ff8727ed49a9fe373f5f7",
+      "invoiceId": "6b30ca63e09f6d516f51b2dc",
       "patient": {
-        "id": "6b2ff86e7ed49a9fe373f523",
+        "id": "6b30ca5be09f6d516f51b1f0",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose"
       },
@@ -6831,7 +6841,7 @@ Answer: `201`
 ```json
 {
   "number": "CL26-000001",
-  "patientId": "6b2ff86e7ed49a9fe373f523",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
   "insurer": "Example Insurance",
   "policyNumber": "POL-778",
   "kind": "CASHLESS",
@@ -6839,14 +6849,14 @@ Answer: `201`
   "history": [
     {
       "status": "DRAFT",
-      "userId": "6b2ff86c0dbdebe5e4d9a7b0",
-      "at": "2026-12-26T17:25:06.744Z"
+      "userId": "6b30ca57ace94785cfe77f5d",
+      "at": "2026-12-27T08:20:51.209Z"
     }
   ],
   "documentIds": [],
-  "id": "6b2ff8727ed49a9fe373f5f9",
-  "createdAt": "2026-12-26T17:25:06.745Z",
-  "updatedAt": "2026-12-26T17:25:06.745Z"
+  "id": "6b30ca63e09f6d516f51b2de",
+  "createdAt": "2026-12-27T08:20:51.211Z",
+  "updatedAt": "2026-12-27T08:20:51.211Z"
 }
 ```
 
@@ -6893,7 +6903,7 @@ Query:
 | `day` | text | no |  |
 
 ```bash
-curl "$API/operations?day=2026-12-26" \
+curl "$API/operations?day=2026-12-27" \
   -H "Authorization: Bearer $DOCTOR"
 ```
 
@@ -6909,20 +6919,20 @@ Answer: `200`, shortened
   ],
   "items": [
     {
-      "id": "6b2ff8727ed49a9fe373f5fd",
-      "patientId": "6b2ff8707ed49a9fe373f56e",
+      "id": "6b30ca63e09f6d516f51b2e2",
+      "patientId": "6b30ca5de09f6d516f51b23b",
       "theatre": "OT 1",
       "procedure": "Repair of a small wound",
-      "surgeonId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "startsAt": "2026-12-26T18:00:00.000Z",
-      "endsAt": "2026-12-26T19:00:00.000Z",
+      "surgeonId": "6b30ca57ace94785cfe77f78",
+      "startsAt": "2026-12-27T09:00:00.000Z",
+      "endsAt": "2026-12-27T10:00:00.000Z",
       "status": "PLANNED",
       "team": [],
       "checklist": [],
-      "createdAt": "2026-12-26T17:25:06.839Z",
-      "updatedAt": "2026-12-26T17:25:06.839Z",
+      "createdAt": "2026-12-27T08:20:51.381Z",
+      "updatedAt": "2026-12-27T08:20:51.381Z",
       "patient": {
-        "id": "6b2ff8707ed49a9fe373f56e",
+        "id": "6b30ca5de09f6d516f51b23b",
         "uhid": "SDH26-000015",
         "name": "Unknown person",
         "gender": "MALE",
@@ -6959,7 +6969,7 @@ curl -X POST "$API/operations" \
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
   "surgeonId": "$DOCTOR_PROFILE",
-  "startsAt": "2026-12-26T18:00:00.000Z",
+  "startsAt": "2026-12-27T09:00:00.000Z",
   "minutes": 60
 }
 EOF
@@ -6969,24 +6979,24 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ff8707ed49a9fe373f56e",
+  "patientId": "6b30ca5de09f6d516f51b23b",
   "theatre": "OT 1",
   "procedure": "Repair of a small wound",
-  "surgeonId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "startsAt": "2026-12-26T18:00:00.000Z",
-  "endsAt": "2026-12-26T19:00:00.000Z",
+  "surgeonId": "6b30ca57ace94785cfe77f78",
+  "startsAt": "2026-12-27T09:00:00.000Z",
+  "endsAt": "2026-12-27T10:00:00.000Z",
   "status": "PLANNED",
-  "id": "6b2ff8727ed49a9fe373f5fd",
+  "id": "6b30ca63e09f6d516f51b2e2",
   "team": [],
   "checklist": [],
-  "createdAt": "2026-12-26T17:25:06.839Z",
-  "updatedAt": "2026-12-26T17:25:06.839Z"
+  "createdAt": "2026-12-27T08:20:51.381Z",
+  "updatedAt": "2026-12-27T08:20:51.381Z"
 }
 ```
 
 ### POST /operations/{id}/check
 
-Tick one point of the safety checklist. Right: `nursing.write` (record vitals and nursing notes).
+Tick one point of the safety checklist. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
 
 Body:
 
@@ -7022,13 +7032,2572 @@ curl -X POST "$API/operations/$OPERATION/step" \
 
 Answer: `204`, no content.
 
+## Medicine schedule
+
+Medicines of inpatients: orders of doctors, doses given by nurses, the round of a ward.
+
+### POST /encounters/{id}/medicine-orders
+
+Order a medicine for an inpatient. 409 with the allergies if one fits, unless allergyOverride says why. Right: `prescriptions.write` (prescribe medicines). An allergy that fits answers `409` with `allergies`, as for prescriptions. An order is never changed: stop it and write a new one.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `name` | text | yes |  |
+| `medicineId` | text | no |  |
+| `dose` | text | yes |  |
+| `route` | text | yes | one of `ORAL`, `IV`, `IM`, `SC`, `INHALED`, `SKIN`, `EYE_EAR_NOSE`, `RECTAL`, `OTHER` |
+| `kind` | text | yes | one of `REGULAR`, `WHEN_NEEDED`, `ONCE` |
+| `times` | list of texts | no | For REGULAR: clock times |
+| `days` | number | no | For REGULAR: for so many days, today included. Empty: until it is stopped. 1 to 90 |
+| `at` | time | no | For ONCE: when. Empty: now |
+| `reason` | text | no | For WHEN_NEEDED: for what |
+| `hoursBetween` | number | no | For WHEN_NEEDED: hours between two doses. 1 to 72 |
+| `mostPerDay` | number | no | For WHEN_NEEDED: most doses in 24 hours. 1 to 24 |
+| `instructions` | text | no |  |
+| `highRisk` | true or false | yes | A second person has to look at each dose, such as for insulin, heparin or opioids |
+| `allergyOverride` | text | no | Why it is given although an allergy is recorded. at least 10 characters |
+
+```bash
+curl -X POST "$API/encounters/$STAY/medicine-orders" \
+  -H "Authorization: Bearer $DOCTOR" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Paracetamol 500 mg","dose":"1 tablet","route":"ORAL","kind":"REGULAR","times":["08:00","14:00","20:00"],"days":3,"highRisk":false}'
+```
+
+Answer: `201`
+
+```json
+{
+  "admissionId": "6b30ca5de09f6d516f51b241",
+  "encounterId": "6b30ca5de09f6d516f51b240",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "orderedBy": "6b30ca56ace94785cfe77f57",
+  "name": "Paracetamol 500 mg",
+  "dose": "1 tablet",
+  "route": "ORAL",
+  "kind": "REGULAR",
+  "times": [
+    480,
+    840,
+    1200
+  ],
+  "from": "2026-12-27T08:20:46.202Z",
+  "until": "2026-12-29T18:29:59.999Z",
+  "highRisk": false,
+  "id": "6b30ca5ee09f6d516f51b246",
+  "createdAt": "2026-12-27T08:20:46.209Z",
+  "updatedAt": "2026-12-27T08:20:46.209Z"
+}
+```
+
+### POST /medicine-orders/{id}/stop
+
+Stop an order. To change one, stop it and write a new one. Right: `prescriptions.write` (prescribe medicines).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `reason` | text | yes | at least 3 characters |
+
+```bash
+curl -X POST "$API/medicine-orders/$MEDICINE_ORDER/stop" \
+  -H "Authorization: Bearer $DOCTOR" \
+  -H "Content-Type: application/json" \
+  -d '{"reason":"Sugar is normal"}'
+```
+
+Answer: `204`, no content.
+
+### GET /encounters/{id}/medicines
+
+Medicine sheet of a stay for one day: orders, their times, and what was given. Right: `clinical.read` (open the medical part of a patient record).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `day` | text | no |  |
+
+```bash
+curl "$API/encounters/$STAY/medicines" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "day": "2026-12-27",
+  "open": true,
+  "admissionId": "6b30ca5de09f6d516f51b241",
+  "orders": [
+    {
+      "id": "6b30ca5ee09f6d516f51b246",
+      "admissionId": "6b30ca5de09f6d516f51b241",
+      "encounterId": "6b30ca5de09f6d516f51b240",
+      "patientId": "6b30ca5de09f6d516f51b23b",
+      "orderedBy": "Dr Arjun Iyer",
+      "name": "Paracetamol 500 mg",
+      "dose": "1 tablet",
+      "route": "ORAL",
+      "kind": "REGULAR",
+      "times": [
+        480,
+        840,
+        1200
+      ],
+      "from": "2026-12-27T08:20:46.202Z",
+      "until": "2026-12-29T18:29:59.999Z",
+      "highRisk": false,
+      "createdAt": "2026-12-27T08:20:46.209Z",
+      "updatedAt": "2026-12-27T08:20:46.209Z",
+      "stoppedBy": null,
+      "check": null,
+      "allergy": [],
+      "doses": [],
+      "open": [
+        {
+          "dueAt": "2026-12-27T08:30:00.000Z",
+          "state": "DUE",
+          "closed": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+### GET /medicine-round
+
+Medicines that are due now or late in a ward, and what can be given when needed. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers). `due` holds what is late, due now, or within two hours. For `WHEN_NEEDED`, `from` says when the next dose is possible.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `wardId` | text | no | Empty: all wards of your department |
+
+```bash
+curl "$API/medicine-round" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "wards": [
+    {
+      "id": "6b30ca56ace94785cfe77f3e",
+      "name": "Heart ward"
+    }
+  ],
+  "patients": [
+    {
+      "admissionId": "6b30ca5de09f6d516f51b241",
+      "encounterId": "6b30ca5de09f6d516f51b240",
+      "ward": "Heart ward",
+      "bed": "204",
+      "patient": {
+        "id": "6b30ca5de09f6d516f51b23b",
+        "uhid": "SDH26-000015",
+        "name": "Unknown person",
+        "gender": "MALE",
+        "dateOfBirth": "1991-01-01T00:00:00.000Z"
+      },
+      "allergies": [],
+      "due": [
+        {
+          "id": "6b30ca5ee09f6d516f51b248",
+          "name": "Insulin, regular",
+          "dose": "6 units",
+          "route": "SC",
+          "kind": "ONCE",
+          "instructions": null,
+          "highRisk": true,
+          "reason": null,
+          "check": null,
+          "dueAt": "2026-12-27T08:20:46.245Z",
+          "state": "DUE",
+          "allergy": false
+        }
+      ],
+      "whenNeeded": []
+    }
+  ]
+}
+```
+
+### POST /medicine-orders/{id}/check
+
+Second look at the next dose of a high-risk medicine, before somebody else gives it. Counts for an hour. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `dueAt` | time | no | Which dose; empty for WHEN_NEEDED |
+
+```bash
+curl -X POST "$API/medicine-orders/$MEDICINE_ORDER/check" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"dueAt":"2026-12-27T08:20:46.245Z"}'
+```
+
+Answer: `204`, no content.
+
+### POST /medicine-orders/{id}/doses
+
+Enter a dose: given, or why not. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers). Send `wristband` with the scanned number: a wrong one answers `409`.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `dueAt` | time | no | Which dose; empty for WHEN_NEEDED |
+| `status` | text | yes | one of `GIVEN`, `HELD`, `REFUSED`, `NOT_AVAILABLE` |
+| `at` | time | no | When it was given; empty: now |
+| `wristband` | text | no | The number on the wristband, scanned or typed. It is compared with the patient |
+| `note` | text | no | Needed if it was not given, or more than an hour away from its time |
+
+```bash
+curl -X POST "$API/medicine-orders/$MEDICINE_ORDER/doses" \
+  -H "Authorization: Bearer $DOCTOR" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"GIVEN","dueAt":"2026-12-27T08:20:46.245Z"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "orderId": "6b30ca5ee09f6d516f51b248",
+  "admissionId": "6b30ca5de09f6d516f51b241",
+  "patientId": "6b30ca5de09f6d516f51b23b",
+  "dueAt": "2026-12-27T08:20:46.245Z",
+  "status": "GIVEN",
+  "at": "2026-12-27T08:20:46.532Z",
+  "by": "6b30ca56ace94785cfe77f57",
+  "checkedBy": "6b30ca57ace94785cfe77f5a",
+  "wristband": false,
+  "valid": true,
+  "id": "6b30ca5ee09f6d516f51b24e",
+  "createdAt": "2026-12-27T08:20:46.544Z",
+  "updatedAt": "2026-12-27T08:20:46.544Z"
+}
+```
+
+### POST /medicine-doses/{id}/wrong
+
+My entry was wrong. It stays readable, and the dose can be entered again. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `reason` | text | yes | at least 3 characters |
+
+```bash
+curl -X POST "$API/medicine-doses/$DOSE/wrong" \
+  -H "Authorization: Bearer $DOCTOR" \
+  -H "Content-Type: application/json" \
+  -d '{"reason":"Typed for the wrong patient"}'
+```
+
+Answer: `204`, no content.
+
+## Handover
+
+From one shift of nurses to the next.
+
+### GET /handovers/wards
+
+Wards for which I can write and read handovers. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+```bash
+curl "$API/handovers/wards" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca56ace94785cfe77f3e",
+    "name": "Heart ward"
+  }
+]
+```
+
+### GET /handovers/sheet
+
+Everybody in the ward with the facts for a handover: last vitals, late medicines, open tests. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `wardId` | text | yes |  |
+
+```bash
+curl "$API/handovers/sheet?wardId=$MY_WARD" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "admissionId": "6b30ca5de09f6d516f51b241",
+    "encounterId": "6b30ca5de09f6d516f51b240",
+    "bed": "204",
+    "patient": {
+      "id": "6b30ca5de09f6d516f51b23b",
+      "uhid": "SDH26-000015",
+      "name": "Unknown person",
+      "gender": "MALE",
+      "dateOfBirth": "1991-01-01T00:00:00.000Z"
+    },
+    "reason": "Observation after an accident",
+    "since": "2026-12-27T08:20:45.958Z",
+    "dischargePlanned": false,
+    "allergies": [],
+    "vitals": null,
+    "lateMedicines": 0,
+    "openTests": 0,
+    "before": null
+  }
+]
+```
+
+### GET /handovers
+
+Handovers of a ward, newest first. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `wardId` | text | yes |  |
+
+```bash
+curl "$API/handovers?wardId=$MY_WARD" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca5ee09f6d516f51b253",
+      "wardId": "6b30ca56ace94785cfe77f3e",
+      "day": "2026-12-27",
+      "shift": "MORNING",
+      "general": "Quiet morning",
+      "patients": [],
+      "by": "Mary Thomas",
+      "createdAt": "2026-12-27T08:20:46.754Z",
+      "updatedAt": "2026-12-27T08:20:46.754Z",
+      "byId": "6b30ca57ace94785cfe77f5a",
+      "takenBy": null
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /handovers
+
+Hand the ward over. It cannot be changed afterwards. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers). `patients`: `admissionId`, `situation`, `todo`, `watch` for each.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `wardId` | text | yes |  |
+| `shift` | text | yes | The shift that ends. one of `MORNING`, `EVENING`, `NIGHT` |
+| `general` | text | no |  |
+| `patients` | list of objects | no | each with `admissionId`, `situation`, `todo`, `watch` |
+
+```bash
+curl -X POST "$API/handovers" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "wardId": "$MY_WARD",
+  "shift": "MORNING",
+  "general": "Quiet morning",
+  "patients": []
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "wardId": "6b30ca56ace94785cfe77f3e",
+  "day": "2026-12-27",
+  "shift": "MORNING",
+  "general": "Quiet morning",
+  "patients": [],
+  "by": "Mary Thomas",
+  "id": "6b30ca5ee09f6d516f51b253",
+  "createdAt": "2026-12-27T08:20:46.754Z",
+  "updatedAt": "2026-12-27T08:20:46.754Z",
+  "byId": "6b30ca57ace94785cfe77f5a",
+  "takenBy": null
+}
+```
+
+### POST /handovers/{id}/take
+
+I have read it and take over. Not by the person who wrote it. Right: `nursing.write` (record vitals, nursing notes, medicines given and handovers).
+
+```bash
+curl -X POST "$API/handovers/$HANDOVER/take" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `204`, no content.
+
+## Incidents
+
+Reports of mistakes and near misses, and what was learned.
+
+### POST /me/incidents
+
+Report a mistake or a near miss. For all staff, also without a name. For every login.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `MEDICINE`, `FALL`, `PRESSURE_SORE`, `INFECTION`, `NEEDLE_STICK`, `WRONG_PATIENT`, `BLOOD`, `EQUIPMENT`, `VIOLENCE`, `OTHER` |
+| `harm` | text | yes | one of `NEAR_MISS`, `NO_HARM`, `MINOR`, `SERIOUS`, `DEATH` |
+| `happenedAt` | time | yes |  |
+| `place` | text | yes | at least 2 characters |
+| `uhid` | text | no | UHID, if a patient was involved |
+| `description` | text | yes | at least 10 characters |
+| `done` | text | no | What was done at once |
+| `anonymous` | true or false | yes | The report then holds no name |
+
+```bash
+curl -X POST "$API/me/incidents" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"FALL","harm":"NO_HARM","happenedAt":"2026-12-27T07:20:46.851Z","place":"General ward","description":"Slipped on the wet floor near the bed","done":"Floor dried, patient examined","anonymous":false}'
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "INC26-000001"
+}
+```
+
+### GET /me/incidents
+
+What I have reported with my name, and what came of it. For every login.
+
+```bash
+curl "$API/me/incidents" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca5ee09f6d516f51b257",
+    "number": "INC26-000001",
+    "kind": "FALL",
+    "harm": "NO_HARM",
+    "happenedAt": "2026-12-27T07:20:46.851Z",
+    "status": "NEW",
+    "lessons": null
+  }
+]
+```
+
+### GET /incidents
+
+All reports, newest first, with the numbers of the last 90 days. Right: `incidents.manage` (see and work on incident reports).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `status` | text | no | one of `NEW`, `IN_REVIEW`, `CLOSED` |
+| `kind` | text | no | one of `MEDICINE`, `FALL`, `PRESSURE_SORE`, `INFECTION`, `NEEDLE_STICK`, `WRONG_PATIENT`, `BLOOD`, `EQUIPMENT`, `VIOLENCE`, `OTHER` |
+
+```bash
+curl "$API/incidents" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca5ee09f6d516f51b257",
+      "number": "INC26-000001",
+      "kind": "FALL",
+      "harm": "NO_HARM",
+      "happenedAt": "2026-12-27T07:20:46.851Z",
+      "place": "General ward",
+      "description": "Slipped on the wet floor near the bed",
+      "done": "Floor dried, patient examined",
+      "reportedBy": "Mary Thomas",
+      "anonymous": false,
+      "status": "NEW",
+      "actions": [],
+      "createdAt": "2026-12-27T08:20:46.879Z",
+      "updatedAt": "2026-12-27T08:20:46.879Z",
+      "reviewedBy": null,
+      "patient": null
+    }
+  ],
+  "total": 1,
+  "kinds": [
+    {
+      "name": "FALL",
+      "count": 1
+    }
+  ],
+  "harms": [
+    {
+      "name": "NO_HARM",
+      "count": 1
+    }
+  ]
+}
+```
+
+### PATCH /incidents/{id}
+
+Work on a report: cause, measures, lessons. The own report is closed by somebody else. Right: `incidents.manage` (see and work on incident reports).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `status` | text | yes | one of `IN_REVIEW`, `CLOSED` |
+| `harm` | text | yes | one of `NEAR_MISS`, `NO_HARM`, `MINOR`, `SERIOUS`, `DEATH` |
+| `cause` | text | no | Why it happened. Needed to close |
+| `lessons` | text | no | What we have learned. Shown to the person who reported it |
+| `actions` | list of objects | no | each with `text`, `who`, `dueOn`, `done` |
+
+```bash
+curl -X PATCH "$API/incidents/$INCIDENT" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"IN_REVIEW","harm":"NO_HARM","cause":"No sign was put up","actions":[{"text":"Buy two signs","who":"Housekeeping","done":false}]}'
+```
+
+Answer: `204`, no content.
+
+## Equipment
+
+Machines, faults, services, calibration.
+
+### GET /equipment
+
+Equipment, with what is due next. Right: `equipment.manage` (equipment: add, repair, service). `next`: what is due first, and `state` LATE, SOON or FINE.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `status` | text | no | one of `WORKING`, `IN_REPAIR`, `RETIRED` |
+| `q` | text | no |  |
+| `due` | text | no | Late, or due within 30 days. one of `true` |
+
+```bash
+curl "$API/equipment?due=true" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca68e09f6d516f51b343",
+      "code": "VENT-01",
+      "name": "Ventilator",
+      "kind": "MEDICAL",
+      "place": "ICU",
+      "serviceEveryDays": 180,
+      "servicedOn": "2026-07-10",
+      "status": "WORKING",
+      "createdAt": "2026-12-27T08:20:56.726Z",
+      "updatedAt": "2026-12-27T08:20:56.726Z",
+      "department": null,
+      "next": {
+        "what": "SERVICE",
+        "on": "2027-01-06",
+        "state": "SOON"
+      }
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /equipment
+
+Add equipment. Right: `equipment.manage` (equipment: add, repair, service).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `code` | text | yes |  |
+| `name` | text | yes |  |
+| `kind` | text | yes | one of `MEDICAL`, `LABORATORY`, `IMAGING`, `IT`, `FURNITURE`, `BUILDING`, `OTHER` |
+| `departmentId` | text | no |  |
+| `place` | text | no |  |
+| `maker` | text | no |  |
+| `model` | text | no |  |
+| `serial` | text | no |  |
+| `vendorId` | text | no |  |
+| `boughtOn` | text | no |  |
+| `pricePaise` | number | no |  |
+| `warrantyUntil` | text | no |  |
+| `contractUntil` | text | no | End of the service contract (AMC or CMC) |
+| `calibrationUntil` | text | no |  |
+| `serviceEveryDays` | number | no | Days between two services. 1 to 3650 |
+| `servicedOn` | text | no |  |
+| `status` | text | no | one of `WORKING`, `IN_REPAIR`, `RETIRED` |
+| `note` | text | no |  |
+
+```bash
+curl -X POST "$API/equipment" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"VENT-01","name":"Ventilator","kind":"MEDICAL","place":"ICU","serviceEveryDays":180,"servicedOn":"2026-07-10"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "code": "VENT-01",
+  "name": "Ventilator",
+  "kind": "MEDICAL",
+  "place": "ICU",
+  "serviceEveryDays": 180,
+  "servicedOn": "2026-07-10",
+  "status": "WORKING",
+  "id": "6b30ca68e09f6d516f51b343",
+  "createdAt": "2026-12-27T08:20:56.726Z",
+  "updatedAt": "2026-12-27T08:20:56.726Z"
+}
+```
+
+### PATCH /equipment/{id}
+
+Change equipment. Right: `equipment.manage` (equipment: add, repair, service). Send all fields; an empty text empties a field.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `code` | text | yes |  |
+| `name` | text | yes |  |
+| `kind` | text | yes | one of `MEDICAL`, `LABORATORY`, `IMAGING`, `IT`, `FURNITURE`, `BUILDING`, `OTHER` |
+| `departmentId` | text | no |  |
+| `place` | text | no |  |
+| `maker` | text | no |  |
+| `model` | text | no |  |
+| `serial` | text | no |  |
+| `vendorId` | text | no |  |
+| `boughtOn` | text | no |  |
+| `pricePaise` | number | no |  |
+| `warrantyUntil` | text | no |  |
+| `contractUntil` | text | no | End of the service contract (AMC or CMC) |
+| `calibrationUntil` | text | no |  |
+| `serviceEveryDays` | number | no | Days between two services. 1 to 3650 |
+| `servicedOn` | text | no |  |
+| `status` | text | no | one of `WORKING`, `IN_REPAIR`, `RETIRED` |
+| `note` | text | no |  |
+
+```bash
+curl -X PATCH "$API/equipment/$EQUIPMENT" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"VENT-01","name":"Ventilator","kind":"MEDICAL","place":"ICU","serviceEveryDays":180,"servicedOn":"2026-07-10","contractUntil":"2027-10-23"}'
+```
+
+Answer: `204`, no content.
+
+### GET /me/equipment
+
+Names of the equipment, to report a fault. For every login.
+
+```bash
+curl "$API/me/equipment" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca68e09f6d516f51b343",
+    "code": "VENT-01",
+    "name": "Ventilator",
+    "place": "ICU"
+  }
+]
+```
+
+### POST /me/equipment-faults
+
+Report that something does not work. For all staff. For every login.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `equipmentId` | text | yes |  |
+| `text` | text | yes | at least 3 characters |
+| `stopped` | true or false | yes | It cannot be used any more |
+
+```bash
+curl -X POST "$API/me/equipment-faults" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "equipmentId": "$EQUIPMENT",
+  "text": "Alarm does not stop",
+  "stopped": true
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "id": "6b30ca68e09f6d516f51b346"
+}
+```
+
+### GET /equipment-jobs
+
+Faults, services and calibrations. Right: `equipment.manage` (equipment: add, repair, service).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `status` | text | no | one of `OPEN`, `DONE` |
+| `equipmentId` | text | no |  |
+
+```bash
+curl "$API/equipment-jobs?status=OPEN" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca68e09f6d516f51b348",
+      "equipmentId": "6b30ca68e09f6d516f51b343",
+      "kind": "SERVICE",
+      "text": "Half-yearly service",
+      "stopped": false,
+      "reportedBy": "Hospital owner",
+      "status": "OPEN",
+      "createdAt": "2026-12-27T08:20:56.929Z",
+      "updatedAt": "2026-12-27T08:20:56.929Z",
+      "equipment": {
+        "id": "6b30ca68e09f6d516f51b343",
+        "code": "VENT-01",
+        "name": "Ventilator",
+        "place": "ICU"
+      }
+    }
+  ],
+  "total": 2
+}
+```
+
+### POST /equipment/{id}/jobs
+
+Plan a service or a calibration. Right: `equipment.manage` (equipment: add, repair, service).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `SERVICE`, `CALIBRATION` |
+| `text` | text | yes | at least 3 characters |
+
+```bash
+curl -X POST "$API/equipment/$EQUIPMENT/jobs" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"SERVICE","text":"Half-yearly service"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "equipmentId": "6b30ca68e09f6d516f51b343",
+  "kind": "SERVICE",
+  "text": "Half-yearly service",
+  "stopped": false,
+  "reportedBy": "6b30ca56ace94785cfe77f2b",
+  "status": "OPEN",
+  "id": "6b30ca68e09f6d516f51b348",
+  "createdAt": "2026-12-27T08:20:56.929Z",
+  "updatedAt": "2026-12-27T08:20:56.929Z"
+}
+```
+
+### POST /equipment-jobs/{id}/done
+
+Finish it. A service sets the day of the next one, a calibration its new end. Right: `equipment.manage` (equipment: add, repair, service).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `result` | text | yes | at least 2 characters |
+| `doneOn` | text | yes |  |
+| `doneBy` | text | no | Technician or company |
+| `costPaise` | number | no |  |
+| `validUntil` | text | no | For a calibration: valid until |
+| `works` | true or false | no | It works again |
+
+```bash
+curl -X POST "$API/equipment-jobs/$JOB/done" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"result":"Filter changed, tested","doneOn":"2026-12-27","doneBy":"Service company","costPaise":450000,"works":true}'
+```
+
+Answer: `204`, no content.
+
+## Housekeeping
+
+Tasks, and beds that wait for cleaning.
+
+### POST /me/housekeeping
+
+Ask for cleaning, linen or a small repair. For all staff. For every login.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `CLEANING`, `SPILL`, `LAUNDRY`, `REPAIR`, `WASTE`, `OTHER` |
+| `place` | text | yes | at least 2 characters |
+| `text` | text | no |  |
+| `urgent` | true or false | yes |  |
+
+```bash
+curl -X POST "$API/me/housekeeping" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"SPILL","place":"Corridor, second floor","urgent":true}'
+```
+
+Answer: `201`
+
+```json
+{
+  "id": "6b30ca69e09f6d516f51b34b"
+}
+```
+
+### GET /me/housekeeping
+
+What I have asked for in the last 30 days. For every login.
+
+```bash
+curl "$API/me/housekeeping" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca69e09f6d516f51b34b",
+    "kind": "SPILL",
+    "place": "Corridor, second floor",
+    "text": null,
+    "urgent": true,
+    "status": "OPEN",
+    "createdAt": "2026-12-27T08:20:57.065Z",
+    "doneAt": null
+  }
+]
+```
+
+### GET /housekeeping
+
+Beds that wait for cleaning, open tasks, and what was done today. Right: `housekeeping.manage` (work on housekeeping tasks and clean beds).
+
+```bash
+curl "$API/housekeeping" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "beds": [
+    {
+      "id": "6b30ca56ace94785cfe77f3f",
+      "ward": "Heart ward",
+      "bed": "201",
+      "since": "2026-12-27T08:20:46.142Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "6b30ca69e09f6d516f51b34b",
+      "kind": "SPILL",
+      "place": "Corridor, second floor",
+      "urgent": true,
+      "askedBy": "Mary Thomas",
+      "status": "OPEN",
+      "createdAt": "2026-12-27T08:20:57.065Z",
+      "updatedAt": "2026-12-27T08:20:57.065Z"
+    }
+  ]
+}
+```
+
+### POST /housekeeping/{id}/step
+
+Begin, finish or cancel a task. Right: `housekeeping.manage` (work on housekeeping tasks and clean beds).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `status` | text | yes | one of `IN_WORK`, `DONE`, `CANCELLED` |
+| `worker` | text | no | Who does it |
+
+```bash
+curl -X POST "$API/housekeeping/$TASK/step" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"IN_WORK","worker":"Sunita"}'
+```
+
+Answer: `204`, no content.
+
+### POST /housekeeping/beds/{id}/clean
+
+This bed is clean and free again. Right: `housekeeping.manage` (work on housekeeping tasks and clean beds).
+
+```bash
+curl -X POST "$API/housekeeping/beds/$DIRTY/clean" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `204`, no content.
+
+## General store
+
+Everything that is not a medicine: stock, requests of the departments.
+
+### GET /store-items
+
+Stock of the general store. Right: `store.manage` (general store: stock and requests).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `q` | text | no |  |
+| `low` | text | no | Only what runs low. one of `true` |
+
+```bash
+curl "$API/store-items" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b34f",
+      "code": "GLOVE-M",
+      "name": "Gloves, medium",
+      "category": "Protection",
+      "unit": "box",
+      "quantity": 40,
+      "reorderLevel": 10,
+      "costPaise": 32000,
+      "active": true,
+      "createdAt": "2026-12-27T08:20:57.256Z",
+      "updatedAt": "2026-12-27T08:20:57.334Z",
+      "rack": "S2"
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /store-items
+
+Add an item. Right: `store.manage` (general store: stock and requests).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `code` | text | yes |  |
+| `name` | text | yes |  |
+| `category` | text | no |  |
+| `unit` | text | yes |  |
+| `reorderLevel` | number | no |  |
+| `costPaise` | number | no |  |
+| `rack` | text | no |  |
+| `active` | true or false | no |  |
+
+```bash
+curl -X POST "$API/store-items" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"GLOVE-M","name":"Gloves, medium","category":"Protection","unit":"box","reorderLevel":10,"costPaise":32000}'
+```
+
+Answer: `201`
+
+```json
+{
+  "code": "GLOVE-M",
+  "name": "Gloves, medium",
+  "category": "Protection",
+  "unit": "box",
+  "quantity": 0,
+  "reorderLevel": 10,
+  "costPaise": 32000,
+  "active": true,
+  "id": "6b30ca69e09f6d516f51b34f",
+  "createdAt": "2026-12-27T08:20:57.256Z",
+  "updatedAt": "2026-12-27T08:20:57.256Z"
+}
+```
+
+### PATCH /store-items/{id}
+
+Change an item. The quantity changes only by movements. Right: `store.manage` (general store: stock and requests).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `code` | text | yes |  |
+| `name` | text | yes |  |
+| `category` | text | no |  |
+| `unit` | text | yes |  |
+| `reorderLevel` | number | no |  |
+| `costPaise` | number | no |  |
+| `rack` | text | no |  |
+| `active` | true or false | no |  |
+
+```bash
+curl -X PATCH "$API/store-items/$STORE_ITEM" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"code":"GLOVE-M","name":"Gloves, medium","category":"Protection","unit":"box","reorderLevel":10,"costPaise":32000,"rack":"S2"}'
+```
+
+Answer: `204`, no content.
+
+### POST /store-items/{id}/move
+
+Goods in, given to a department, returned, damaged, or counted again. Right: `store.manage` (general store: stock and requests).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `RECEIVED`, `ISSUED`, `RETURNED`, `DAMAGED`, `CORRECTION` |
+| `quantity` | number | yes | How many. Only a correction can be below zero |
+| `departmentId` | text | no | Needed for ISSUED |
+| `costPaise` | number | no | For RECEIVED: cost of one |
+| `reason` | text | no | Needed for DAMAGED and CORRECTION |
+
+```bash
+curl -X POST "$API/store-items/$STORE_ITEM/move" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"RECEIVED","quantity":40,"costPaise":32000}'
+```
+
+Answer: `200`
+
+```json
+{
+  "quantity": 40
+}
+```
+
+### GET /store-items/{id}/movements
+
+The last 100 movements of an item. Right: `store.manage` (general store: stock and requests).
+
+```bash
+curl "$API/store-items/$STORE_ITEM/movements" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "6b30ca69e09f6d516f51b356",
+    "itemId": "6b30ca69e09f6d516f51b34f",
+    "kind": "ISSUED",
+    "change": -3,
+    "balance": 37,
+    "departmentId": "6b30ca56ace94785cfe77f2d",
+    "requestId": "6b30ca69e09f6d516f51b354",
+    "by": "Hospital owner",
+    "createdAt": "2026-12-27T08:20:57.571Z",
+    "department": "Cardiology"
+  }
+]
+```
+
+### GET /me/store-items
+
+What can be asked for, and the departments. For every login.
+
+```bash
+curl "$API/me/store-items" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b34f",
+      "name": "Gloves, medium",
+      "unit": "box"
+    }
+  ],
+  "departments": [
+    {
+      "id": "6b30ca56ace94785cfe77f2d",
+      "name": "Cardiology"
+    }
+  ],
+  "mine": "6b30ca56ace94785cfe77f2d"
+}
+```
+
+### POST /me/store-requests
+
+Ask the store for something. For all staff. For every login.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `ACCESS`, `CORRECTION`, `ERASURE`, `WITHDRAWAL`, `NOMINATION`, `GRIEVANCE` |
+| `uhid` | text | no | UHID, if it is a patient |
+| `name` | text | yes | at least 2 characters |
+| `contact` | text | yes | Email, mobile or address for the answer. at least 3 characters |
+| `text` | text | yes | at least 3 characters |
+| `receivedOn` | text | yes |  |
+
+```bash
+curl -X POST "$API/me/store-requests" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "departmentId": "$DEPARTMENT",
+  "items": [
+    {
+      "itemId": "$STORE_ITEM",
+      "quantity": 4
+    }
+  ]
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "id": "6b30ca69e09f6d516f51b354",
+  "number": "SR26-000001"
+}
+```
+
+### GET /me/store-requests
+
+My requests to the store. For every login.
+
+```bash
+curl "$API/me/store-requests" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca69e09f6d516f51b354",
+    "number": "SR26-000001",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
+    "status": "NEW",
+    "askedBy": "Mary Thomas",
+    "createdAt": "2026-12-27T08:20:57.455Z",
+    "updatedAt": "2026-12-27T08:20:57.455Z",
+    "department": "Cardiology",
+    "closedBy": null,
+    "items": [
+      {
+        "itemId": "6b30ca69e09f6d516f51b34f",
+        "quantity": 4,
+        "issued": 0,
+        "name": "Gloves, medium",
+        "unit": "box"
+      }
+    ]
+  }
+]
+```
+
+### GET /store-requests
+
+Requests of the departments. Right: `store.manage` (general store: stock and requests).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `status` | text | no | one of `NEW`, `ISSUED`, `REFUSED` |
+
+```bash
+curl "$API/store-requests?status=NEW" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b354",
+      "number": "SR26-000001",
+      "departmentId": "6b30ca56ace94785cfe77f2d",
+      "items": [
+        {
+          "itemId": "6b30ca69e09f6d516f51b34f",
+          "quantity": 4,
+          "issued": 0,
+          "name": "Gloves, medium",
+          "unit": "box",
+          "left": 40
+        }
+      ],
+      "status": "NEW",
+      "askedBy": "Mary Thomas",
+      "createdAt": "2026-12-27T08:20:57.455Z",
+      "updatedAt": "2026-12-27T08:20:57.455Z",
+      "department": "Cardiology",
+      "closedBy": null
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /store-requests/{id}/close
+
+Give out what is there, or refuse. Everything together or nothing. Right: `store.manage` (general store: stock and requests).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `status` | text | yes | one of `ISSUED`, `REFUSED` |
+| `items` | list of objects | no | each with `itemId`, `quantity` |
+| `answer` | text | no | Needed if it is refused |
+
+```bash
+curl -X POST "$API/store-requests/$STORE_REQUEST/close" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "status": "ISSUED",
+  "items": [
+    {
+      "itemId": "$STORE_ITEM",
+      "quantity": 3
+    }
+  ]
+}
+EOF
+```
+
+Answer: `204`, no content.
+
+## Biomedical waste
+
+Bags by colour, handing over, the numbers for the yearly report.
+
+### GET /waste/bags
+
+Bags. late: more than 48 hours in the house. Right: `waste.write` (enter biomedical waste).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `here` | text | no | true: still in the store room. one of `true`, `false` |
+| `category` | text | no | one of `YELLOW`, `RED`, `WHITE`, `BLUE` |
+
+```bash
+curl "$API/waste/bags?here=true" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b358",
+      "number": "BMW26-000001",
+      "day": "2026-12-27",
+      "category": "YELLOW",
+      "place": "ICU",
+      "grams": 2400,
+      "barcode": "KA-000123",
+      "by": "Mary Thomas",
+      "valid": true,
+      "createdAt": "2026-12-27T08:20:57.644Z",
+      "updatedAt": "2026-12-27T08:20:57.644Z",
+      "late": false
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /waste/bags
+
+Enter a bag with its colour and weight. Right: `waste.write` (enter biomedical waste). Weight in grams.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `category` | text | yes | one of `YELLOW`, `RED`, `WHITE`, `BLUE` |
+| `place` | text | yes | at least 2 characters |
+| `grams` | number | yes | 1 to 500000 |
+| `barcode` | text | no |  |
+
+```bash
+curl -X POST "$API/waste/bags" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"category":"YELLOW","place":"ICU","grams":2400,"barcode":"KA-000123"}'
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "BMW26-000001",
+  "day": "2026-12-27",
+  "category": "YELLOW",
+  "place": "ICU",
+  "grams": 2400,
+  "barcode": "KA-000123",
+  "by": "6b30ca57ace94785cfe77f5a",
+  "valid": true,
+  "id": "6b30ca69e09f6d516f51b358",
+  "createdAt": "2026-12-27T08:20:57.644Z",
+  "updatedAt": "2026-12-27T08:20:57.644Z"
+}
+```
+
+### POST /waste/bags/{id}/wrong
+
+This entry is wrong. It stays readable and no longer counts. Right: `waste.write` (enter biomedical waste).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `reason` | text | yes | at least 3 characters |
+
+```bash
+curl -X POST "$API/waste/bags/$BAG_2/wrong" \
+  -H "Authorization: Bearer $NURSE" \
+  -H "Content-Type: application/json" \
+  -d '{"reason":"Weighed twice"}'
+```
+
+Answer: `204`, no content.
+
+### POST /waste/collections
+
+Hand bags over to the treatment facility. Right: `waste.manage` (hand waste over to the treatment facility).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `bagIds` | list of texts | yes | Ids of the bags |
+| `at` | time | yes |  |
+| `facility` | text | yes | Name of the common treatment facility. at least 2 characters |
+| `vehicle` | text | yes | at least 3 characters |
+| `person` | text | yes | at least 2 characters |
+| `slip` | text | no | Number of the slip |
+
+```bash
+curl -X POST "$API/waste/collections" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "bagIds": [
+    "$BAG"
+  ],
+  "at": "2026-12-27T08:20:57.767Z",
+  "facility": "City Treatment Facility",
+  "vehicle": "KA01AB1234",
+  "person": "Mr Example",
+  "slip": "4471"
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "BMC26-000001",
+  "at": "2026-12-27T08:20:57.767Z",
+  "facility": "City Treatment Facility",
+  "vehicle": "KA01AB1234",
+  "person": "Mr Example",
+  "slip": "4471",
+  "bags": 1,
+  "grams": 2400,
+  "by": "6b30ca56ace94785cfe77f2b",
+  "id": "6b30ca69e09f6d516f51b35d",
+  "createdAt": "2026-12-27T08:20:57.797Z",
+  "updatedAt": "2026-12-27T08:20:57.797Z"
+}
+```
+
+### GET /waste/collections
+
+What was handed over. Right: `waste.write` (enter biomedical waste).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+
+```bash
+curl "$API/waste/collections" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b35d",
+      "number": "BMC26-000001",
+      "at": "2026-12-27T08:20:57.767Z",
+      "facility": "City Treatment Facility",
+      "vehicle": "KA01AB1234",
+      "person": "Mr Example",
+      "slip": "4471",
+      "bags": 1,
+      "grams": 2400,
+      "by": "6b30ca56ace94785cfe77f2b",
+      "createdAt": "2026-12-27T08:20:57.797Z",
+      "updatedAt": "2026-12-27T08:20:57.797Z"
+    }
+  ],
+  "total": 1
+}
+```
+
+### GET /waste/year
+
+Weight by month and colour, for the monthly record and the yearly report (Form IV). Right: `waste.write` (enter biomedical waste). Grams by month and colour.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `year` | number | yes | 2016 to 2100 |
+
+```bash
+curl "$API/waste/year?year=2026" \
+  -H "Authorization: Bearer $NURSE"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "year": 2026,
+  "months": [
+    {
+      "month": "2026-01",
+      "YELLOW": 0,
+      "RED": 0,
+      "WHITE": 0,
+      "BLUE": 0,
+      "bags": 0
+    }
+  ]
+}
+```
+
+## Data protection
+
+Requests of people about their data, and data breaches with their deadlines.
+
+### GET /privacy-requests
+
+What people have asked about their data. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+| `status` | text | no | one of `NEW`, `IN_WORK`, `DONE`, `REFUSED` |
+
+```bash
+curl "$API/privacy-requests" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca69e09f6d516f51b35f",
+      "number": "DPR26-000001",
+      "kind": "ACCESS",
+      "patientId": "6b30ca57ace94785cfe77f60",
+      "name": "Asha Rao",
+      "contact": "asha@example.com",
+      "text": "Please send me a copy of my data",
+      "receivedOn": "2026-12-27",
+      "dueOn": "2027-03-27",
+      "status": "IN_WORK",
+      "enteredBy": "6b30ca56ace94785cfe77f2b",
+      "createdAt": "2026-12-27T08:20:57.896Z",
+      "updatedAt": "2026-12-27T08:20:57.930Z",
+      "handledBy": "Hospital owner",
+      "identityChecked": "Called the number in the record",
+      "uhid": "SDH26-000001",
+      "late": false
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /privacy-requests
+
+Enter a request. The answer is due within 90 days. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `ACCESS`, `CORRECTION`, `ERASURE`, `WITHDRAWAL`, `NOMINATION`, `GRIEVANCE` |
+| `uhid` | text | no | UHID, if it is a patient |
+| `name` | text | yes | at least 2 characters |
+| `contact` | text | yes | Email, mobile or address for the answer. at least 3 characters |
+| `text` | text | yes | at least 3 characters |
+| `receivedOn` | text | yes |  |
+
+```bash
+curl -X POST "$API/privacy-requests" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "kind": "ACCESS",
+  "uhid": "$DP_UHID",
+  "name": "Asha Rao",
+  "contact": "asha@example.com",
+  "text": "Please send me a copy of my data",
+  "receivedOn": "2026-12-27"
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "DPR26-000001",
+  "kind": "ACCESS",
+  "patientId": "6b30ca57ace94785cfe77f60",
+  "name": "Asha Rao",
+  "contact": "asha@example.com",
+  "text": "Please send me a copy of my data",
+  "receivedOn": "2026-12-27",
+  "dueOn": "2027-03-27",
+  "status": "NEW",
+  "enteredBy": "6b30ca56ace94785cfe77f2b",
+  "id": "6b30ca69e09f6d516f51b35f",
+  "createdAt": "2026-12-27T08:20:57.896Z",
+  "updatedAt": "2026-12-27T08:20:57.896Z"
+}
+```
+
+### PATCH /privacy-requests/{id}
+
+Work on it or finish it. Finishing needs the check of the identity and the answer. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `status` | text | yes | one of `IN_WORK`, `DONE`, `REFUSED` |
+| `identityChecked` | text | no | How the identity was checked. Needed to finish |
+| `answer` | text | no | What was answered. Needed to finish |
+
+```bash
+curl -X PATCH "$API/privacy-requests/$PRIVACY" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"IN_WORK","identityChecked":"Called the number in the record"}'
+```
+
+Answer: `204`, no content.
+
+### GET /privacy-requests/{id}/copy
+
+Copy of the personal data of this patient as PDF, without the medical part. Right: `privacy.manage` (data protection: requests and data breaches).
+
+```bash
+curl -o personal-data.pdf "$API/privacy-requests/$PRIVACY/copy" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, the file.
+
+### GET /data-breaches
+
+Data breaches. reportDue: 72 hours after it was noticed. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `limit` | number | no | How many; default 20. 1 to 100 |
+| `offset` | number | no | How many to leave out from the start; default 0. 0 to 100000 |
+| `sort` | text | no | Column to sort by, over all pages; with - in front the other way round. A wrong name is answered with the possible ones |
+
+```bash
+curl "$API/data-breaches" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`
+
+```json
+{
+  "items": [
+    {
+      "id": "6b30ca6ae09f6d516f51b363",
+      "number": "DB26-000001",
+      "noticedAt": "2026-12-27T06:20:58.087Z",
+      "what": "A laptop with a list of patients was stolen",
+      "data": "Names and mobile numbers",
+      "people": 120,
+      "status": "OPEN",
+      "enteredBy": "Hospital owner",
+      "createdAt": "2026-12-27T08:20:58.124Z",
+      "updatedAt": "2026-12-27T08:20:58.124Z",
+      "reportDue": "2026-12-30T06:20:58.087Z"
+    }
+  ],
+  "total": 1
+}
+```
+
+### POST /data-breaches
+
+Enter a data breach at once, also when little is known. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `noticedAt` | time | yes | When somebody in the hospital noticed it |
+| `happened` | text | no | When and where it happened |
+| `what` | text | yes | at least 5 characters |
+| `data` | text | yes | Which data. at least 3 characters |
+| `people` | number | yes | How many people, as far as known |
+| `effects` | text | no |  |
+| `measures` | text | no |  |
+
+```bash
+curl -X POST "$API/data-breaches" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"noticedAt":"2026-12-27T06:20:58.087Z","what":"A laptop with a list of patients was stolen","data":"Names and mobile numbers","people":120}'
+```
+
+Answer: `201`
+
+```json
+{
+  "number": "DB26-000001",
+  "noticedAt": "2026-12-27T06:20:58.087Z",
+  "what": "A laptop with a list of patients was stolen",
+  "data": "Names and mobile numbers",
+  "people": 120,
+  "status": "OPEN",
+  "enteredBy": "6b30ca56ace94785cfe77f2b",
+  "id": "6b30ca6ae09f6d516f51b363",
+  "createdAt": "2026-12-27T08:20:58.124Z",
+  "updatedAt": "2026-12-27T08:20:58.124Z"
+}
+```
+
+### PATCH /data-breaches/{id}
+
+What was found out and who was told. It can be closed when the Board has the report and the people were told. Right: `privacy.manage` (data protection: requests and data breaches).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `noticedAt` | time | yes | When somebody in the hospital noticed it |
+| `happened` | text | no | When and where it happened |
+| `what` | text | yes | at least 5 characters |
+| `data` | text | yes | Which data. at least 3 characters |
+| `people` | number | yes | How many people, as far as known |
+| `effects` | text | no |  |
+| `measures` | text | no |  |
+| `boardToldAt` | time | no | First notice to the Data Protection Board |
+| `reportSentAt` | time | no | Detailed report to the Board |
+| `peopleToldAt` | time | no | The people were told |
+| `certToldAt` | time | no | CERT-In was told |
+| `status` | text | yes | one of `OPEN`, `CLOSED` |
+
+```bash
+curl -X PATCH "$API/data-breaches/$BREACH" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"noticedAt":"2026-12-27T06:20:58.087Z","what":"A laptop with a list of patients was stolen","data":"Names and mobile numbers","people":120,"boardToldAt":"2026-12-27T07:20:58.224Z","measures":"Passwords changed, police informed","status":"OPEN"}'
+```
+
+Answer: `204`, no content.
+
+## Import and export
+
+Files with chosen columns and filters, and lists from a file after a check.
+
+### GET /data/exports
+
+What I can take out: kinds of data with their columns and filters. Right: `data.manage` (import and export files, within the other rights).
+
+```bash
+curl "$API/data/exports" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "patients",
+    "group": "Patients and care",
+    "title": "Patients",
+    "date": "Registered",
+    "needsDates": false,
+    "text": true,
+    "columns": [
+      {
+        "key": "uhid",
+        "label": "UHID",
+        "usual": true
+      }
+    ],
+    "choices": [
+      {
+        "key": "gender",
+        "label": "Gender",
+        "values": [
+          {
+            "value": "FEMALE",
+            "label": null
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+### POST /data/exports/{id}/preview
+
+How many rows fit, and the first ten. Right: `data.manage` (import and export files, within the other rights).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `from` | text | no |  |
+| `to` | text | no |  |
+| `text` | text | no | Name, number and the like |
+| `choices` | list of objects | no | each with `key`, `values` |
+| `columns` | list of texts | no | Columns in this order. Empty: the usual ones |
+
+```bash
+curl -X POST "$API/data/exports/patients/preview" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"columns":["uhid","name","city"],"choices":[{"key":"gender","values":["FEMALE"]}]}'
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "total": 9,
+  "columns": [
+    "UHID",
+    "Name",
+    "City"
+  ],
+  "rows": [
+    [
+      "SDH26-000016",
+      "Unknown person",
+      null
+    ]
+  ]
+}
+```
+
+### POST /data/exports/{id}/file
+
+The file, as Excel or CSV. Every download is written into the audit log. Right: `data.manage` (import and export files, within the other rights).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `from` | text | no |  |
+| `to` | text | no |  |
+| `text` | text | no | Name, number and the like |
+| `choices` | list of objects | no | each with `key`, `values` |
+| `columns` | list of texts | no | Columns in this order. Empty: the usual ones |
+| `format` | text | yes | one of `xlsx`, `csv` |
+
+```bash
+curl -o payments.xlsx -X POST "$API/data/exports/payments/file" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"format":"xlsx","from":"2026-11-27","to":"2026-12-27","columns":["receiptNumber","paidAt","uhid","method","amountPaise"]}'
+```
+
+Answer: `200`, the file.
+
+### GET /data/imports
+
+What I can bring in, with its columns. Right: `data.manage` (import and export files, within the other rights).
+
+```bash
+curl "$API/data/imports" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "patients",
+    "group": "Patients and care",
+    "title": "Patients",
+    "update": true,
+    "fields": [
+      {
+        "key": "uhid",
+        "label": "UHID",
+        "kind": "text",
+        "required": false,
+        "choices": null,
+        "about": "Leave empty for new patients: they get a new number. Fill it in to change a patient"
+      }
+    ]
+  }
+]
+```
+
+### GET /data/imports/{id}/template
+
+Empty Excel file with the right columns and one example. Right: `data.manage` (import and export files, within the other rights).
+
+```bash
+curl -o services-template.xlsx "$API/data/imports/services/template" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, the file.
+
+### POST /data/imports/{id}/check
+
+Check a file: which column is what, what is new, what is wrong. Writes nothing. Right: `data.manage` (import and export files, within the other rights). The header is `{"mode":"UPDATE"}`, URL-encoded.
+
+```bash
+curl -X POST "$API/data/imports/services/check" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/octet-stream" \
+  -H "X-Import-Options: %7B%22mode%22%3A%22UPDATE%22%7D" \
+  --data-binary @services.csv
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "rows": 2,
+  "columns": [
+    "Code",
+    "Name",
+    "Kind",
+    "Price"
+  ],
+  "mapping": {
+    "code": 0,
+    "name": 1,
+    "kind": 2,
+    "pricePaise": 3
+  },
+  "missing": [],
+  "added": 1,
+  "changed": 1,
+  "same": 0,
+  "skipped": [],
+  "errorRows": 0,
+  "errors": [],
+  "sample": [
+    [
+      "ECG",
+      "ECG",
+      "Procedure",
+      "350"
+    ]
+  ]
+}
+```
+
+### POST /data/imports/{id}/run
+
+Bring the same file in. Rows with mistakes stop it, unless `leaveOut` is set. Right: `data.manage` (import and export files, within the other rights).
+
+```bash
+curl -X POST "$API/data/imports/services/run" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/octet-stream" \
+  -H "X-Import-Options: %7B%22mode%22%3A%22UPDATE%22%7D" \
+  --data-binary @services.csv
+```
+
+Answer: `200`
+
+```json
+{
+  "added": 1,
+  "changed": 1,
+  "same": 0,
+  "leftOut": 0,
+  "failed": []
+}
+```
+
+### GET /data/history
+
+The last 50 downloads and imports: who, what, how many rows. Right: `data.manage` (import and export files, within the other rights).
+
+```bash
+curl "$API/data/history" \
+  -H "Authorization: Bearer $ADMIN"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "6b30ca6ae09f6d516f51b36c",
+    "at": "2026-12-27T08:20:58.497Z",
+    "who": "Hospital owner",
+    "kind": "IMPORT",
+    "title": "Services and prices",
+    "rows": 2,
+    "format": null,
+    "added": 1,
+    "changed": 1,
+    "wrong": 0
+  }
+]
+```
+
+## Payroll
+
+Salaries of a month from the attendance, deductions, approval, payslips.
+
+### GET /pay-rules
+
+Parts of a salary and deductions. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl "$API/pay-rules" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "parts": [
+    {
+      "name": "Basic",
+      "percent": 50,
+      "wages": true
+    }
+  ],
+  "restName": "Allowances",
+  "payOpenDays": true,
+  "pf": {
+    "on": true,
+    "employee": 12,
+    "employer": 12,
+    "ceilingPaise": 2500000
+  },
+  "esi": {
+    "on": true,
+    "employee": 0.75,
+    "employer": 3.25,
+    "limitPaise": 2100000
+  },
+  "professionalTax": {
+    "on": true,
+    "steps": [
+      {
+        "fromPaise": 0,
+        "amountPaise": 0
+      }
+    ]
+  }
+}
+```
+
+### PUT /pay-rules
+
+Set the parts and deductions. Counts when a month is prepared; approved months stay as they are. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). Everything is off until somebody sets it. Let an accountant check the rates.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `parts` | list of objects | no | each with `name`, `percent`, `wages` |
+| `restName` | text | yes | Name of what is left of the salary after the parts |
+| `payOpenDays` | true or false | yes | Days without any attendance entry are paid |
+| `pf` | object | no | `on`, `employee`, `employer`, `ceilingPaise` |
+| `esi` | object | no | `on`, `employee`, `employer`, `limitPaise` |
+| `professionalTax` | object | no | `on`, `steps` |
+
+```bash
+curl -X PUT "$API/pay-rules" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"parts":[{"name":"Basic","percent":50,"wages":true},{"name":"House rent","percent":20,"wages":false}],"restName":"Allowances","payOpenDays":true,"pf":{"on":true,"employee":12,"employer":12,"ceilingPaise":2500000},"esi":{"on":true,"employee":0.75,"employer":3.25,"limitPaise":2100000},"professionalTax":{"on":true,"steps":[{"fromPaise":0,"amountPaise":0},{"fromPaise":2500000,"amountPaise":20000}]}}'
+```
+
+Answer: `204`, no content.
+
+### GET /pay-people
+
+What the payroll knows about each employee. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl "$API/pay-people" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, shortened
+
+```json
+[
+  {
+    "id": "6b30ca57ace94785cfe77f9a",
+    "name": "Dr Arjun Iyer",
+    "number": "EMP26-000001",
+    "designation": "Consultant",
+    "monthlySalaryPaise": 9000000,
+    "pf": true,
+    "esi": "AUTO",
+    "taxPaise": 450000,
+    "uan": "100200300400",
+    "esiNumber": null
+  }
+]
+```
+
+### PUT /pay-people/{id}
+
+Provident fund, ESI and income tax of one employee. Not for oneself. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `pf` | true or false | yes | Takes part in the provident fund, if it is switched on |
+| `esi` | text | yes | AUTO: by the wage limit. ALWAYS: also above it, for example until the end of the contribution period. one of `AUTO`, `ALWAYS`, `NEVER` |
+| `taxPaise` | number | no | Income tax (TDS) a month in paise, as the accountant has worked it out |
+| `uan` | text | no | UAN, 12 digits |
+| `esiNumber` | text | no |  |
+
+```bash
+curl -X PUT "$API/pay-people/$PAID" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"pf":true,"esi":"AUTO","taxPaise":450000,"uan":"100200300400"}'
+```
+
+Answer: `204`, no content.
+
+### GET /pay-runs
+
+Months that have been prepared, newest first. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl "$API/pay-runs" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca644411f3dbe8378b08",
+    "month": "2026-11",
+    "status": "DRAFT",
+    "paidOn": null,
+    "people": 1,
+    "netPaise": 8430000
+  }
+]
+```
+
+### POST /pay-runs
+
+Prepare a month, or work out a draft again after changes. Days by hand and extra amounts stay. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). Again for a draft: works it out anew. Days by hand and extra amounts stay.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `month` | text | yes |  |
+
+```bash
+curl -X POST "$API/pay-runs" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"month":"2026-11"}'
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "id": "6b30ca644411f3dbe8378b08",
+  "month": "2026-11",
+  "status": "DRAFT",
+  "workedOnBy": [
+    {
+      "id": "6b30ca57ace94785cfe77f5f",
+      "name": "Sanjay Gupta"
+    }
+  ],
+  "approvedBy": null,
+  "paidOn": null,
+  "method": null,
+  "totals": {
+    "people": 1,
+    "grossPaise": 9000000,
+    "netPaise": 8230000,
+    "deductions": [
+      {
+        "name": "Provident fund",
+        "paise": 300000
+      }
+    ],
+    "employer": [
+      {
+        "name": "Provident fund",
+        "paise": 300000
+      }
+    ]
+  },
+  "withoutSalary": [
+    "Dr Fatima Khan",
+    "Mary Thomas",
+    "Pooja Nair",
+    "Rahul Shetty"
+  ],
+  "items": [
+    {
+      "id": "6b30ca64e09f6d516f51b2fa",
+      "month": "2026-11",
+      "employeeId": "6b30ca57ace94785cfe77f9a",
+      "number": "EMP26-000001-2026-11",
+      "name": "Dr Arjun Iyer",
+      "designation": "Consultant",
+      "employeeNumber": "EMP26-000001",
+      "monthDays": 30,
+      "employedDays": 30,
+      "openDays": 25,
+      "attendanceDays": 30,
+      "payDays": 30,
+      "monthlyPaise": 9000000,
+      "extras": [],
+      "earnings": [
+        {
+          "name": "Basic",
+          "paise": 4500000
+        }
+      ],
+      "deductions": [
+        {
+          "name": "Provident fund",
+          "paise": 300000
+        }
+      ],
+      "employer": [
+        {
+          "name": "Provident fund",
+          "paise": 300000
+        }
+      ],
+      "wagesPaise": 4500000,
+      "grossPaise": 9000000,
+      "netPaise": 8230000,
+      "createdAt": "2026-12-27T08:20:52.684Z",
+      "updatedAt": "2026-12-27T08:20:52.684Z"
+    }
+  ]
+}
+```
+
+### GET /pay-runs/{id}
+
+One month: payslips, sums, and who has no salary entered. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl "$API/pay-runs/$RUN" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "id": "6b30ca644411f3dbe8378b08",
+  "month": "2026-11",
+  "status": "DRAFT",
+  "workedOnBy": [
+    {
+      "id": "6b30ca57ace94785cfe77f5f",
+      "name": "Sanjay Gupta"
+    }
+  ],
+  "approvedBy": null,
+  "paidOn": null,
+  "method": null,
+  "totals": {
+    "people": 1,
+    "grossPaise": 9200000,
+    "netPaise": 8430000,
+    "deductions": [
+      {
+        "name": "Provident fund",
+        "paise": 300000
+      }
+    ],
+    "employer": [
+      {
+        "name": "Provident fund",
+        "paise": 300000
+      }
+    ]
+  },
+  "withoutSalary": [
+    "Dr Fatima Khan",
+    "Mary Thomas",
+    "Pooja Nair",
+    "Rahul Shetty"
+  ],
+  "items": [
+    {
+      "id": "6b30ca64e09f6d516f51b2fa",
+      "month": "2026-11",
+      "employeeId": "6b30ca57ace94785cfe77f9a",
+      "number": "EMP26-000001-2026-11",
+      "name": "Dr Arjun Iyer",
+      "designation": "Consultant",
+      "employeeNumber": "EMP26-000001",
+      "monthDays": 30,
+      "employedDays": 30,
+      "openDays": 25,
+      "attendanceDays": 30,
+      "payDays": 30,
+      "monthlyPaise": 9000000,
+      "extras": [
+        {
+          "kind": "EARNING",
+          "name": "Night duty",
+          "paise": 200000
+        }
+      ],
+      "earnings": [
+        {
+          "name": "Basic",
+          "paise": 4500000
+        }
+      ],
+      "deductions": [
+        {
+          "name": "Provident fund",
+          "paise": 300000
+        }
+      ],
+      "employer": [
+        {
+          "name": "Provident fund",
+          "paise": 300000
+        }
+      ],
+      "wagesPaise": 4600000,
+      "grossPaise": 9200000,
+      "netPaise": 8430000,
+      "createdAt": "2026-12-27T08:20:52.684Z",
+      "updatedAt": "2026-12-27T08:20:52.768Z",
+      "note": "Two nights"
+    }
+  ]
+}
+```
+
+### PATCH /pay-slips/{id}
+
+Change days to pay, or add overtime, a bonus, an advance to take back. Only in a draft, not for oneself. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `payDays` | number | no | Days to pay by hand. Empty: from the attendance. 0 to 31 |
+| `extras` | list of objects | no | each with `kind`, `name`, `paise` |
+| `note` | text | no | Needed for days by hand |
+
+```bash
+curl -X PATCH "$API/pay-slips/$SLIP" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"extras":[{"kind":"EARNING","name":"Night duty","paise":200000}],"note":"Two nights"}'
+```
+
+Answer: `204`, no content.
+
+### POST /pay-runs/{id}/step
+
+Approve a month that others have prepared, or open it again before it is paid. Staff then see their payslips. Right: `expenses.approve` (approve expenses). By somebody who has not worked on it. `REOPEN` makes it a draft again, until it is paid.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `step` | text | yes | one of `APPROVE`, `REOPEN` |
+
+```bash
+curl -X POST "$API/pay-runs/$RUN/step" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"step":"APPROVE"}'
+```
+
+Answer: `204`, no content.
+
+### POST /pay-runs/{id}/pay
+
+Note that the salaries were paid. Enters them as an expense; no money is moved. Right: `expenses.approve` (approve expenses). Moves no money: pay at your bank first.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `paidOn` | text | yes |  |
+| `method` | text | yes | one of `BANK`, `CASH`, `CHEQUE`, `UPI` |
+
+```bash
+curl -X POST "$API/pay-runs/$RUN/pay" \
+  -H "Authorization: Bearer $ADMIN" \
+  -H "Content-Type: application/json" \
+  -d '{"paidOn":"2026-12-27","method":"BANK"}'
+```
+
+Answer: `204`, no content.
+
+### GET /pay-runs/{id}/csv
+
+The month for a spreadsheet, for the bank and the accountant. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl -o salaries.csv "$API/pay-runs/$RUN/csv" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, the file.
+
+### GET /pay-slips/{id}/pdf
+
+Payslip as PDF. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl -o payslip.pdf "$API/pay-slips/$SLIP/pdf" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, the file.
+
+### GET /me/payslips
+
+My payslips, once the month is approved. For every login.
+
+```bash
+curl "$API/me/payslips" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca64e09f6d516f51b2fa",
+    "month": "2026-11",
+    "payDays": 30,
+    "grossPaise": 9200000,
+    "netPaise": 8430000,
+    "paidOn": null
+  }
+]
+```
+
+### GET /me/payslips/{id}/pdf
+
+My payslip as PDF. For every login.
+
+```bash
+curl -o payslip.pdf "$API/me/payslips/$MY_SLIP/pdf" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`, the file.
+
 ## Staff matters
 
-Employees, attendance, leave.
+Employees, leave with its balance, papers of employees and what each may do.
 
 ### GET /employees
 
-Employees. Right: `hr.manage` (attendance, leave and salaries).
+Employees. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 ```bash
 curl "$API/employees" \
@@ -7040,23 +9609,23 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7ed",
-    "userId": "6b2ff86c0dbdebe5e4d9a7aa",
+    "id": "6b30ca57ace94785cfe77f9a",
+    "userId": "6b30ca56ace94785cfe77f57",
     "employeeNumber": "EMP26-000001",
     "name": "Dr Arjun Iyer",
     "designation": "Consultant",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a780",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
     "joinedOn": "2024-03-31T18:30:00.000Z",
     "kind": "PERMANENT",
-    "createdAt": "2026-12-26T17:25:00.774Z",
-    "updatedAt": "2026-12-26T17:25:00.774Z"
+    "createdAt": "2026-12-27T08:20:39.580Z",
+    "updatedAt": "2026-12-27T08:20:39.580Z"
   }
 ]
 ```
 
 ### POST /employees
 
-Add an employee. Right: `hr.manage` (attendance, leave and salaries).
+Add an employee. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Body:
 
@@ -7088,15 +9657,15 @@ Answer: `201`
   "designation": "Electrician",
   "joinedOn": "2026-03-31T18:30:00.000Z",
   "kind": "CONTRACT",
-  "id": "6b2ff8737ed49a9fe373f60c",
-  "createdAt": "2026-12-26T17:25:07.177Z",
-  "updatedAt": "2026-12-26T17:25:07.177Z"
+  "id": "6b30ca64e09f6d516f51b2f1",
+  "createdAt": "2026-12-27T08:20:52.034Z",
+  "updatedAt": "2026-12-27T08:20:52.034Z"
 }
 ```
 
 ### PATCH /employees/{id}
 
-Change an employee, or enter the last day. Right: `hr.manage` (attendance, leave and salaries). `leftOn` enters the last day.
+Change an employee, or enter the last day. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). `leftOn` enters the last day.
 
 Body:
 
@@ -7123,7 +9692,7 @@ Answer: `204`, no content.
 
 ### GET /attendance
 
-Attendance of one month, with totals. Right: `hr.manage` (attendance, leave and salaries).
+Attendance of one month, with totals. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Query:
 
@@ -7141,9 +9710,9 @@ Answer: `200`
 ```json
 [
   {
-    "employeeId": "6b2ff8737ed49a9fe373f60c",
+    "employeeId": "6b30ca64e09f6d516f51b2f1",
     "days": {
-      "2026-12-26": "PRESENT"
+      "2026-12-27": "PRESENT"
     },
     "totals": {
       "PRESENT": 1
@@ -7154,7 +9723,7 @@ Answer: `200`
 
 ### PUT /attendance
 
-Mark attendance of a day. Marking again corrects it. Right: `hr.manage` (attendance, leave and salaries).
+Mark attendance of a day. Marking again corrects it. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Body:
 
@@ -7169,7 +9738,7 @@ curl -X PUT "$API/attendance" \
   -H "Content-Type: application/json" \
   -d @- <<EOF
 {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "marks": [
     {
       "employeeId": "$EMPLOYEE",
@@ -7185,7 +9754,7 @@ Answer: `204`, no content.
 
 ### GET /leaves
 
-Leave requests, open ones first. Right: `hr.manage` (attendance, leave and salaries).
+Leave requests, open ones first. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Query:
 
@@ -7206,17 +9775,17 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8737ed49a9fe373f610",
-      "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
+      "id": "6b30ca64e09f6d516f51b2f5",
+      "employeeId": "6b30ca57ace94785cfe77f9a",
       "kind": "CASUAL",
-      "from": "2027-01-14T18:30:00.000Z",
-      "to": "2027-01-15T18:30:00.000Z",
+      "from": "2027-01-15T18:30:00.000Z",
+      "to": "2027-01-16T18:30:00.000Z",
       "reason": "Family",
       "status": "REQUESTED",
-      "createdAt": "2026-12-26T17:25:07.268Z",
-      "updatedAt": "2026-12-26T17:25:07.268Z",
+      "createdAt": "2026-12-27T08:20:52.219Z",
+      "updatedAt": "2026-12-27T08:20:52.219Z",
       "employee": {
-        "id": "6b2ff86c0dbdebe5e4d9a7ed",
+        "id": "6b30ca57ace94785cfe77f9a",
         "employeeNumber": "EMP26-000001",
         "name": "Dr Arjun Iyer",
         "designation": "Consultant"
@@ -7229,7 +9798,7 @@ Answer: `200`
 
 ### POST /leaves/{id}/decide
 
-Approve or reject leave of somebody else. Right: `hr.manage` (attendance, leave and salaries). For a doctor, also enter the days in the doctor profile: this closes the appointment times.
+Approve or reject leave of somebody else. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). For a doctor, also enter the days in the doctor profile: this closes the appointment times.
 
 Body:
 
@@ -7248,7 +9817,7 @@ Answer: `204`, no content.
 
 ### GET /duties
 
-Duty plan of one week. Right: `hr.manage` (attendance, leave and salaries).
+Duty plan of one week. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Query:
 
@@ -7257,7 +9826,7 @@ Query:
 | `from` | text | yes |  |
 
 ```bash
-curl "$API/duties?from=2026-12-26" \
+curl "$API/duties?from=2026-12-27" \
   -H "Authorization: Bearer $HR"
 ```
 
@@ -7266,9 +9835,9 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff873d6ba98bb5dbc75e5",
-    "employeeId": "6b2ff8737ed49a9fe373f60c",
-    "day": "2026-12-27",
+    "id": "6b30ca664411f3dbe8378b09",
+    "day": "2026-12-28",
+    "employeeId": "6b30ca64e09f6d516f51b2f1",
     "shift": "NIGHT"
   }
 ]
@@ -7276,7 +9845,7 @@ Answer: `200`
 
 ### PUT /duties
 
-Plan duties. Planning a day again replaces it. Right: `hr.manage` (attendance, leave and salaries).
+Plan duties. Planning a day again replaces it. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
 
 Body:
 
@@ -7293,7 +9862,7 @@ curl -X PUT "$API/duties" \
   "duties": [
     {
       "employeeId": "$EMPLOYEE",
-      "day": "2026-12-27",
+      "day": "2026-12-28",
       "shift": "NIGHT"
     }
   ]
@@ -7317,7 +9886,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "day": "2026-12-26",
+    "day": "2026-12-27",
     "shift": null,
     "leave": false,
     "holiday": null,
@@ -7346,15 +9915,15 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8737ed49a9fe373f610",
-    "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
+    "id": "6b30ca64e09f6d516f51b2f5",
+    "employeeId": "6b30ca57ace94785cfe77f9a",
     "kind": "CASUAL",
-    "from": "2027-01-14T18:30:00.000Z",
-    "to": "2027-01-15T18:30:00.000Z",
+    "from": "2027-01-15T18:30:00.000Z",
+    "to": "2027-01-16T18:30:00.000Z",
     "reason": "Family",
     "status": "REQUESTED",
-    "createdAt": "2026-12-26T17:25:07.268Z",
-    "updatedAt": "2026-12-26T17:25:07.268Z"
+    "createdAt": "2026-12-27T08:20:52.219Z",
+    "updatedAt": "2026-12-27T08:20:52.219Z"
   }
 ]
 ```
@@ -7376,23 +9945,456 @@ Body:
 curl -X POST "$API/me/leaves" \
   -H "Authorization: Bearer $DOCTOR" \
   -H "Content-Type: application/json" \
-  -d '{"kind":"CASUAL","from":"2027-01-15","to":"2027-01-16","reason":"Family"}'
+  -d '{"kind":"CASUAL","from":"2027-01-16","to":"2027-01-17","reason":"Family"}'
 ```
 
 Answer: `201`
 
 ```json
 {
-  "employeeId": "6b2ff86c0dbdebe5e4d9a7ed",
+  "employeeId": "6b30ca57ace94785cfe77f9a",
   "kind": "CASUAL",
-  "from": "2027-01-14T18:30:00.000Z",
-  "to": "2027-01-15T18:30:00.000Z",
+  "from": "2027-01-15T18:30:00.000Z",
+  "to": "2027-01-16T18:30:00.000Z",
   "reason": "Family",
   "status": "REQUESTED",
-  "id": "6b2ff8737ed49a9fe373f610",
-  "createdAt": "2026-12-26T17:25:07.268Z",
-  "updatedAt": "2026-12-26T17:25:07.268Z"
+  "id": "6b30ca64e09f6d516f51b2f5",
+  "createdAt": "2026-12-27T08:20:52.219Z",
+  "updatedAt": "2026-12-27T08:20:52.219Z"
 }
+```
+
+### GET /leave-rules
+
+Days of leave in a year. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl "$API/leave-rules" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`
+
+```json
+{
+  "CASUAL": {
+    "days": 12,
+    "carry": 0
+  },
+  "EARNED": {
+    "days": 15,
+    "carry": 30
+  },
+  "MATERNITY": {
+    "days": null,
+    "carry": 0
+  },
+  "SICK": {
+    "days": 12,
+    "carry": 6
+  },
+  "countFreeDays": false,
+  "employment": [
+    "PERMANENT",
+    "CONTRACT",
+    "VISITING",
+    "TRAINEE"
+  ],
+  "since": 2026,
+  "startsIn": 1,
+  "year": 2026
+}
+```
+
+### PUT /leave-rules
+
+Set the days of leave in a year. They count for the present leave year at once. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). A kind without `days` has no limit. From then on, `POST /me/leaves` answers `409` when somebody asks for more than is left.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `parts` | list of objects | no | each with `name`, `percent`, `wages` |
+| `restName` | text | yes | Name of what is left of the salary after the parts |
+| `payOpenDays` | true or false | yes | Days without any attendance entry are paid |
+| `pf` | object | no | `on`, `employee`, `employer`, `ceilingPaise` |
+| `esi` | object | no | `on`, `employee`, `employer`, `limitPaise` |
+| `professionalTax` | object | no | `on`, `steps` |
+
+```bash
+curl -X PUT "$API/leave-rules" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"startsIn":1,"countFreeDays":false,"employment":["PERMANENT","CONTRACT","VISITING","TRAINEE"],"CASUAL":{"days":12},"SICK":{"days":12,"carry":6},"EARNED":{"days":15,"carry":30}}'
+```
+
+Answer: `204`, no content.
+
+### GET /leave-balances
+
+Days of leave left, for every employee. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). `left` = `entitled` + `carried` + `corrected` - `taken` - `waiting`.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `year` | number | no | The calendar year in which the leave year begins. Empty: the present one. 2000 to 2100 |
+
+```bash
+curl "$API/leave-balances" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "year": 2026,
+  "startsIn": 1,
+  "since": 2026,
+  "kinds": [
+    "CASUAL",
+    "SICK",
+    "EARNED"
+  ],
+  "items": [
+    {
+      "id": "6b30ca57ace94785cfe77f9a",
+      "name": "Dr Arjun Iyer",
+      "designation": "Consultant",
+      "number": "EMP26-000001",
+      "balance": {
+        "CASUAL": {
+          "entitled": 12,
+          "carried": 0,
+          "corrected": 0,
+          "taken": 0,
+          "waiting": 0,
+          "left": 12
+        },
+        "SICK": {
+          "entitled": 12,
+          "carried": 0,
+          "corrected": 0,
+          "taken": 0,
+          "waiting": 0,
+          "left": 12
+        },
+        "EARNED": {
+          "entitled": 15,
+          "carried": 0,
+          "corrected": 7.5,
+          "taken": 0,
+          "waiting": 0,
+          "left": 22.5
+        }
+      }
+    }
+  ]
+}
+```
+
+### POST /leave-corrections
+
+Add or take away days, for example what was left before this system. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `employeeId` | text | yes |  |
+| `kind` | text | yes | one of `CASUAL`, `SICK`, `EARNED`, `MATERNITY` |
+| `year` | number | yes | 2000 to 2100 |
+| `days` | number | yes | Days to add; less than zero takes days away. Steps of half a day. -366 to 366 |
+| `reason` | text | yes | at least 3 characters |
+
+```bash
+curl -X POST "$API/leave-corrections" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "employeeId": "$PERSON",
+  "kind": "EARNED",
+  "year": 2026,
+  "days": 7.5,
+  "reason": "Left from the old list"
+}
+EOF
+```
+
+Answer: `204`, no content.
+
+### GET /me/leave-balance
+
+My days of leave. Kinds without a limit are left out. For every login.
+
+```bash
+curl "$API/me/leave-balance" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`, shortened
+
+```json
+{
+  "year": 2026,
+  "startsIn": 1,
+  "items": [
+    {
+      "kind": "CASUAL",
+      "entitled": 12,
+      "carried": 0,
+      "corrected": 0,
+      "taken": 0,
+      "waiting": 0,
+      "left": 12
+    }
+  ]
+}
+```
+
+### POST /me/leaves/{id}/cancel
+
+Take back my request, or approved leave that has not begun. For every login.
+
+```bash
+curl -X POST "$API/me/leaves/$LEAVE_2/cancel" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `204`, no content.
+
+### GET /staff-documents
+
+Papers of one employee, or everything that runs out soon. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). Or `?employeeId=...` for everything of one person.
+
+Query:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `employeeId` | text | no |  |
+| `due` | text | no | Only what has run out or does so within 60 days, of people who still work here. one of `true` |
+
+```bash
+curl "$API/staff-documents?due=true" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca65e09f6d516f51b308",
+    "employeeId": "6b30ca57ace94785cfe77f9a",
+    "kind": "REGISTRATION",
+    "title": "State medical council",
+    "expiresOn": "2027-01-26",
+    "createdAt": "2026-12-27T08:20:53.587Z",
+    "updatedAt": "2026-12-27T08:20:53.761Z",
+    "file": {
+      "name": "registration.pdf",
+      "bytes": 16
+    },
+    "checkedAt": "2026-12-27T08:20:53.761Z",
+    "number": "MC-20431",
+    "state": "SOON",
+    "checkedBy": "Sanjay Gupta",
+    "employee": {
+      "id": "6b30ca57ace94785cfe77f9a",
+      "name": "Dr Arjun Iyer",
+      "designation": "Consultant"
+    }
+  }
+]
+```
+
+### POST /staff-documents
+
+Add a paper, or a privilege: what somebody may do alone or supervised. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). For what a surgeon may do: `kind` is `PRIVILEGE`, `title` the procedure, `level` `INDEPENDENT` or `SUPERVISED`.
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `REGISTRATION`, `QUALIFICATION`, `IDENTITY`, `CONTRACT`, `POLICE_CHECK`, `VACCINATION`, `TRAINING`, `PRIVILEGE`, `OTHER` |
+| `title` | text | yes | For PRIVILEGE: what this person may do |
+| `number` | text | no |  |
+| `issuedBy` | text | no |  |
+| `issuedOn` | text | no |  |
+| `expiresOn` | text | no |  |
+| `level` | text | no | For PRIVILEGE. one of `INDEPENDENT`, `SUPERVISED` |
+| `note` | text | no |  |
+| `employeeId` | text | yes |  |
+
+```bash
+curl -X POST "$API/staff-documents" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d @- <<EOF
+{
+  "employeeId": "$PERSON",
+  "kind": "REGISTRATION",
+  "title": "State medical council",
+  "number": "MC-20431",
+  "issuedBy": "State medical council",
+  "issuedOn": "2024-02-01",
+  "expiresOn": "2027-01-26"
+}
+EOF
+```
+
+Answer: `201`
+
+```json
+{
+  "employeeId": "6b30ca57ace94785cfe77f9a",
+  "kind": "REGISTRATION",
+  "title": "State medical council",
+  "issuedBy": "State medical council",
+  "issuedOn": "2024-02-01",
+  "expiresOn": "2027-01-26",
+  "id": "6b30ca65e09f6d516f51b308",
+  "createdAt": "2026-12-27T08:20:53.587Z",
+  "updatedAt": "2026-12-27T08:20:53.587Z",
+  "number": "MC-20431",
+  "state": "SOON",
+  "file": null,
+  "checkedBy": null
+}
+```
+
+### PATCH /staff-documents/{id}
+
+Change a paper. The check has to be done again. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+Body:
+
+| Name | Type | Needed | Notes |
+|---|---|---|---|
+| `kind` | text | yes | one of `REGISTRATION`, `QUALIFICATION`, `IDENTITY`, `CONTRACT`, `POLICE_CHECK`, `VACCINATION`, `TRAINING`, `PRIVILEGE`, `OTHER` |
+| `title` | text | yes | For PRIVILEGE: what this person may do |
+| `number` | text | no |  |
+| `issuedBy` | text | no |  |
+| `issuedOn` | text | no |  |
+| `expiresOn` | text | no |  |
+| `level` | text | no | For PRIVILEGE. one of `INDEPENDENT`, `SUPERVISED` |
+| `note` | text | no |  |
+
+```bash
+curl -X PATCH "$API/staff-documents/$PAPER" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/json" \
+  -d '{"kind":"REGISTRATION","title":"State medical council","number":"MC-20431","expiresOn":"2027-01-26"}'
+```
+
+Answer: `204`, no content.
+
+### DELETE /staff-documents/{id}
+
+Delete a paper with its file, for good. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl -X DELETE "$API/staff-documents/$PAPER_2" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `204`, no content.
+
+### POST /staff-documents/{id}/check
+
+I have seen the original. Not for the own papers. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl -X POST "$API/staff-documents/$PAPER/check" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `204`, no content.
+
+### PUT /staff-documents/{id}/file
+
+The scan: PDF, PNG or JPEG of at most 3 MB, sent as it is. It is kept encrypted. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees). The file is the body itself: PDF, PNG or JPEG, at most 3 MB.
+
+```bash
+curl -X PUT "$API/staff-documents/$PAPER/file" \
+  -H "Authorization: Bearer $HR" \
+  -H "Content-Type: application/pdf" \
+  -H "X-File-Name: registration.pdf" \
+  --data-binary @registration.pdf
+```
+
+Answer: `204`, no content.
+
+### GET /staff-documents/{id}/file
+
+Download the scan. This is recorded. Right: `hr.manage` (attendance, leave, salaries, payroll and papers of employees).
+
+```bash
+curl -o registration.pdf "$API/staff-documents/$PAPER/file" \
+  -H "Authorization: Bearer $HR"
+```
+
+Answer: `200`, the file.
+
+### GET /me/documents
+
+My papers, as HR has them. For every login.
+
+```bash
+curl "$API/me/documents" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`
+
+```json
+[
+  {
+    "id": "6b30ca65e09f6d516f51b308",
+    "employeeId": "6b30ca57ace94785cfe77f9a",
+    "kind": "REGISTRATION",
+    "title": "State medical council",
+    "expiresOn": "2027-01-26",
+    "createdAt": "2026-12-27T08:20:53.587Z",
+    "updatedAt": "2026-12-27T08:20:53.761Z",
+    "file": {
+      "name": "registration.pdf",
+      "bytes": 16
+    },
+    "checkedAt": "2026-12-27T08:20:53.761Z",
+    "number": "MC-20431",
+    "state": "SOON",
+    "checkedBy": "HR"
+  }
+]
+```
+
+### GET /me/documents/{id}/file
+
+Download my own scan. For every login.
+
+```bash
+curl -o registration.pdf "$API/me/documents/$PAPER/file" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`, the file.
+
+### GET /doctors/{id}/privileges
+
+What a doctor may do, for the plan of the operations. Right: `ot.manage` (plan operations).
+
+```bash
+curl "$API/doctors/$PROFILE/privileges" \
+  -H "Authorization: Bearer $DOCTOR"
+```
+
+Answer: `200`
+
+```json
+[]
 ```
 
 ## Website
@@ -7412,14 +10414,14 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a802",
+    "id": "6b30ca57ace94785cfe77faf",
     "kind": "CAREER",
     "slug": "staff-nurse-intensive-care",
     "title": "Staff nurse, intensive care",
     "summary": "Full time, in shifts.",
     "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
-    "publishedAt": "2026-12-26T17:25:00.793Z",
-    "updatedAt": "2026-12-26T17:25:00.795Z"
+    "publishedAt": "2026-12-27T08:20:39.625Z",
+    "updatedAt": "2026-12-27T08:20:39.627Z"
   }
 ]
 ```
@@ -7438,16 +10440,16 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a802",
+    "id": "6b30ca57ace94785cfe77faf",
     "kind": "CAREER",
     "slug": "staff-nurse-intensive-care",
     "title": "Staff nurse, intensive care",
     "summary": "Full time, in shifts.",
     "body": "You have a degree in nursing and two years of experience.\n\nWrite to us with your CV. This is an example.",
     "order": 15,
-    "publishedAt": "2026-12-26T17:25:00.793Z",
-    "createdAt": "2026-12-26T17:25:00.795Z",
-    "updatedAt": "2026-12-26T17:25:00.795Z"
+    "publishedAt": "2026-12-27T08:20:39.625Z",
+    "createdAt": "2026-12-27T08:20:39.627Z",
+    "updatedAt": "2026-12-27T08:20:39.627Z"
   }
 ]
 ```
@@ -7488,10 +10490,10 @@ Answer: `201`
   "body": "Please come without breakfast.\n\n- Blood sugar\n- Kidney function",
   "pricePaise": 120000,
   "order": 0,
-  "publishedAt": "2026-12-26T17:25:07.661Z",
-  "id": "6b2ff8737ed49a9fe373f618",
-  "createdAt": "2026-12-26T17:25:07.661Z",
-  "updatedAt": "2026-12-26T17:25:07.661Z"
+  "publishedAt": "2026-12-27T08:20:54.540Z",
+  "id": "6b30ca66e09f6d516f51b318",
+  "createdAt": "2026-12-27T08:20:54.541Z",
+  "updatedAt": "2026-12-27T08:20:54.541Z"
 }
 ```
 
@@ -7559,16 +10561,16 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8737ed49a9fe373f612",
+      "id": "6b30ca66e09f6d516f51b312",
       "category": "Electricity",
       "description": "Bill of the last month",
       "amountPaise": 8450000,
-      "paidOn": "2026-12-25T18:30:00.000Z",
+      "paidOn": "2026-12-26T18:30:00.000Z",
       "method": "BANK",
       "status": "PENDING",
-      "enteredBy": "6b2ff86c0dbdebe5e4d9a7b1",
-      "createdAt": "2026-12-26T17:25:07.347Z",
-      "updatedAt": "2026-12-26T17:25:07.347Z"
+      "enteredBy": "6b30ca57ace94785cfe77f5e",
+      "createdAt": "2026-12-27T08:20:54.019Z",
+      "updatedAt": "2026-12-27T08:20:54.019Z"
     }
   ],
   "total": 1
@@ -7594,7 +10596,7 @@ Body:
 curl -X POST "$API/expenses" \
   -H "Authorization: Bearer $ACCOUNTS" \
   -H "Content-Type: application/json" \
-  -d '{"category":"Electricity","description":"Bill of the last month","amountPaise":8450000,"paidOn":"2026-12-26","method":"BANK"}'
+  -d '{"category":"Electricity","description":"Bill of the last month","amountPaise":8450000,"paidOn":"2026-12-27","method":"BANK"}'
 ```
 
 Answer: `201`
@@ -7604,13 +10606,13 @@ Answer: `201`
   "category": "Electricity",
   "description": "Bill of the last month",
   "amountPaise": 8450000,
-  "paidOn": "2026-12-25T18:30:00.000Z",
+  "paidOn": "2026-12-26T18:30:00.000Z",
   "method": "BANK",
   "status": "PENDING",
-  "enteredBy": "6b2ff86c0dbdebe5e4d9a7b1",
-  "id": "6b2ff8737ed49a9fe373f612",
-  "createdAt": "2026-12-26T17:25:07.347Z",
-  "updatedAt": "2026-12-26T17:25:07.347Z"
+  "enteredBy": "6b30ca57ace94785cfe77f5e",
+  "id": "6b30ca66e09f6d516f51b312",
+  "createdAt": "2026-12-27T08:20:54.019Z",
+  "updatedAt": "2026-12-27T08:20:54.019Z"
 }
 ```
 
@@ -7645,7 +10647,7 @@ Query:
 | `to` | text | no |  |
 
 ```bash
-curl "$API/finance?from=2026-11-27&to=2026-12-26" \
+curl "$API/finance?from=2026-11-28&to=2026-12-27" \
   -H "Authorization: Bearer $ACCOUNTS"
 ```
 
@@ -7653,27 +10655,27 @@ Answer: `200`, shortened
 
 ```json
 {
-  "from": "2026-11-27",
-  "to": "2026-12-26",
+  "from": "2026-11-28",
+  "to": "2026-12-27",
   "beforePaise": 0,
-  "incomePaise": 1231300,
+  "incomePaise": 611300,
   "refundPaise": 1000,
-  "expensePaise": 8450000,
-  "resultPaise": -7219700,
+  "expensePaise": 16880000,
+  "resultPaise": -16269700,
   "duePaise": 0,
   "dueInvoices": 0,
   "refundsToDecide": 0,
   "days": [
     {
-      "name": "2026-12-26",
-      "paise": 1231300,
+      "name": "2026-12-27",
+      "paise": 611300,
       "count": 3
     }
   ],
   "methods": [
     {
       "name": "CASH",
-      "paise": 1021300,
+      "paise": 401300,
       "count": 1
     }
   ],
@@ -7686,15 +10688,15 @@ Answer: `200`, shortened
   ],
   "charges": [
     {
-      "name": "BED",
-      "paise": 895000,
-      "count": 1
+      "name": "CONSULTATION",
+      "paise": 400000,
+      "count": 5
     }
   ],
   "months": [
     {
       "name": "2026-12",
-      "paise": 1231300,
+      "paise": 611300,
       "count": 3
     }
   ]
@@ -7714,7 +10716,7 @@ Query:
 | `kind` | text | yes | one of `REVENUE`, `PAYMENTS`, `DUES`, `DEPARTMENTS`, `DOCTORS`, `EXPENSES`, `STOCK` |
 
 ```bash
-curl -o payments.csv "$API/reports/csv?kind=PAYMENTS&from=2026-11-27&to=2026-12-26" \
+curl -o payments.csv "$API/reports/csv?kind=PAYMENTS&from=2026-11-28&to=2026-12-27" \
   -H "Authorization: Bearer $ACCOUNTS"
 ```
 
@@ -7745,7 +10747,7 @@ Answer: `200`, shortened
       "name": "Cardiology",
       "opd": 3,
       "ipd": 1,
-      "paise": 1211260
+      "paise": 591260
     }
   ],
   "doctors": [
@@ -7753,7 +10755,7 @@ Answer: `200`, shortened
       "name": "Dr Arjun Iyer",
       "opd": 4,
       "ipd": 1,
-      "paise": 1211260
+      "paise": 591260
     }
   ]
 }
@@ -7779,6 +10781,15 @@ Answer: `200`
   "newFeedback": 0,
   "ambulancePapers": 1,
   "ambulanceWaiting": 0,
+  "equipmentDue": 0,
+  "equipmentFaults": 0,
+  "storeLow": 0,
+  "storeRequests": 0,
+  "wasteLate": 0,
+  "breaches": 0,
+  "privacyDue": 0,
+  "incidents": 0,
+  "staffPapers": 0,
   "backupLate": 0,
   "appointmentsToday": 3
 }
@@ -7807,15 +10818,15 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff8737ed49a9fe373f616",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "id": "6b30ca66e09f6d516f51b316",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "rating": 5,
       "comment": "Very kind staff",
       "status": "NEW",
-      "createdAt": "2026-12-26T17:25:07.581Z",
-      "updatedAt": "2026-12-26T17:25:07.581Z",
+      "createdAt": "2026-12-27T08:20:54.408Z",
+      "updatedAt": "2026-12-27T08:20:54.408Z",
       "patient": {
-        "id": "6b2ff86e7ed49a9fe373f523",
+        "id": "6b30ca5be09f6d516f51b1f0",
         "uhid": "SDH26-000013",
         "name": "Sunita Bose",
         "mobile": "+919812345678"
@@ -7879,7 +10890,7 @@ Answer: `200`
 {
   "items": [
     {
-      "id": "6b2ff86e7ed49a9fe373f523",
+      "id": "6b30ca5be09f6d516f51b1f0",
       "uhid": "SDH26-000013",
       "name": "Sunita Bose",
       "gender": "FEMALE",
@@ -7890,7 +10901,7 @@ Answer: `200`
         "city": "Bengaluru"
       },
       "status": "ACTIVE",
-      "createdAt": "2026-12-26T17:25:02.643Z"
+      "createdAt": "2026-12-27T08:20:43.235Z"
     }
   ],
   "total": 1
@@ -7950,11 +10961,11 @@ Answer: `201`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ff86c0dbdebe5e4d9a7ac",
+  "registeredBy": "6b30ca56ace94785cfe77f59",
   "source": "FRONT_DESK",
-  "id": "6b2ff86e7ed49a9fe373f523",
-  "createdAt": "2026-12-26T17:25:02.643Z",
-  "updatedAt": "2026-12-26T17:25:02.643Z",
+  "id": "6b30ca5be09f6d516f51b1f0",
+  "createdAt": "2026-12-27T08:20:43.235Z",
+  "updatedAt": "2026-12-27T08:20:43.235Z",
   "version": 0,
   "abhaLast4": null
 }
@@ -7973,7 +10984,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86e7ed49a9fe373f523",
+  "id": "6b30ca5be09f6d516f51b1f0",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -7994,23 +11005,23 @@ Answer: `200`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ff86c0dbdebe5e4d9a7ac",
+  "registeredBy": "6b30ca56ace94785cfe77f59",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-26T17:25:02.643Z",
-  "updatedAt": "2026-12-26T17:25:02.643Z",
+  "createdAt": "2026-12-27T08:20:43.235Z",
+  "updatedAt": "2026-12-27T08:20:43.235Z",
   "version": 0,
   "abhaLast4": null,
   "consents": [
     {
-      "id": "6b2ff86e7ed49a9fe373f524",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "id": "6b30ca5be09f6d516f51b1f1",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "purpose": "TREATMENT",
       "given": true,
       "noticeVersion": "1",
       "method": "SIGNED_FORM",
       "givenBy": "Sunita Bose",
-      "recordedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-      "createdAt": "2026-12-26T17:25:02.645Z"
+      "recordedBy": "6b30ca56ace94785cfe77f59",
+      "createdAt": "2026-12-27T08:20:43.239Z"
     }
   ],
   "mayOpenMedical": false
@@ -8045,7 +11056,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86e7ed49a9fe373f523",
+  "id": "6b30ca5be09f6d516f51b1f0",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -8066,10 +11077,10 @@ Answer: `200`
   },
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ff86c0dbdebe5e4d9a7ac",
+  "registeredBy": "6b30ca56ace94785cfe77f59",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-26T17:25:02.643Z",
-  "updatedAt": "2026-12-26T17:25:02.723Z",
+  "createdAt": "2026-12-27T08:20:43.235Z",
+  "updatedAt": "2026-12-27T08:20:43.389Z",
   "version": 1,
   "abhaLast4": null
 }
@@ -8144,15 +11155,15 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ff86e7ed49a9fe373f523",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
   "purpose": "HEALTH_MESSAGES",
   "given": true,
   "noticeVersion": "1",
   "method": "SIGNED_FORM",
   "givenBy": "Sunita Bose",
-  "recordedBy": "6b2ff86c0dbdebe5e4d9a7ac",
-  "id": "6b2ff86e7ed49a9fe373f52d",
-  "createdAt": "2026-12-26T17:25:02.826Z"
+  "recordedBy": "6b30ca56ace94785cfe77f59",
+  "id": "6b30ca5be09f6d516f51b1fa",
+  "createdAt": "2026-12-27T08:20:43.620Z"
 }
 ```
 
@@ -8176,8 +11187,8 @@ Answer: `200`
 ```json
 {
   "current": {
-    "id": "6b2ff86e7ed49a9fe373f52f",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1fc",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
     "version": 1,
     "bloodGroup": "O+",
     "allergies": [
@@ -8197,8 +11208,8 @@ Answer: `200`
       "Example inhaler, when needed"
     ],
     "notes": "",
-    "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-    "createdAt": "2026-12-26T17:25:02.853Z",
+    "authorId": "6b30ca56ace94785cfe77f57",
+    "createdAt": "2026-12-27T08:20:43.671Z",
     "author": "Dr Arjun Iyer"
   },
   "earlier": []
@@ -8231,7 +11242,7 @@ Answer: `200`
 
 ```json
 {
-  "patientId": "6b2ff86e7ed49a9fe373f523",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
   "version": 1,
   "bloodGroup": "O+",
   "allergies": [
@@ -8251,9 +11262,9 @@ Answer: `200`
     "Example inhaler, when needed"
   ],
   "notes": "",
-  "authorId": "6b2ff86c0dbdebe5e4d9a7aa",
-  "id": "6b2ff86e7ed49a9fe373f52f",
-  "createdAt": "2026-12-26T17:25:02.853Z",
+  "authorId": "6b30ca56ace94785cfe77f57",
+  "id": "6b30ca5be09f6d516f51b1fc",
+  "createdAt": "2026-12-27T08:20:43.671Z",
   "author": "Dr Arjun Iyer"
 }
 ```
@@ -8281,17 +11292,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff86e7ed49a9fe373f532",
-      "actorId": "6b2ff86c0dbdebe5e4d9a77e",
+      "id": "6b30ca5be09f6d516f51b1ff",
+      "actorId": "6b30ca56ace94785cfe77f2b",
       "actorRole": "SUPER_ADMIN",
       "action": "patient.status",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "data": {
         "status": "ACTIVE",
         "reason": "Checked at the front desk"
       },
       "ip": "127.0.0.1",
-      "createdAt": "2026-12-26T17:25:02.911Z",
+      "createdAt": "2026-12-27T08:20:43.746Z",
       "actor": "Hospital owner"
     }
   ],
@@ -8319,7 +11330,7 @@ Answer: `200`, shortened
   {
     "purpose": "HEALTH_MESSAGES",
     "given": true,
-    "at": "2026-12-26T17:25:02.826Z",
+    "at": "2026-12-27T08:20:43.620Z",
     "noticeVersion": "1"
   }
 ]
@@ -8350,7 +11361,7 @@ Answer: `201`, shortened
   {
     "purpose": "HEALTH_MESSAGES",
     "given": true,
-    "at": "2026-12-26T17:25:07.885Z",
+    "at": "2026-12-27T08:20:54.902Z",
     "noticeVersion": "1"
   }
 ]
@@ -8374,7 +11385,7 @@ Answer: `200`, shortened
     "role": "DOCTOR",
     "roleName": "Doctor",
     "emergency": false,
-    "at": "2026-12-26T17:25:03.991Z"
+    "at": "2026-12-27T08:20:45.712Z"
   }
 ]
 ```
@@ -8393,7 +11404,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -8413,9 +11424,9 @@ Answer: `200`, shortened
       "mobile": "+919812345679"
     },
     "status": "ACTIVE",
-    "createdAt": "2026-12-26T17:25:02.643Z",
-    "updatedAt": "2026-12-26T17:25:02.955Z",
-    "accountId": "6b2ff86ed6ba98bb5dbc75e3",
+    "createdAt": "2026-12-27T08:20:43.235Z",
+    "updatedAt": "2026-12-27T08:20:43.825Z",
+    "accountId": "6b30ca5b4411f3dbe8378b06",
     "relation": "Self",
     "version": 2,
     "abhaLast4": null
@@ -8458,15 +11469,15 @@ Answer: `201`
   "dateOfBirth": "2018-06-01T00:00:00.000Z",
   "dobEstimated": false,
   "mobile": "+919812345678",
-  "accountId": "6b2ff86ed6ba98bb5dbc75e3",
+  "accountId": "6b30ca5b4411f3dbe8378b06",
   "relation": "Daughter",
   "careTeam": [],
   "status": "ACTIVE",
-  "registeredBy": "6b2ff86ed6ba98bb5dbc75e3",
+  "registeredBy": "6b30ca5b4411f3dbe8378b06",
   "source": "APP",
-  "id": "6b2ff86e7ed49a9fe373f536",
-  "createdAt": "2026-12-26T17:25:02.991Z",
-  "updatedAt": "2026-12-26T17:25:02.991Z",
+  "id": "6b30ca5be09f6d516f51b203",
+  "createdAt": "2026-12-27T08:20:43.903Z",
+  "updatedAt": "2026-12-27T08:20:43.903Z",
   "version": 0,
   "abhaLast4": null
 }
@@ -8501,7 +11512,7 @@ Answer: `200`
 
 ```json
 {
-  "id": "6b2ff86e7ed49a9fe373f523",
+  "id": "6b30ca5be09f6d516f51b1f0",
   "uhid": "SDH26-000013",
   "name": "Sunita Bose",
   "gender": "FEMALE",
@@ -8521,15 +11532,15 @@ Answer: `200`
     "mobile": "+919812345679"
   },
   "careTeam": [
-    "6b2ff86c0dbdebe5e4d9a7aa"
+    "6b30ca56ace94785cfe77f57"
   ],
   "status": "ACTIVE",
-  "registeredBy": "6b2ff86c0dbdebe5e4d9a7ac",
+  "registeredBy": "6b30ca56ace94785cfe77f59",
   "source": "FRONT_DESK",
-  "createdAt": "2026-12-26T17:25:02.643Z",
-  "updatedAt": "2026-12-26T17:25:02.955Z",
+  "createdAt": "2026-12-27T08:20:43.235Z",
+  "updatedAt": "2026-12-27T08:20:43.825Z",
   "statusReason": "Checked at the front desk",
-  "accountId": "6b2ff86ed6ba98bb5dbc75e3",
+  "accountId": "6b30ca5b4411f3dbe8378b06",
   "relation": "Self",
   "version": 2,
   "abhaLast4": null
@@ -8550,21 +11561,21 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff8707ed49a9fe373f585",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
-    "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-    "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-    "startsAt": "2026-12-29T04:50:00.000Z",
-    "endsAt": "2026-12-29T05:10:00.000Z",
+    "id": "6b30ca5fe09f6d516f51b26a",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
+    "doctorId": "6b30ca57ace94785cfe77f78",
+    "departmentId": "6b30ca56ace94785cfe77f2d",
+    "startsAt": "2026-12-30T04:50:00.000Z",
+    "endsAt": "2026-12-30T05:10:00.000Z",
     "kind": "NEW",
     "source": "APP",
     "reason": "Follow-up",
     "status": "BOOKED",
     "open": true,
-    "createdAt": "2026-12-26T17:25:04.457Z",
-    "updatedAt": "2026-12-26T17:25:04.457Z",
+    "createdAt": "2026-12-27T08:20:47.420Z",
+    "updatedAt": "2026-12-27T08:20:47.420Z",
     "patient": {
-      "id": "6b2ff86e7ed49a9fe373f523",
+      "id": "6b30ca5be09f6d516f51b1f0",
       "uhid": "SDH26-000013",
       "name": "Sunita Bose",
       "gender": "FEMALE",
@@ -8607,22 +11618,22 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ff86e7ed49a9fe373f523",
-  "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-  "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-  "startsAt": "2026-12-29T04:50:00.000Z",
-  "endsAt": "2026-12-29T05:10:00.000Z",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
+  "doctorId": "6b30ca57ace94785cfe77f78",
+  "departmentId": "6b30ca56ace94785cfe77f2d",
+  "startsAt": "2026-12-30T04:50:00.000Z",
+  "endsAt": "2026-12-30T05:10:00.000Z",
   "kind": "NEW",
   "source": "APP",
   "reason": "Follow-up",
   "status": "BOOKED",
   "open": true,
-  "bookedBy": "6b2ff86ed6ba98bb5dbc75e3",
-  "id": "6b2ff8707ed49a9fe373f585",
-  "createdAt": "2026-12-26T17:25:04.457Z",
-  "updatedAt": "2026-12-26T17:25:04.457Z",
+  "bookedBy": "6b30ca5b4411f3dbe8378b06",
+  "id": "6b30ca5fe09f6d516f51b26a",
+  "createdAt": "2026-12-27T08:20:47.420Z",
+  "updatedAt": "2026-12-27T08:20:47.420Z",
   "patient": {
-    "id": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca5be09f6d516f51b1f0",
     "uhid": "SDH26-000013",
     "name": "Sunita Bose",
     "gender": "FEMALE",
@@ -8675,17 +11686,17 @@ Answer: `200`
     "currentMedicines": [
       "Example inhaler, when needed"
     ],
-    "updatedAt": "2026-12-26T17:25:02.853Z"
+    "updatedAt": "2026-12-27T08:20:43.671Z"
   },
   "visits": [
     {
-      "id": "6b2ff86f7ed49a9fe373f55b",
+      "id": "6b30ca5de09f6d516f51b228",
       "number": "OP26-000001",
       "kind": "OPD",
-      "doctorId": "6b2ff86c0dbdebe5e4d9a7cb",
-      "startedAt": "2026-12-26T17:25:03.623Z",
+      "doctorId": "6b30ca57ace94785cfe77f78",
+      "startedAt": "2026-12-27T08:20:45.104Z",
       "status": "CLOSED",
-      "endedAt": "2026-12-26T17:25:03.982Z",
+      "endedAt": "2026-12-27T08:20:45.706Z",
       "doctor": "Dr Arjun Iyer",
       "advice": "Drink enough, rest",
       "followUpOn": null
@@ -8721,16 +11732,16 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8727ed49a9fe373f5ee",
-    "orderId": "6b2ff8727ed49a9fe373f5eb",
-    "testId": "6b2ff86c0dbdebe5e4d9a7d3",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca62e09f6d516f51b2d3",
+    "orderId": "6b30ca62e09f6d516f51b2d0",
+    "testId": "6b30ca57ace94785cfe77f80",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
     "version": 1,
     "values": [],
     "impression": "Heart and lungs normal",
-    "createdAt": "2026-12-26T17:25:06.572Z",
-    "updatedAt": "2026-12-26T17:25:06.604Z",
-    "releasedAt": "2026-12-26T17:25:06.604Z",
+    "createdAt": "2026-12-27T08:20:50.916Z",
+    "updatedAt": "2026-12-27T08:20:50.961Z",
+    "releasedAt": "2026-12-27T08:20:50.961Z",
     "order": "LB26-000003",
     "test": "X-ray, chest",
     "section": "RADIOLOGY"
@@ -8763,12 +11774,12 @@ Answer: `200`, shortened
   ],
   "invoices": [
     {
-      "id": "6b2ff8727ed49a9fe373f5de",
+      "id": "6b30ca62e09f6d516f51b2c3",
       "number": "INV26-000002",
       "kind": "INVOICE",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "status": "ISSUED",
-      "issuedAt": "2026-12-26T17:25:06.331Z",
+      "issuedAt": "2026-12-27T08:20:50.481Z",
       "billedTo": {
         "name": "Sunita Bose",
         "uhid": "SDH26-000013",
@@ -8785,7 +11796,7 @@ Answer: `200`, shortened
           "taxablePaise": 80000,
           "taxPaise": 0,
           "totalPaise": 80000,
-          "referenceId": "6b2ff86f7ed49a9fe373f55a"
+          "referenceId": "6b30ca5de09f6d516f51b227"
         }
       ],
       "taxablePaise": 160000,
@@ -8797,8 +11808,8 @@ Answer: `200`, shortened
       "paidPaise": 0,
       "depositPaise": 0,
       "refundedPaise": 0,
-      "createdAt": "2026-12-26T17:25:06.332Z",
-      "updatedAt": "2026-12-26T17:25:06.332Z",
+      "createdAt": "2026-12-27T08:20:50.482Z",
+      "updatedAt": "2026-12-27T08:20:50.482Z",
       "duePaise": 160000
     }
   ],
@@ -8844,7 +11855,7 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ff8727ed49a9fe373f5e0",
+  "id": "6b30ca62e09f6d516f51b2c5",
   "gateway": "MOCK",
   "amountPaise": 160000,
   "checkout": {
@@ -8894,13 +11905,13 @@ Answer: `200`
 ```json
 [
   {
-    "id": "6b2ff8737ed49a9fe373f616",
-    "patientId": "6b2ff86e7ed49a9fe373f523",
+    "id": "6b30ca66e09f6d516f51b316",
+    "patientId": "6b30ca5be09f6d516f51b1f0",
     "rating": 5,
     "comment": "Very kind staff",
     "status": "CLOSED",
-    "createdAt": "2026-12-26T17:25:07.581Z",
-    "updatedAt": "2026-12-26T17:25:07.620Z",
+    "createdAt": "2026-12-27T08:20:54.408Z",
+    "updatedAt": "2026-12-27T08:20:54.474Z",
     "reply": "Thank you very much"
   }
 ]
@@ -8936,13 +11947,13 @@ Answer: `201`
 
 ```json
 {
-  "patientId": "6b2ff86e7ed49a9fe373f523",
+  "patientId": "6b30ca5be09f6d516f51b1f0",
   "rating": 5,
   "comment": "Very kind staff",
   "status": "NEW",
-  "id": "6b2ff8737ed49a9fe373f616",
-  "createdAt": "2026-12-26T17:25:07.581Z",
-  "updatedAt": "2026-12-26T17:25:07.581Z"
+  "id": "6b30ca66e09f6d516f51b316",
+  "createdAt": "2026-12-27T08:20:54.408Z",
+  "updatedAt": "2026-12-27T08:20:54.408Z"
 }
 ```
 
@@ -8977,13 +11988,13 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff86c0dbdebe5e4d9a7ad",
+      "id": "6b30ca57ace94785cfe77f5a",
       "role": "NURSE",
       "status": "ACTIVE",
       "name": "Mary Thomas",
       "email": "nurse@test.local",
-      "departmentId": "6b2ff86c0dbdebe5e4d9a780",
-      "createdAt": "2026-12-26T17:25:00.403Z",
+      "departmentId": "6b30ca56ace94785cfe77f2d",
+      "createdAt": "2026-12-27T08:20:39.007Z",
       "mfaOn": false
     }
   ],
@@ -9026,7 +12037,7 @@ Answer: `201`
 
 ```json
 {
-  "id": "6b2ff8747ed49a9fe373f638",
+  "id": "6b30ca68e09f6d516f51b338",
   "name": "Ritu Das",
   "email": "ritu@example.com",
   "role": "NURSE",
@@ -9048,7 +12059,7 @@ Answer: `200`, shortened
 ```json
 [
   {
-    "id": "6b2ff86c0dbdebe5e4d9a7aa",
+    "id": "6b30ca56ace94785cfe77f57",
     "role": "DOCTOR",
     "name": "Dr Arjun Iyer"
   }
@@ -9145,7 +12156,7 @@ Answer: `200`, shortened
   "roles": [
     {
       "id": "SUPER_ADMIN",
-      "createdAt": "2026-12-26T17:25:00.077Z",
+      "createdAt": "2026-12-27T08:20:38.527Z",
       "name": "Super admin",
       "needsMfa": false,
       "off": [],
@@ -9156,7 +12167,7 @@ Answer: `200`, shortened
         "clinical.read"
       ],
       "system": true,
-      "updatedAt": "2026-12-26T17:25:01.842Z",
+      "updatedAt": "2026-12-27T08:20:41.583Z",
       "worksAs": "OTHER",
       "people": 1
     }
@@ -9164,10 +12175,10 @@ Answer: `200`, shortened
   "permissions": [
     {
       "id": "patients.read",
-      "createdAt": "2026-12-26T17:24:59.989Z",
+      "createdAt": "2026-12-27T08:20:38.339Z",
       "description": "Find patients and see their personal details",
       "module": "Patients",
-      "updatedAt": "2026-12-26T17:25:01.742Z",
+      "updatedAt": "2026-12-27T08:20:41.338Z",
       "operations": [
         "view"
       ],
@@ -9215,8 +12226,8 @@ Answer: `201`, shortened
   ],
   "off": [],
   "system": false,
-  "createdAt": "2026-12-26T17:25:08.898Z",
-  "updatedAt": "2026-12-26T17:25:08.898Z"
+  "createdAt": "2026-12-27T08:20:58.669Z",
+  "updatedAt": "2026-12-27T08:20:58.669Z"
 }
 ```
 
@@ -9257,7 +12268,7 @@ Body:
 curl -X PUT "$API/roles/LAB_TECHNICIAN" \
   -H "Authorization: Bearer $ADMIN" \
   -H "Content-Type: application/json" \
-  -d '{"permissions":["patients.read","lab.read","lab.write"],"off":[]}'
+  -d '{"permissions":["patients.read","lab.read","lab.write","waste.write"],"off":[]}'
 ```
 
 Answer: `204`, no content.
@@ -9305,17 +12316,17 @@ Answer: `200`, shortened
 {
   "items": [
     {
-      "id": "6b2ff8737ed49a9fe373f61f",
-      "actorId": "6b2ff86ed6ba98bb5dbc75e3",
+      "id": "6b30ca66e09f6d516f51b31f",
+      "actorId": "6b30ca5b4411f3dbe8378b06",
       "actorRole": "PATIENT",
       "action": "patient.consent",
-      "patientId": "6b2ff86e7ed49a9fe373f523",
+      "patientId": "6b30ca5be09f6d516f51b1f0",
       "data": {
         "purpose": "HEALTH_MESSAGES",
         "given": true
       },
       "ip": "127.0.0.1",
-      "createdAt": "2026-12-26T17:25:07.887Z",
+      "createdAt": "2026-12-27T08:20:54.906Z",
       "actor": "+919812345678",
       "uhid": "SDH26-000013"
     }

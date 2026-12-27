@@ -1,7 +1,7 @@
 /** What a request does with the data: view, create, update or delete. A role can hold a right and still be kept from one of these. */
 import { RequestMethod } from '@nestjs/common';
 export const LIMITABLE = ['create', 'update', 'delete'] as const; export type Operation = 'view' | (typeof LIMITABLE)[number];
-const ADDS = /\/(beds|staff|notes|vitals|nursing|prescriptions|consents|leaves)$/; const CHANGES = /^\/(stock\/adjust|payments\/reconcile|messages\/test)$/;
+const ADDS = /\/(beds|staff|notes|vitals|nursing|prescriptions|medicine-orders|doses|check|consents|leaves)$/; const CHANGES = /^\/(stock\/adjust|payments\/reconcile|messages\/test)$/;
 /** Cancelling counts as deleting: bills, orders and visits are never erased, only cancelled. */
 export function operation(method: string, path: string): Operation {
   if (method === 'GET' || method === 'HEAD' || path.endsWith('/preview')) return 'view'; if (method === 'DELETE' || path.endsWith('/cancel')) return 'delete';

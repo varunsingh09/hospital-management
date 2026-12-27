@@ -23,6 +23,8 @@ For everybody who works with the admin panel. All people in the pictures are inv
 - [Accounts and reports](#accounts-and-reports)
 - [Attendance](#attendance)
 - [Employees](#employees)
+- [Payroll](#payroll)
+- [Upkeep](#upkeep)
 - [Administration](#administration)
 - [Website](#website)
 - [Patient app](#patient-app)
@@ -91,7 +93,7 @@ Everybody begins here after logging in. What you see depends on your role: a doc
 | Lab technician | Patients, personal details only; Laboratory |
 | Billing executive | Patients, personal details only; Appointments, Inpatients, Operations, Wards and beds, Bills and payments, Insurance |
 | Accountant | Figures on the start page, Bills and payments, Accounts and reports. Approves refunds and purchases |
-| HR manager | Staff, Attendance, Employees |
+| HR manager | Staff, Attendance, Employees, Payroll |
 
 This is the state after installation; the super admin can change it. Everybody can ask for leave under "My login". Patients do not use this panel: they get their own app.
 
@@ -129,7 +131,19 @@ This is the state after installation; the super admin can change it. Everybody c
 | See who is here, correct attendance, register of the month | Attendance |
 | Plan duties, decide about leave | Employees |
 | Change a text on the website | Website |
-| Ask for leave | My login |
+| Give medicines, medicine round | Medicine round |
+| Hand the ward over to the next shift | Handover |
+| Report a mistake or near miss | Incidents |
+| Report a fault, ask for cleaning | Housekeeping |
+| Machines, service, calibration | Equipment |
+| Ask for gloves, paper and the like | General store |
+| Enter or hand over biomedical waste | Biomedical waste |
+| Requests about personal data, data breaches | Data protection |
+| Download data or reports for Excel, bring in a list | Import and export |
+| Ask for leave, see the days left and own documents | My login |
+| Prepare, approve and pay salaries, salary rules | Payroll |
+| Own payslips | My login |
+| Days of leave in a year, balances, documents of employees | Employees |
 | Change consulting hours or enter leave of a doctor | Doctors |
 | Show the tokens in the waiting room | Open `/waiting-room` on that screen |
 | Add a staff member | Staff logins, "Add staff member" |
@@ -261,6 +275,29 @@ A signed note cannot be deleted. "Correct" saves a new version with the reason, 
 - **Nurses of the ward** can open the records of its patients during the stay. Their department must be the one of the ward.
 - **Discharge:** a doctor must have signed the discharge summary. The panel then shows what is still to be paid; an open bill does not stop the discharge.
 
+### Medicine schedule
+
+![Medicine schedule](images/medicine-schedule.png)
+
+Every stay has a medicine schedule in its page. It is for the ward; prescriptions stay for medicines that the pharmacy gives out.
+
+- **Doctors** select "Order medicine": at fixed times, when needed (with the hours between and the most in 24 hours), or once. A recorded allergy that fits stops the order until there is a reason. An order is never changed: stop it and write a new one. At the discharge all orders end.
+- **Nurses** work with "Medicine round": what is late, due now or within two hours, bed by bed. "Give" enters the dose. Scan or type the number on the wristband; a wrong one is refused. If a dose was not given, choose why and write a note; more than an hour away from its time needs a note too. A dose can be entered up to 24 hours later.
+- **High risk** (such as insulin, heparin, opioids): a second person looks at medicine, dose and patient and selects "Second look" in the own login. Within the next hour somebody else gives it.
+- **Wrong entry:** only the person who wrote it, with a reason. It stays readable, crossed out.
+
+![Medicine round](images/medicine-round.png)
+
+The allergy check compares names and a few families of medicines. It knows no interactions and no maximum doses. The round is also in the staff app, under Wards.
+
+### Handover
+
+![Handover](images/handover.png)
+
+At the end of a shift select "Write handover". The page shows the last vitals, late medicines, open tests and allergies of everybody in the ward; write how the patient is, what is to do, and what to watch for. "Hand over" sends it, and it cannot be changed afterwards. Somebody of the next shift reads it and selects "I take over".
+
+Nurses see the wards of their department, so the department must be entered in their staff login and in the ward.
+
 ## Ambulance
 
 ![Calls and trips](images/ambulance.png)
@@ -278,7 +315,7 @@ A signed note cannot be deleted. "Correct" saves a new version with the reason, 
 
 ![Operations](images/operations.png)
 
-"Plan operation" refuses a time at which the theatre, the surgeon or the patient is taken. The operation can begin when the first six points of the safety checklist are ticked, and end when the instruments are counted. The operation note is written in the stay ("Add note").
+"Plan operation" refuses a time at which the theatre, the surgeon or the patient is taken. After you choose the surgeon, you see which procedures this person is allowed to do. The operation can begin when the first six points of the safety checklist are ticked, and end when the instruments are counted. The operation note is written in the stay ("Add note").
 
 ## Laboratory and radiology
 
@@ -380,7 +417,7 @@ Choose the period at the top right. Below the charts are the figures for each de
 
 The duty plan says which shift somebody has. Without a plan the usual shift of the employee counts. A night shift belongs to the day on which it begins. If somebody forgets to check out, "No check-out" is shown after 18 hours. A login must be connected with an employee: People, Employees, "Edit", field "Login".
 
-The days to pay are a help, not a payroll. Compare them with your own rules. There is no connection to a fingerprint machine.
+The days to pay in this register count only days with an entry. The [Payroll](#payroll) can also pay days without one. There is no connection to a fingerprint machine.
 
 ## Employees
 
@@ -394,7 +431,77 @@ Employees are all people who work here; Staff are the logins. Connect the two un
 
 **Duty plan:** choose the shift of each person for the coming days. Everybody sees the own plan in the staff app.
 
-**Leave:** approve or reject requests. For a doctor, also enter the days under Doctors, "Leave": this closes the appointment times.
+**Leave:** approve or reject requests. For a doctor, also enter the days under Doctors, "Leave": this closes the appointment times. Before leave begins, the person can take the request back.
+
+**Leave balance:** how many days each person has left in this leave year. Point at a number to see how it is made up.
+
+![Leave balance](images/leave-balance.png)
+
+1. Select "Days in a year" and enter the days for casual, sick, earned and maternity leave. Empty means no limit, and until you enter something, nothing is limited.
+2. Enter what each person had left before, or has used already, with "Correct" and a reason.
+
+From then on nobody can ask for more than is left, and you cannot approve more. Unpaid leave has no limit. Days off and holidays inside a leave are not counted, unless you choose so; the weekly days off come from Attendance, "Settings". Somebody who joins during the year gets a part of the days. The leave year can begin in January or April. Enter the days that your contracts and the law of your state give; the program does not know them.
+
+![Days in a year](images/leave-days.png)
+
+**Documents:** select "Documents" in the row of a person for registration, degrees, contract, police check, vaccination and training. Add a file (PDF, PNG or JPEG, up to 3 MB), and select "I have seen the original" after comparing it. Nobody can do this for the own documents, and after a change it has to be done again. Numbers and files are stored encrypted, and every opening is recorded. For Aadhaar, enter only the last four digits.
+
+![Documents of an employee](images/staff-documents.png)
+
+**Documents that run out:** everything that has run out or does so within 60 days. The start page of the hospital admin shows the number too.
+
+**Allowed procedures:** for a surgeon, add a document of the kind "Allowed procedure" for each operation, "Alone" or "Supervised". Whoever plans an operation sees this list after choosing the surgeon. It informs and does not block.
+
+## Payroll
+
+![Payroll](images/payroll.png)
+
+Under People, Payroll. HR prepares the salaries, somebody else approves them. The program moves no money and sends nothing to the authorities.
+
+**Once, at the beginning:**
+
+1. Enter the monthly salary of each person under Employees, "Edit".
+2. Select "Salary rules" and set the parts of the salary, provident fund (PF), ESI and professional tax. Everything is off at the start. **Let your accountant check the rules first:** the rates shown are those found in December 2026, and the professional tax depends on your state.
+3. Under "Pay details", enter UAN and ESI number, who does not take part, and the monthly income tax that your accountant has worked out. The program does not work out income tax.
+
+![Salary rules](images/payroll-rules.png)
+
+**Every month, from its last day:**
+
+1. Check the attendance, then choose the month and select "Prepare". Absence, half days and unpaid leave lower the salary by the calendar days of the month; whoever joined or left during the month gets a part.
+2. Look at every line. "Without entry" are days for which there is no attendance; they are paid, unless the rules say otherwise. Point at "Earned" or "Taken off" to see the parts. "Change" adds overtime, a bonus or an advance to take back, or sets the days by hand with a reason. After a later change of attendance, salary or rules select "Work out again"; your changes stay.
+3. Somebody with the right to approve expenses, who has not worked on this month, selects "Approve month". From then on everybody finds the own payslip under My login and gets a message without amounts.
+4. "For Excel" gives the list for the bank and the accountant. After paying at your bank, select "Mark as paid": the sum is entered as the expense "Salaries". Enter PF, ESI and tax as expenses yourself when you pay them.
+
+"Open again" makes an approved month a draft, as long as it is not marked as paid. Nobody can change the own pay.
+
+## Upkeep
+
+### Equipment
+
+![Equipment](images/equipment.png)
+
+Every machine with maker, serial number, warranty, service contract, calibration and the days between two services. "Due next" shows what comes first; the start page counts what is late or due within 30 days. "Plan" enters a service or a calibration, "Finish" under "Faults and services" closes it: a service counts from that day, a calibration gets its new end.
+
+Everybody on the staff can report a fault under Housekeeping, "Report a fault". With "It cannot be used any more" the machine is shown as in repair until somebody finishes the work.
+
+### Housekeeping
+
+![Housekeeping](images/housekeeping.png)
+
+"Ask for something" is for all staff: cleaning, a spill, linen, a small repair. Nurses, reception and administrators see all tasks, urgent ones first, and the beds that wait after a discharge. "Is clean" makes a bed free again.
+
+### General store
+
+![General store](images/store.png)
+
+For everything that is not a medicine. "Goods in or out" is the only way to change a quantity, and each movement stays readable. All staff can "Ask the store"; under "Requests" the store gives out what is there, or refuses with a reason. A list of items can come from a file, see [Import and export](#import-and-export).
+
+### Biomedical waste
+
+![Biomedical waste](images/waste.png)
+
+Nurses and laboratory enter each bag with colour and weight, and the barcode if there is one. Bags that stay longer than 48 hours are marked, also on the start page. Administrators select the bags (or none for all) and "Hand over" with facility, vehicle and person. "By month" gives the kilograms for the monthly record on your website and for the yearly report (Form IV, due by 30 June for the year before). The program sends nothing to the authorities, and prints no barcodes.
 
 ## Administration
 
@@ -402,13 +509,21 @@ Employees are all people who work here; Staff are the logins. Connect the two un
 
 ![Start page of the owner](images/dashboard.png)
 
-The upper part is about today: appointments by the hour, emergency, beds, income. "Needs attention" leads to open tests, medicines that run low, refunds to decide, new feedback, calls that wait for an ambulance, and for the super admin a missing backup. Below, "How the hospital is doing" compares a period of your choice with the same number of days before it.
+The upper part is about today: appointments by the hour, emergency, beds, income. "Needs attention" leads to open tests, medicines that run low, documents of staff that run out, refunds to decide, new feedback, calls that wait for an ambulance, and for the super admin a missing backup. Below, "How the hospital is doing" compares a period of your choice with the same number of days before it.
 
 ### Feedback
 
 ![Feedback](images/feedback.png)
 
 Patients give it in the app. The answer you write is shown to them.
+
+### Incidents
+
+![Incidents](images/incidents.png)
+
+Everybody on the staff can report a mistake or a near miss under Hospital, Incidents, also without a name. A report without a name holds no name, and neither does the audit log; the technical server log can still show who was logged in, for the few days that it is kept.
+
+Whoever has the right "See and work on incident reports" (at the start the hospital admin) is told at once and selects "Review": why it happened, measures, what was learned. A report can be closed when the cause is written and all measures are done; the own report is closed by somebody else. The lessons are shown to the person who reported it.
 
 ### Doctors
 
@@ -479,6 +594,31 @@ Only the super admin can use this page.
 
 The super admin role cannot be reduced, so nobody is locked out, and no other role can get the right to change roles. When an update brings new rights, tick them yourself for the roles that you added.
 
+### Import and export
+
+For the hospital admin and the super admin (right "Import and export files"), under System.
+
+**Export:**
+
+![Export](images/export.png)
+
+1. Choose the data: more than 50 kinds, from patients, visits and invoices to stock, salaries, attendance and the audit log, and reports such as income per day.
+2. Set the period and the filters, and tick the columns. The page shows how many rows fit and the first ten. Your columns are remembered in this browser.
+3. "Download Excel" (up to 50,000 rows) or "Download CSV" (up to 200,000).
+
+Everybody sees only the data that the own role may see. Medical records (notes, prescriptions, laboratory results, medicines given) can only be taken out by a role that may open every record; at the start this is the super admin alone. Every download is in the audit log and under "History". The file itself is not protected: keep it safe and delete it when it is no longer needed.
+
+**Import:** patients, employees, departments, services and prices, holidays, medicines, vendors, opening stock, equipment, general store, expenses.
+
+![Import](images/import.png)
+
+1. Choose what you bring in, and "Download template", or use your own file (.xlsx or .csv, at most 5,000 rows, names of the columns in the first line).
+2. "Choose file". Nothing is written yet: the page shows which column was found for what, how many rows are new or there already, and every mistake with its row. Correct a wrong column in the list.
+3. "What is there already" decides whether known records are left alone or changed. Patients are known by UHID, employees by number, the others by code or name. Empty cells change nothing.
+4. "Import". With mistakes it is only possible after "Leave out the rows with mistakes".
+
+New patients get a UHID and no message. Enter "Yes" under "Agreed to treatment" only if you have the signed form. Imported expenses wait for approval. Bills, payments and medical records cannot be imported, because their numbers and signatures only arise in the program. Make a backup before a large import.
+
 ### Backup and restore
 
 ![Backup and restore](images/backups.png)
@@ -501,6 +641,18 @@ General details, opening hours, holidays, and what the website will say about th
 **Colour and logo:** choose one of eight colours or your own. The panel shows it at once, but only to you; "Save colour" changes it for everybody: panel, website, both apps, and printed bills and reports. Colours on which white text would be hard to read are refused. The logo is a PNG or JPEG file. The website shows the new look after about a minute, the apps when they are opened the next time. The icon of the apps on the phone is part of the build and stays.
 
 ![Colour and logo](images/colour.png)
+
+### Data protection
+
+![Data protection](images/privacy.png)
+
+For the law on personal data (DPDP Act 2023). Its duties for hospitals begin on 13 May 2027.
+
+- **Requests:** what people ask about their data: a copy, a correction, erasure, taking back a consent, a complaint. Enter each one, also from the phone or by letter. The answer is due within 90 days. Check who is asking and enter how; then "Copy of the data" makes a PDF without the medical part.
+- **Erasure:** nothing is deleted by itself. Medical records and bills have to be kept for the time that the law gives; decide with somebody who knows these times.
+- **Data breaches:** enter one at once, also when little is known. The page counts the 72 hours for the detailed report to the Data Protection Board. It can be closed when the report was sent, the people were told, and the measures are written.
+
+The program sends nothing to the Board, to CERT-In or to the people. Ask your lawyer in a real case. Patients cannot send requests from the app yet; the desk enters them.
 
 ### Audit log
 
@@ -571,7 +723,7 @@ The days of a leave can be typed or chosen from the calendar. When you finish a 
 
 ![My login](images/me.png)
 
-See your attendance and ask for a correction, ask for leave, change your password, set up two-step login, and end logins on other devices. Always log out on a shared computer.
+See your attendance and ask for a correction, ask for leave and see how many days are left, take a request back, open your payslips and your documents that HR has entered, change your password, set up two-step login, and end logins on other devices. Always log out on a shared computer.
 
 ![On a phone](images/phone.png)
 
@@ -579,6 +731,7 @@ See your attendance and ask for a correction, ask for leave, change your passwor
 
 | Message | What to do |
 |---|---|
+| Not enough days of casual leave | Choose fewer days or unpaid leave, or ask HR to correct your balance |
 | Wrong email or password | Try again; after five tries the login is locked for 15 minutes |
 | Too many wrong tries | Wait, or ask an administrator for a new password |
 | Wrong or used code | Wait for the next code. Check that the time on your phone is set automatically |

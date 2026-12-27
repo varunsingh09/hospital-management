@@ -14,6 +14,7 @@ import { mustWrite, openMedical, patientOr404 } from './access.js';
 import { account, chargeBeds } from './billing.js';
 import { notify, patientTarget } from './notifications.js';
 import { register } from './patients.js';
+import { stopAll } from './safety.js';
 
 const ID = /^[0-9a-f]{24}$/; const DAY = /^\d{4}-\d\d-\d\d$/;
 class Reason { @Str({ optional: true, min: 5, max: 300, description: 'Only in an emergency, when you are not in the care team' }) reason?: string; }
@@ -142,7 +143,7 @@ export class AdmissionsController {
   @Can('admissions.write') @Post(':id/discharge') @HttpCode(200) @ApiOperation({ summary: 'Discharge. Needs a signed discharge summary. Answers with what is still to be paid; an open bill does not stop it' })
   async discharge(@Me() me: Caller, @IdParam() id: string, @Body() b: Discharge) {
     const a = await this.get(id); if (!a.open) throw new ConflictException('This patient is discharged already'); if (!(await ClinicalRecords.exists({ encounterId: a.encounterId, kind: 'DISCHARGE_SUMMARY' }))) throw new BadRequestException('A doctor has to sign the discharge summary first'); // an open bill never keeps a patient in the hospital
-    await tx(async (s) => { const now = new Date(); if (!(await Admissions.updateOne({ _id: id, open: true }, { status: 'DISCHARGED', open: false, dischargedAt: now, dischargeKind: b.kind }, { session: s })).modifiedCount) throw new ConflictException('This patient is discharged already'); const stay: any = await BedStays.findOneAndUpdate({ admissionId: id, open: true }, { open: false, to: now }, { session: s }).lean(); await Beds.updateOne({ _id: stay.bedId }, { status: 'CLEANING', $unset: { currentAdmissionId: 1 } }, { session: s }); await Encounters.updateOne({ _id: a.encounterId }, { status: 'CLOSED', endedAt: now, outcome: b.kind === 'DECEASED' ? 'DECEASED' : b.kind === 'REFERRED' ? 'REFERRED' : 'DISCHARGED' }, { session: s });
+    await tx(async (s) => { const now = new Date(); if (!(await Admissions.updateOne({ _id: id, open: true }, { status: 'DISCHARGED', open: false, dischargedAt: now, dischargeKind: b.kind }, { session: s })).modifiedCount) throw new ConflictException('This patient is discharged already'); const stay: any = await BedStays.findOneAndUpdate({ admissionId: id, open: true }, { open: false, to: now }, { session: s }).lean(); await Beds.updateOne({ _id: stay.bedId }, { status: 'CLEANING', $unset: { currentAdmissionId: 1 } }, { session: s }); await stopAll(id, me, now, s); await Encounters.updateOne({ _id: a.encounterId }, { status: 'CLOSED', endedAt: now, outcome: b.kind === 'DECEASED' ? 'DECEASED' : b.kind === 'REFERRED' ? 'REFERRED' : 'DISCHARGED' }, { session: s });
       if (b.kind === 'DECEASED') await Patients.updateOne({ _id: a.patientId }, { status: 'DECEASED', statusReason: `Admission ${a.number}` }, { session: s }); else await notify('DISCHARGED', [patientTarget(await Patients.findById(a.patientId).session(s).lean())], { number: a.number }, { session: s }); await audit(me, 'admission.discharge', { patientId: a.patientId, targetId: id, data: b }, s); }); await chargeBeds(await this.get(id), me.id); changed('admissions'); changed('billing'); return { balancePaise: (await account(String(a.patientId), me.id)).balancePaise };
   }
 }

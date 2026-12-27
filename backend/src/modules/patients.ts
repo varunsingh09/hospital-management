@@ -53,8 +53,8 @@ class Reason { @Str({ optional: true, min: 5, max: 300, description: 'Only for a
 class Claim { @Str({ example: 'HMS26-000001' }) uhid: string; @Str({ pattern: DAY }) dateOfBirth: string; @Str({ max: 40, example: 'Mother' }) relation: string; }
 class OwnPatient extends Details { @Str({ max: 40, example: 'Self' }) relation: string; @Bool() consent: boolean; }
 
-const words = (name: string) => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-const searchText = (p: { name: string; uhid: string; mobile?: string }) => [...new Set([...words(p.name), p.uhid.toLowerCase(), p.uhid.toLowerCase().split('-')[1].replace(/^0+/, ''), ...(p.mobile ? [p.mobile.slice(3)] : [])])];
+export const words = (name: string) => name.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+export const searchText = (p: { name: string; uhid: string; mobile?: string }) => [...new Set([...words(p.name), p.uhid.toLowerCase(), p.uhid.toLowerCase().split('-')[1].replace(/^0+/, ''), ...(p.mobile ? [p.mobile.slice(3)] : [])])];
 function birth(d: { dateOfBirth?: string; ageYears?: number }) {
   if (d.dateOfBirth) {
     const at = new Date(`${d.dateOfBirth}T00:00:00Z`);
