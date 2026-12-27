@@ -164,6 +164,6 @@ Known limits: the refresh token is kept in the browser tab's session storage, so
 
 ## Tests
 
-Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock, bills, roles, attendance, backup with restore, and every page of the menu as every role. Backend: 134 tests, website: 8, browser: 32.
+Backend tests run against a real MongoDB with real requests. Browser tests go through the panel as every role, and through website and both apps in the browser: colour and logo, search, calendars, booking, payment with a simulated gateway, visits, stock, bills, roles, attendance, backup with restore, and every page of the menu as every role. Backend: 134 tests, website: 8, browser: 33.
 
 Moving the data into an installed MongoDB was tried with 15,523 records; the installation from the MongoDB packages was not tried.

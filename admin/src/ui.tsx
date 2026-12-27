@@ -39,10 +39,10 @@ export function List({ path, params = '', columns, empty, onRow, page, setPage }
   const q = useQuery({ queryKey: [path, params, page, order, size], placeholderData: (old) => old, queryFn: () => api<{ items: any[]; total: number }>('GET', `${path}?limit=${size}&offset=${page * size}${params}${order}`) });
   const last = Math.max(0, Math.ceil((q.data?.total ?? 0) / size) - 1); useEffect(() => { if (q.isSuccess && !q.isPlaceholderData && page > last) setPage(last); }); // the last row of the last page is gone
   if (q.isError && !q.data) return <Problem error={q.error} retry={() => q.refetch()} />;
-  return <Grid rowKey="id" columns={columns} dataSource={q.data?.items} loading={q.isPending || (q.isPlaceholderData && q.isFetching)} locale={{ emptyText: q.isPending ? ' ' : empty }} server={sort}
+  return <Grid rowKey="id" columns={columns} dataSource={q.data?.items} loading={q.isPending || (q.isPlaceholderData && q.isFetching)} locale={{ emptyText: q.isPending ? ' ' : empty }} server={{ ...sort, usual: () => { choose({ path }); if (page) setPage(0); } }}
     onChange={(_, __, s, { action }) => { if (action !== 'sort' || Array.isArray(s)) return; choose({ path, by: s.columnKey as string, order: s.order }); if (page) setPage(0); }}
     pagination={{ current: page + 1, pageSize: size, total: q.data?.total ?? 0, onChange: (p, next) => { if (next !== size) { setSize(next); if (page) setPage(0); } else if (p !== page + 1) setPage(p - 1); } }}
-    onRow={onRow && ((r) => ({ onClick: () => onRow(r), tabIndex: 0, className: 'clickable', onKeyDown: (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onRow(r); } }))} />;
+    onRow={onRow && ((r) => ({ onClick: () => onRow(r), tabIndex: 0, className: 'clickable', onKeyDown: (e) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter') onRow(r); const to = e.key === 'ArrowDown' ? e.currentTarget.nextElementSibling : e.key === 'ArrowUp' ? e.currentTarget.previousElementSibling : null; if (to?.classList.contains('clickable')) { e.preventDefault(); (to as HTMLElement).focus(); } } }))} />;
 }
 export function useAction() {
   const { message } = App.useApp(); const client = useQueryClient();

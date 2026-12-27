@@ -54,7 +54,10 @@ Every date field in the panel, on the website and in the apps opens a calendar. 
 
 ![Patients, sorted by name](images/tables.png)
 
-- **Sort:** select the name of a column. The first time sorts upwards, the second downwards, the third brings back the usual order. An arrow shows which column counts. Long lists are sorted over all pages, not only the one you see; empty fields stand last. Columns without arrows cannot be sorted.
+- **Sort:** select the name of a column. The first time sorts upwards, the second downwards, the third brings back the usual order. A yellow arrow shows which column counts, and the names of the columns stay in view when you scroll down. Long lists are sorted over all pages, not only the one you see; empty fields stand last. Columns without arrows cannot be sorted.
+- **Colours:** the bar at the start of a row has the colour of its status: red needs attention, yellow waits, blue is in work, green is fine. The status stands there as a word too. Roles, departments and kinds always keep the same colour.
+- **Tools above the table:** find a word in short lists (long lists have their own search field above), choose the columns, make the rows lower so that more fit on the screen, and load again. This browser remembers the columns and the row height. "Sorted by" shows the order; select it to go back to the usual one.
+- **Keyboard:** in lists that open a page, the arrow keys go from row to row and Enter opens the row.
 - **Pages:** the bar below shows which rows you see and how many there are. Choose 10, 25, 50 or 100 rows at its right end; this browser remembers it for every table. Short tables of up to 10 rows inside a page have no bar.
 
 ### Search
